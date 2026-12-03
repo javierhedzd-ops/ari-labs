@@ -475,7 +475,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 /* Datos del negocio. Se cargan de la nube (Supabase de Ari Labs); estos son el respaldo si no hay internet. */
 const NUBE = { url:"https://hmzlpfljzdkpjqleejyd.supabase.co", llave:"sb_publishable_fCh99nyY0yU6btdyTA2qWA_Y3x4LOG6", negocio:"quick-wash" };
 let D = { whatsapp:"9994560112", telefono:"9994299914", lav:[["Chica",44],["Mediana",54],["Grande",64]], sec:[["Mediana",56],["Grande",76]],
-  desde:"2026-12-01", lavNuevo:[47,57,67], secNuevo:[60,80], extras:[["Detergente",10],["Desmanchante",12]],
+  desde:"2026-12-01", lavNuevo:[47,58,68], secNuevo:[60,80], extras:[["Detergente",10],["Desmanchante",12],["15 min extra secadora grande",48],["15 min extra secadora mediana",38]],
   encargo:[{n:"Lavada, secada y medio acomodada",d:"Más lo que se use",p:60},{n:"Lavada, secada y bien doblada",d:"Precio desde",p:80}], aviso:"" };
 /* Página pagada y entregada (13/11/2026): siempre activa aunque la base de datos no responda. */
 let ACTIVA = true;
@@ -585,7 +585,13 @@ async function nube(ruta, cuerpo){
 async function cargarNube(){
   try {
     const f = await nube("paginas?id=eq." + NUBE.negocio + "&select=datos,activa");
-    if (f && f[0]){ D = Object.assign({}, D, f[0].datos); ACTIVA = !!f[0].activa; }
+    if (f && f[0]){
+      const base = D.extras;
+      D = Object.assign({}, D, f[0].datos); ACTIVA = !!f[0].activa;
+      /* Extras nuevos del código que la nube aún no tiene (12/2026: tiempo extra de secadora). Al guardar desde el panel quedan en la nube. */
+      const tiene = new Set((D.extras || []).map(x => x[0]));
+      D.extras = (D.extras || []).concat(base.filter(x => !tiene.has(x[0])));
+    }
   } catch (e) { /* sin internet: se queda con los datos de respaldo */ }
   aplicarDatos(); vencer();
 }
