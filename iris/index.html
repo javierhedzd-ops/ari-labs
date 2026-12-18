@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iris · Tu catálogo de belleza, en video</title>
+<meta name="description" content="Iris es un catálogo de belleza en video: tus clientas descubren productos, comparan tonos y preparan su selección desde el teléfono.">
+<meta name="theme-color" content="#251E29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Iris · Ari Labs">
+<meta property="og:title" content="Iris · Tu catálogo de belleza, en video">
+<meta property="og:description" content="Tus clientas descubren productos, comparan tonos y preparan su selección desde el teléfono.">
+<meta property="og:url" content="https://arilabs.mx/iris/">
+<meta property="og:image" content="https://arilabs.mx/iris/og-iris.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Iris, catálogo de belleza en video, un producto de Ari Labs">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Iris · Tu catálogo de belleza, en video">
+<meta name="twitter:description" content="Tus clientas descubren productos, comparan tonos y preparan su selección desde el teléfono.">
+<meta name="twitter:image" content="https://arilabs.mx/iris/og-iris.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@700&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>/* Espacios por llenar: se ven en la copia de edición y se esconden en la página publicada */(function(){var h=location.hostname,pub=/(^|\.)arilabs\.mx$|github\.io$/.test(h);if(!pub||typeof claude!=="undefined")document.documentElement.classList.add("edicion")})();</script>
+<style>
+:root{color-scheme:dark;--marfil:#FBF6F2;--fondo:#1C171E;--ciruela:#251E29;--panel:#2E2433;--linea:#3E3344;--rosapp:#F2C3D3;--mono:"Courier Prime","Courier New",monospace;--rosa:#D38CA6;--rosac:#E9B7CB;--lila:#A995D3;--crema:#F7EFEA;--suave:#C9BCC6}
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box;min-width:0}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--rosac);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--fondo);color:var(--crema);font:17px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Tinos,"Times New Roman",Times,serif;font-weight:400;line-height:1.04;margin:0;letter-spacing:-.035em}
+h1 em,h2 em{font-style:italic}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.in{width:min(1160px,100% - 40px);margin:0 auto}
+html:not(.edicion) [data-pendiente]{display:none!important}
+
+/* Fondo de pétalos: fijo detrás de toda la página, nunca se detiene mientras la página está abierta */
+#petalos{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.velo{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 45% at 80% 10%,rgba(211,140,166,.18),transparent 70%),radial-gradient(55% 40% at 10% 95%,rgba(169,149,211,.16),transparent 70%)}
+main,nav,footer{position:relative;z-index:1}
+
+/* Barra fija: cristal mate color Iris (ciruela translúcido, esmerilado, con grano fino) */
+nav{position:fixed;inset:0 0 auto 0;z-index:20;padding:8px 0;background:rgba(37,30,41,.93);border-bottom:1px solid rgba(242,195,211,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:border-color .5s,background-color .5s}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){nav{background:rgba(37,30,41,.6);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35)}nav.bajo{background:rgba(37,30,41,.68)}}
+@media(max-width:700px){@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){nav{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}}}
+nav::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(242,195,211,.45),transparent);opacity:0;transition:opacity .5s}
+nav.bajo{border-bottom-color:rgba(242,195,211,.2)}nav.bajo::after{opacity:1}
+nav .in{position:relative}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:8px;min-height:36px}
+.marca img{width:26px;height:26px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.marca:hover img{transform:rotate(-8deg) scale(1.06)}
+.marca b{font-family:Tinos,"Times New Roman",serif;font-weight:400;font-size:23px;line-height:1;letter-spacing:-.03em}
+.marca small{font-family:var(--mono);font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--rosac);font-size:11px;margin-left:4px}
+.enl{display:flex;align-items:center;gap:26px}
+.enl a.l{color:var(--suave);font-size:15px;transition:color .2s}.enl a.l:hover{color:var(--rosac)}
+@media(max-width:720px){.enl a.l{display:none}.marca small{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:13px 26px;border-radius:999px;background:var(--crema);color:var(--ciruela);font-weight:600;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(211,140,166,.75),0 0 0 6px rgba(233,183,203,.12)}
+.btn{position:relative;overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-120%) skewX(-18deg);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.btn:hover::after,.btn:focus-visible::after{transform:translateX(220%) skewX(-18deg);opacity:1}
+.btn:active{transform:scale(.97)!important;transition-duration:.12s}
+.btn.chico{min-height:36px;padding:8px 17px;font-size:14px;line-height:1}
+.btn.claro{background:transparent;color:var(--crema);border:1px solid var(--linea)}
+.btn.claro:hover{border-color:var(--rosa);box-shadow:0 14px 40px -14px rgba(211,140,166,.6)}
+
+.nom{background:linear-gradient(90deg,var(--crema),var(--rosa),var(--lila),var(--crema));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:nom 9s linear infinite}
+@keyframes nom{to{background-position:300% 0}}
+
+/* Inicio */
+.hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 70px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,5vw,70px);align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border:1px solid var(--linea);border-radius:999px;color:var(--rosac);font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;background:rgba(46,36,51,.7)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--rosac);box-shadow:0 0 14px var(--rosa)}
+.hero h1{font-size:clamp(46px,7vw,88px);margin:22px 0 0}
+.hero h1 .nom{display:block;font-size:1.2em;line-height:1}
+.hero p{color:var(--suave);font-size:clamp(18px,1.9vw,21px);max-width:30em;margin:22px 0 32px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.sube{opacity:0;transform:translateY(22px);animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes sube{to{opacity:1;transform:none}}
+
+.orbe{position:relative;width:min(100%,440px);aspect-ratio:1;justify-self:center;display:grid;place-items:center;cursor:pointer}
+.halo{position:absolute;inset:-8%;pointer-events:none;background:radial-gradient(closest-side,rgba(211,140,166,.2),rgba(169,149,211,.08) 55%,rgba(169,149,211,0));animation:halo 7s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.7}50%{opacity:1}}
+.fig{position:relative;width:66%;aspect-ratio:1;z-index:2;animation:baila 5s ease-in-out infinite}
+@keyframes baila{0%,100%{transform:translateY(0) rotate(-3deg)}25%{transform:translateY(-6px) rotate(0)}50%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(6px) rotate(0)}}
+.fig img,.fig video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 34px rgba(211,140,166,.35));transition:opacity .4s}
+.fig video{opacity:0}
+.orbe.anima .fig video{opacity:1}.orbe.anima .fig img{opacity:0}
+.orbita{position:absolute;inset:0;animation:gira 22s linear infinite;z-index:1}
+.orbita.o2{animation-duration:30s;animation-direction:reverse}
+.orbita i{position:absolute;left:50%;top:3%;width:16px;height:24px;margin-left:-8px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(var(--rosac),var(--lila));opacity:.85}
+.orbita i:nth-child(2){top:auto;bottom:3%;transform:rotate(180deg)}
+.orbita.o2 i{width:11px;height:17px;margin-left:-5px;top:12%;left:88%;opacity:.6}
+.orbita.o2 i:nth-child(2){top:auto;bottom:12%;left:12%}
+@keyframes gira{to{transform:rotate(360deg)}}
+.chispa{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--crema);box-shadow:0 0 10px 2px var(--rosa);opacity:0;animation:chispa 4.8s ease-in-out infinite;z-index:3}
+.chispa.c1{left:78%;top:22%}.chispa.c2{left:18%;top:30%;animation-delay:1.6s;width:4px;height:4px}.chispa.c3{left:70%;top:78%;animation-delay:3.2s;width:5px;height:5px}
+@keyframes chispa{0%,100%{opacity:0;transform:scale(.4) translateY(4px)}40%{opacity:1;transform:scale(1) translateY(0)}70%{opacity:0;transform:scale(.6) translateY(-8px)}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr);text-align:center}.hero p{margin-left:auto;margin-right:auto}.acciones{justify-content:center}.orbe{order:-1;width:min(70%,300px)}.hero{padding-top:96px;min-height:auto}}
+
+/* Secciones */
+section.band{padding:clamp(76px,10vw,130px) 0}
+.cab{text-align:center;max-width:44rem;margin:0 auto}
+.eti{display:inline-flex;align-items:center;gap:12px;color:var(--rosac);font:700 12px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.eti b{font-weight:600;color:var(--lila);letter-spacing:.08em}
+.eti b::after{content:"";display:inline-block;width:22px;height:1px;background:currentColor;opacity:.6;margin-left:12px;vertical-align:middle}
+h2{font-size:clamp(34px,4.6vw,56px);margin-top:14px}
+.lead{color:var(--suave);margin:16px auto 0;max-width:34em}
+
+/* Tarjetas que se encienden */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:52px}
+.tar{position:relative;border-radius:28px;padding:30px;background:linear-gradient(160deg,#322836,#271F2B);border:1px solid var(--linea);overflow:hidden;text-align:center;transition:transform .35s,box-shadow .35s,border-color .35s}
+.tar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(70% 55% at 50% 0%,rgba(233,183,203,.24),transparent 70%);opacity:.35;transition:opacity .45s}
+.tar>*{position:relative}
+.tar:hover,.tar.vivo{transform:translateY(-6px);border-color:rgba(233,183,203,.55);box-shadow:0 30px 70px -30px var(--rosa),0 0 0 1px rgba(233,183,203,.2)}
+.tar:hover::before,.tar.vivo::before{opacity:1}
+.ico{width:72px;height:72px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:rgba(211,140,166,.12);border:1px solid rgba(233,183,203,.3);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tar:hover .ico,.tar.vivo .ico{transform:rotate(-6deg) scale(1.08)}
+.ico svg{width:34px;height:34px;fill:none;stroke:var(--rosac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tar h3{font-size:30px;margin-bottom:10px}
+.tar p{color:var(--suave);margin:0}
+.linea-tar{height:1px;margin:22px auto 0;width:100%;background:linear-gradient(90deg,transparent,var(--rosac),transparent);transform:scaleX(.25);opacity:.45;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.tar:hover .linea-tar,.tar.vivo .linea-tar{transform:scaleX(1);opacity:1}
+.tar small{display:block;margin-top:14px;font:700 11px/1.3 var(--mono);color:var(--rosac);letter-spacing:.12em;text-transform:uppercase}
+@media(max-width:860px){.trio{grid-template-columns:minmax(0,1fr)}}
+
+/* Pasos */
+.pasos{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px;text-align:center}
+.pasos::before{content:"";position:absolute;left:16.6%;right:16.6%;top:28px;height:1px;background:var(--linea)}
+.pasos .llena{position:absolute;left:16.6%;right:16.6%;top:28px;height:1px;background:linear-gradient(90deg,var(--rosa),var(--lila));transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.pasos.vivo .llena{transform:scaleX(1)}
+.paso .n{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-family:Tinos,"Times New Roman",serif;font-style:italic;font-size:26px;background:var(--ciruela);border:1px solid var(--linea);transition:border-color .5s,box-shadow .5s,transform .5s}
+.pasos.vivo .paso .n{border-color:var(--rosac);box-shadow:0 0 0 6px rgba(211,140,166,.1),0 10px 30px -10px var(--rosa)}
+.pasos.vivo .paso:nth-child(3) .n{transition-delay:.3s}.pasos.vivo .paso:nth-child(4) .n{transition-delay:.6s}
+.paso h3{font-size:26px;margin:20px 0 8px}
+.paso p{color:var(--suave);margin:0 auto;max-width:18em}
+@media(max-width:860px){.pasos{grid-template-columns:minmax(0,1fr);gap:34px}.pasos::before,.pasos .llena{display:none}}
+
+/* Espacios por llenar */
+.hueco{margin:28px auto 0;max-width:720px;padding:18px 20px;border:1.5px dashed rgba(233,183,203,.5);border-radius:20px;color:var(--suave);font-size:15px;text-align:center;background:rgba(37,30,41,.75)}
+.hueco b{display:block;color:var(--rosac);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.telefonos{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:40px auto 0}
+.tel{width:min(30%,200px);min-width:150px;aspect-ratio:9/19;border-radius:30px;border:1.5px dashed rgba(233,183,203,.5);display:grid;place-items:center;text-align:center;padding:16px;color:var(--suave);font-size:14px;background:rgba(37,30,41,.75)}
+.tel b{display:block;color:var(--rosac);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+
+/* Para consultoras */
+.consul{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);align-items:center}
+.consul .cab{text-align:left;margin:0}
+.consul .lead{margin-left:0}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:26px 0 30px;padding-top:16px;border-top:1px solid var(--linea)}
+.ficha dt{font:700 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rosac)}
+.ficha dd{margin:4px 0 0;font-weight:600;line-height:1.3}
+.tarjeta-cta{border-radius:28px;padding:clamp(26px,4vw,40px);text-align:center}
+.tarjeta-cta h3{font-size:clamp(28px,3vw,36px);margin-bottom:12px}
+.tarjeta-cta p{color:var(--suave);margin:0 0 24px}
+.tarjeta-cta .dato{display:block;margin-top:16px;font-size:14px;color:var(--suave)}
+@media(max-width:860px){.consul{grid-template-columns:minmax(0,1fr)}.consul .cab{text-align:center}.consul .lead{margin-left:auto}}
+
+/* Preguntas: el + gira a X, centrado */
+.faq{max-width:760px;margin:44px auto 0;display:grid;gap:12px}
+.faq details{border:1px solid var(--linea);border-radius:20px;background:rgba(44,36,49,.82);transition:border-color .35s,box-shadow .35s}
+.faq details[open],.faq details:hover{border-color:rgba(233,183,203,.5);box-shadow:0 18px 44px -26px var(--rosa)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;min-height:56px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.mas{flex:none;position:relative;width:30px;height:30px;border-radius:50%;border:1px solid rgba(233,183,203,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .35s}
+.mas::before,.mas::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.6px;margin:-.8px 0 0 -6px;border-radius:2px;background:var(--rosac)}
+.mas::after{transform:rotate(90deg)}
+.faq details[open] .mas{transform:rotate(135deg);background:rgba(211,140,166,.16)}
+.faq .resp{padding:0 22px 20px;color:var(--suave)}
+.faq .resp p{margin:0}
+.faq details.pend{border-style:dashed}
+
+.cierre{text-align:center;background:radial-gradient(70% 60% at 50% 100%,rgba(211,140,166,.2),transparent 70%)}
+.cierre p{color:var(--suave);margin:16px auto 32px;max-width:32em}
+.cierre .acciones{justify-content:center}
+
+footer{padding:30px 0 34px;color:var(--suave);font-size:14px;border-top:1px solid var(--linea);background:rgba(30,24,34,.7)}
+footer .in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer a{color:var(--rosac)}
+footer .pie a{color:var(--suave);margin-left:14px}footer .pie a:hover{color:var(--rosac)}
+@media(max-width:600px){footer .in{justify-content:center;text-align:center}}
+
+
+/* ===== Parte de día: marfil, limpia, editorial ===== */
+
+.dia{position:relative;z-index:1;border-radius:50% 50% 50% 50%/clamp(36px,6vw,80px) clamp(36px,6vw,80px) clamp(36px,6vw,80px) clamp(36px,6vw,80px);box-shadow:0 -1px 0 rgba(242,195,211,.8),0 1px 0 rgba(242,195,211,.8);background:linear-gradient(180deg,#F8F0EC 0%,#F5E8EA 45%,#EEE3EE 100%);--crema:#2A2130;--suave:#76666F;--linea:#E9DCDD;--rosac:#A8607C;--lila:#8A77B4;--ciruela:#2A2130;color:var(--crema)}
+.dia section.band{padding:clamp(70px,9vw,120px) 0}
+.dia section.band+section.band{border-top:1px solid var(--linea)}
+.dia .eti{color:var(--rosac)}
+.dia .eti b{display:none}
+.dia h2{font-size:clamp(38px,5vw,62px);font-weight:300}
+.dia .lead{font-weight:300;font-size:18px}
+.dia .btn{background:var(--crema);color:var(--marfil)}
+.dia .btn:hover{box-shadow:0 16px 40px -16px rgba(168,96,124,.55),0 0 0 6px rgba(168,96,124,.08)}
+.dia .btn::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent)}
+.dia .hueco,.dia .tel{background:rgba(255,255,255,.55);border-color:rgba(168,96,124,.45);color:var(--suave)}
+.dia .hueco b,.dia .tel b{color:var(--rosac)}
+
+/* Las tres partes: recorrido con teléfonos limpios */
+.recorrido{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:64px;text-align:center}
+.parte{display:flex;flex-direction:column;align-items:center}
+.movil{position:relative;width:min(100%,220px);aspect-ratio:220/429;border-radius:34px;padding:8px;background:#1C171E;border:1px solid #3E3344;box-shadow:0 30px 60px -40px rgba(42,33,48,.35);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s}
+.pant{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#2E2433}
+.pant img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.pant .vista2{position:absolute;inset:0;opacity:0;animation:vista2 8s ease-in-out infinite}
+@keyframes vista2{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.p-nav{position:absolute;left:10px;right:10px;bottom:10px;height:30px;border-radius:999px;background:rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;z-index:3}
+.p-nav i{border-radius:999px;display:grid;place-items:center}
+.p-nav i::before{content:"";width:9px;height:9px;border-radius:3px;border:1.4px solid rgba(247,239,234,.7)}
+.p-nav i.on{background:var(--rosapp)}.p-nav i.on::before{border-color:#2A2130}
+.parte.vivo .movil,.parte:hover .movil{transform:translateY(-10px);box-shadow:0 44px 70px -40px rgba(168,96,124,.55)}
+.num{margin-top:30px;font:700 12px/1 var(--mono);letter-spacing:.14em;color:var(--rosac)}
+.parte h3{font-size:38px;font-weight:400;margin:10px 0 0}
+.fino{display:block;width:100%;max-width:180px;height:1px;margin:16px auto;background:var(--linea);position:relative;overflow:hidden}
+.fino::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--rosac),transparent);transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.parte.vivo .fino::after,.parte:hover .fino::after{transform:scaleX(1)}
+.parte p{margin:0;color:var(--suave);font-weight:300;max-width:17em}
+.parte small{display:block;margin-top:12px;font:700 11px/1.3 var(--mono);color:var(--rosac);letter-spacing:.12em;text-transform:uppercase}
+/* Reels */
+.r-vid{position:absolute;inset:0 0 46px;background:linear-gradient(160deg,#C98AA2,#8E78B0 60%,#3A2D40)}
+.r-vid::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 38%,rgba(255,255,255,.55),transparent 70%);opacity:.6;transition:opacity 1.2s}
+.parte.vivo .r-vid::after{opacity:1}
+.r-play{position:absolute;left:50%;top:42%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid rgba(255,255,255,.95);display:grid;place-items:center}
+.r-play::before{content:"";border-left:12px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.r-lin{position:absolute;left:16px;height:6px;border-radius:6px;background:rgba(255,255,255,.85)}
+.r-lin.l1{bottom:80px;width:52%}.r-lin.l2{bottom:68px;width:34%;opacity:.7}
+.r-bar{position:absolute;left:16px;right:16px;bottom:52px;height:2px;border-radius:2px;background:rgba(255,255,255,.45);overflow:hidden}
+.r-bar::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.parte.vivo .r-bar::after{animation:rbar 5s linear infinite}
+@keyframes rbar{to{transform:scaleX(1)}}
+/* Catálogo */
+.c-rej{position:absolute;inset:34px 12px 52px;display:grid;gap:8px;align-content:start}
+.c-rej i{display:block;height:40px;border-radius:10px;background:rgba(255,255,255,.06)!important;position:relative}
+.c-rej i::before{content:"";position:absolute;left:6px;top:6px;width:28px;height:28px;border-radius:7px;background:var(--t)}
+.c-rej i::after{content:"";position:absolute;left:42px;right:10px;top:13px;height:5px;border-radius:5px;background:rgba(247,239,234,.6);box-shadow:0 10px 0 -0px rgba(242,195,211,.55)}
+.c-rej i{border-radius:12px;opacity:.55;transform:scale(.94);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.c-rej i:nth-child(1){--t:#E3A9C0}.c-rej i:nth-child(2){--t:#D9BFAF}.c-rej i:nth-child(3){--t:#BFAEDF}.c-rej i:nth-child(4){--t:#E3B4BB}.c-rej i:nth-child(5){--t:#CDB0CC}.c-rej i:nth-child(6){--t:#E0C2B5}
+.parte.vivo .c-rej i,.parte:hover .c-rej i{opacity:1;transform:none}
+.c-rej i:nth-child(2){transition-delay:.08s}.c-rej i:nth-child(3){transition-delay:.16s}.c-rej i:nth-child(4){transition-delay:.24s}.c-rej i:nth-child(5){transition-delay:.32s}.c-rej i:nth-child(6){transition-delay:.4s}
+/* Bolsa */
+.b-lis{position:absolute;inset:36px 12px 0;display:grid;gap:12px;align-content:start}
+.b-it{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);opacity:.4;transform:translateX(-10px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.b-it:nth-child(2){transition-delay:.15s}.b-it:nth-child(3){transition-delay:.3s}
+.parte.vivo .b-it,.parte:hover .b-it{opacity:1;transform:none}
+.b-it em{flex:none;width:26px;height:26px;border-radius:50%}
+.b-it:nth-child(1) em{background:#D7A5B8}.b-it:nth-child(2) em{background:#C9B3E4}.b-it:nth-child(3) em{background:#E3BDAA}
+.b-it span{flex:1;display:grid;gap:5px}.b-it span b,.b-it span i{display:block;height:5px;border-radius:5px;background:rgba(247,239,234,.55)}.b-it span i{width:60%}
+.b-pie{position:absolute;left:12px;right:12px;bottom:50px;height:30px;border-radius:999px;background:#F7EFEA}
+.pestanas{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;width:min(100%,420px);margin:44px auto 0;padding:6px;border-radius:999px;background:#2E2433;border:1px solid #3E3344;box-shadow:0 24px 50px -34px rgba(42,33,48,.7)}
+.pestanas button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:999px;background:transparent;color:#F7EFEA;font:500 15px/1 "Inter Tight",sans-serif;cursor:pointer;transition:background .45s cubic-bezier(.2,.8,.2,1),color .45s,transform .2s}
+.pestanas button:active{transform:scale(.97)}
+.pestanas button.on{background:var(--rosapp);color:#2A2130}
+.pestanas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.recorrido{margin-top:48px}
+.parte.act .movil{transform:translateY(-10px);box-shadow:0 44px 70px -40px rgba(168,96,124,.55)}
+.parte.act .fino::after{transform:scaleX(1)}
+.parte.act .c-rej i,.parte.act .b-it{opacity:1;transform:none}
+.parte.act .r-bar::after{animation:rbar 5s linear infinite}
+@media(max-width:860px){.recorrido{grid-template-columns:minmax(0,1fr);gap:56px}.movil{width:min(62%,220px)}}
+
+/* Pasos, consultoras y preguntas en versión limpia */
+.dia .pasos::before{background:var(--linea)}
+.dia .paso .n{background:#fff;border-color:var(--linea);color:var(--rosac)}
+.dia .pasos.vivo .paso .n{border-color:var(--rosac);box-shadow:0 0 0 6px rgba(168,96,124,.08)}
+.dia .paso h3{font-size:30px;font-weight:400}
+.dia .paso p{font-weight:300}
+.nota-bolsa{max-width:36em;margin:44px auto 0;text-align:center;color:var(--suave);font-weight:300;font-size:16px;padding-top:22px;border-top:1px solid var(--linea)}
+.dia .ficha{border-top-color:var(--linea)}
+.dia .tar{background:#fff;border:1px solid var(--linea);box-shadow:0 30px 60px -48px rgba(42,33,48,.35)}
+.dia .tar::before{background:radial-gradient(70% 55% at 50% 0%,rgba(233,183,203,.35),transparent 70%)}
+.dia .tar:hover,.dia .tar.vivo{border-color:rgba(168,96,124,.45);box-shadow:0 36px 70px -44px rgba(168,96,124,.6)}
+.dia .tarjeta-cta h3{font-size:clamp(32px,3.4vw,42px);font-weight:400}
+.dia .faq{gap:0;border-top:1px solid var(--linea)}
+.dia .faq details{background:transparent;border:0;border-bottom:1px solid var(--linea);border-radius:0;box-shadow:none}
+.dia .faq details[open],.dia .faq details:hover{box-shadow:none}
+.dia .faq summary{font-family:Tinos,"Times New Roman",serif;font-weight:500;font-size:22px;padding:20px 4px}
+.dia .faq .resp{padding:0 4px 22px;font-weight:300}
+.dia .faq details.pend{border-bottom-style:dashed}
+.dia .mas{border-color:var(--linea)}.dia .mas::before,.dia .mas::after{background:var(--rosac)}
+.dia .faq details[open] .mas{background:rgba(168,96,124,.08)}
+.dia+.cierre{position:relative}
+.cierre{position:relative;z-index:1}
+.cierre .in{position:relative}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sube{opacity:1;transform:none}html{scroll-behavior:auto}.c-rej i,.b-it{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="petalos" aria-hidden="true"></canvas><div class="velo" aria-hidden="true"></div>
+
+<nav><div class="in">
+<a class="marca" href="#" aria-label="Iris, inicio"><img src="iris-av.webp" alt="" width="34" height="34"><b class="nom">Iris</b><small>de Ari Labs</small></a>
+<div class="enl"><a class="l" href="#que-es">Qué es</a><a class="l" href="#como">Cómo funciona</a><a class="l" href="#consultoras">Para consultoras</a><a class="btn chico" href="https://iris.arilabs.mx/" target="_blank" rel="noopener">Abrir Iris</a></div>
+</div></nav>
+
+<main>
+<header class="hero"><div class="in">
+<div>
+<span class="chip sube d1"><i></i>Un producto de Ari Labs</span>
+<h1 class="sube d2"><span class="nom">Iris</span>Tu catálogo de belleza, en video.</h1>
+<p class="sube d3">Tus clientas descubren productos, comparan tonos y preparan su selección desde el teléfono. Como un tocador que llevan en la bolsa.</p>
+<div class="acciones sube d4"><a class="btn" href="https://iris.arilabs.mx/" target="_blank" rel="noopener">Abrir Iris</a><a class="btn claro" href="#como">Cómo funciona</a></div>
+</div>
+<div class="orbe sube d2" id="orbe" role="img" aria-label="Iris, personaje rosa con pétalos lila">
+<span class="halo"></span>
+<span class="orbita"><i></i><i></i></span><span class="orbita o2"><i></i><i></i></span>
+<span class="chispa c1"></span><span class="chispa c2"></span><span class="chispa c3"></span>
+<span class="fig"><img src="iris-av.webp" alt="" width="512" height="512"><video src="iris-motion.webm" muted playsinline preload="auto" aria-hidden="true"></video></span>
+</div>
+</div></header>
+
+<div class="dia">
+<section class="band" id="que-es"><div class="in">
+<div class="cab"><span class="eti">Qué es</span><h2>Todo el catálogo, <em>en el teléfono de tu clienta.</em></h2><p class="lead">Iris reúne la temporada en un solo lugar. Tu clienta lo abre con un enlace y lo recorre a su ritmo, en tres partes.</p></div>
+<div class="pestanas" role="tablist" aria-label="Las tres partes de Iris"><button class="on" data-i="0" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10.5 9.5v5l4-2.5z"/></svg>Explorar</button><button data-i="1" role="tab"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Catálogo</button><button data-i="2" role="tab"><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1 11.5a1.5 1.5 0 0 1-1.5 1.5H8a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Bolsa</button></div>
+<div class="recorrido">
+<article class="parte"><div class="movil"><div class="pant"><img src="pant-reels.webp" alt="Explorar en Iris: reels de productos" width="420" height="833" loading="lazy" decoding="async"></div></div><span class="num">01</span><h3>Explorar</h3><span class="fino"></span><p>Reels de productos: videos cortos de cada uno, para descubrir qué hay y cómo se ve.</p></article>
+<article class="parte"><div class="movil"><div class="pant"><img src="pant-cat01.webp" alt="Catálogo de Iris: categorías" width="420" height="842" loading="lazy" decoding="async"><img class="vista2" src="pant-cat02.webp" alt="Catálogo de Iris: dentro de Labiales" width="420" height="842" loading="lazy" decoding="async"></div></div><span class="num">02</span><h3>Catálogo</h3><span class="fino"></span><p>Los productos de la temporada en un solo lugar, con buscador y categorías.</p><small>Hoy: noviembre y diciembre 2026</small></article>
+<article class="parte"><div class="movil"><div class="pant"><img src="pant-bolsa.webp" alt="Bolsa de Iris en el teléfono" width="420" height="833" loading="lazy" decoding="async"></div></div><span class="num">03</span><h3>Bolsa</h3><span class="fino"></span><p>Tu clienta guarda lo que le gusta y prepara su selección.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="como"><div class="in">
+<div class="cab"><span class="eti"><b>02</b>Cómo funciona</span><h2>Descubre, elige <em>y confírmalo.</em></h2></div>
+<div class="pasos" id="pasos"><span class="llena"></span>
+<div class="paso"><div class="n">1</div><h3>Descubre</h3><p>Tu clienta ve los productos en video.</p></div>
+<div class="paso"><div class="n">2</div><h3>Elige su tono</h3><p>Revisa las opciones de cada producto y escoge la suya.</p></div>
+<div class="paso"><div class="n">3</div><h3>Te lo confirma</h3><p>Arma su Bolsa y te la manda por WhatsApp.</p></div>
+</div>
+<p class="nota-bolsa">Su bolsa es una lista: no reserva productos ni genera cobros. Tu clienta te la confirma por WhatsApp, y el precio final y la entrega los acuerdan ahí.</p>
+</div></section>
+
+<section class="band" id="consultoras"><div class="in consul">
+<div class="cab"><span class="eti"><b>03</b>Para consultoras</span><h2>Hecho para consultoras <em>de belleza en México.</em></h2><p class="lead">Iris nace en Ari Labs, en Mérida, para que una consultora muestre su catálogo como hoy se ve todo en redes: en video y desde el teléfono.</p>
+<dl class="ficha"><div><dt>Categoría</dt><dd>Catálogo en video</dd></div><div><dt>Estado</dt><dd>En línea</dd></div></dl>
+</div>
+<div class="tar tarjeta-cta"><h3>¿Eres consultora?</h3><p>Escríbenos por WhatsApp y te contamos cómo tener Iris para tus clientas.</p><a class="btn" href="https://wa.me/529989201612?text=Hola%2C%20soy%20consultora%20y%20me%20interesa%20Iris" target="_blank" rel="noopener">Escríbenos por WhatsApp</a><span class="dato">O al correo contacto.arilabs@gmail.com</span><div class="linea-tar"></div></div>
+</div></section>
+
+<section class="band" id="preguntas"><div class="in">
+<div class="cab"><span class="eti"><b>04</b>Preguntas</span><h2>Lo que nos preguntan.</h2></div>
+<div class="faq">
+<details><summary>¿Cómo abre Iris mi clienta?<span class="mas" aria-hidden="true"></span></summary><div class="resp"><p>Con un enlace, desde el navegador de su teléfono.</p></div></details>
+<details><summary>¿Quién hace Iris?<span class="mas" aria-hidden="true"></span></summary><div class="resp"><p>Ari Labs, un estudio de productos de Mérida, Yucatán.</p></div></details>
+<details><summary>¿Cómo se carga mi catálogo en Iris?<span class="mas" aria-hidden="true"></span></summary><div class="resp"><p>Tú no cargas nada. Nosotros mantenemos el catálogo al día; tú solo compartes tu enlace.</p></div></details>
+</div>
+</div></section>
+
+</div>
+<section class="band cierre"><div class="in">
+<h2>Abre Iris <em>y recórrelo.</em></h2>
+<p>Así lo ven tus clientas: el catálogo de la temporada, en video.</p>
+<div class="acciones"><a class="btn" href="https://iris.arilabs.mx/" target="_blank" rel="noopener">Abrir Iris</a></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<span>Iris es un producto de <a href="https://arilabs.mx/" target="_blank" rel="noopener">Ari Labs</a> · Mérida, Yucatán</span>
+<span class="pie">© 2026 Ari Labs<a href="https://arilabs.mx/privacidad.html" target="_blank" rel="noopener">Privacidad</a><a href="https://arilabs.mx/terminos.html" target="_blank" rel="noopener">Términos</a></span>
+</div></footer>
+
+<script>
+{
+/* Pétalos que suben: dibujados una vez y reusados, menos en celulares chicos, no se detienen al bajar */
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const debil=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+const DPR=Math.min(devicePixelRatio||1,debil?1.25:1.75);
+const lienzo=document.getElementById('petalos'),x=lienzo.getContext('2d');
+function petalo(a,b){const s=document.createElement('canvas');s.width=48;s.height=64;const g=s.getContext('2d');const gr=g.createLinearGradient(0,0,0,64);gr.addColorStop(0,a);gr.addColorStop(1,b);g.fillStyle=gr;g.beginPath();g.moveTo(24,2);g.bezierCurveTo(46,16,44,52,24,62);g.bezierCurveTo(4,52,2,16,24,2);g.fill();return s}
+function brillo(){const s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d'),gr=g.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,245,250,1)');gr.addColorStop(.25,'rgba(247,239,234,.8)');gr.addColorStop(.5,'rgba(211,140,166,.3)');gr.addColorStop(1,'rgba(211,140,166,0)');g.fillStyle=gr;g.fillRect(0,0,32,32);return s}
+const SP=[petalo('rgba(233,183,203,.95)','rgba(211,140,166,.75)'),petalo('rgba(200,186,236,.95)','rgba(169,149,211,.7)'),brillo()];
+const movil=innerWidth<700,f=(movil?.5:1)*(debil?.6:1);
+const R=(a,b)=>a+Math.random()*(b-a);
+let W=0,H=0,ps=[],fr=[],ult=0,corre=false;
+function nace(p,ini){p.y=ini?Math.random():1.08;p.x=Math.random();p.bri=Math.random()<.35;p.sp=p.bri?2:(Math.random()<.5?0:1);p.s=p.bri?R(10,22):R(9,18);p.v=p.bri?R(.0003,.0006):R(.00035,.0008);p.ph=Math.random()*6.28;p.sw=R(.006,.016);p.sf=R(.0003,.0006);p.rot=Math.random()*6.28;p.rv=R(-.0012,.0012);p.a=p.bri?R(.35,.7):R(.22,.45)}
+for(let i=0,n=Math.round(46*f)+6;i<n;i++){const p={};nace(p,true);ps.push(p)}
+function tam(){const w=Math.round(innerWidth*DPR),h=Math.round(innerHeight*DPR);if(w===W&&Math.abs(h-H)<H*.15)return;W=lienzo.width=w;H=lienzo.height=h;if(quieto)pinta(0)}
+function pinta(t){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+for(const p of ps){const px=(p.x+Math.sin(t*p.sf+p.ph)*p.sw)*W,py=p.y*H;let a=p.a;a*=p.y>.88?(1.08-p.y)/.2:(p.y<.12?Math.max(0,p.y)/.12:1);if(a<=.01)continue;
+const z=p.s*DPR;x.globalAlpha=Math.min(1,a);
+if(p.bri){x.setTransform(1,0,0,1,0,0);x.drawImage(SP[2],px-z/2,py-z/2,z,z)}
+else{const r=p.rot+t*p.rv,c=Math.cos(r),s=Math.sin(r);x.setTransform(c,s,-s,c,px,py);x.drawImage(SP[p.sp],-z*.375,-z/2,z*.75,z)}}
+x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}
+function paso(t){if(document.hidden){corre=false;ult=0;return}
+const dt=ult?Math.min(t-ult,48):16;ult=t;fr.push(dt);
+if(fr.length>=45){const m=fr.reduce((a,b)=>a+b)/fr.length;fr=[];if(m>21&&ps.length>12)ps=ps.filter((p,i)=>i%2===0)}
+const k=dt/16;for(const p of ps){p.y-=p.v*k;if(p.y<-.08)nace(p,false)}
+pinta(t);requestAnimationFrame(paso)}
+function arranca(){if(quieto){pinta(0);return}if(!corre&&!document.hidden){corre=true;ult=0;requestAnimationFrame(paso)}}
+tam();addEventListener('resize',tam,{passive:true});document.addEventListener('visibilitychange',arranca);arranca();
+
+/* Tarjetas y pasos se encienden solos al pasar por el centro de la pantalla */
+if('IntersectionObserver' in window){
+const luz=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('vivo',e.isIntersecting)),{rootMargin:'-34% 0px -34% 0px'});
+document.querySelectorAll('.tar').forEach(el=>luz.observe(el));
+const pasosObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vivo');pasosObs.disconnect()}}),{threshold:.5});
+const pa=document.getElementById('pasos');if(pa)pasosObs.observe(pa);
+}else{document.querySelectorAll('.tar,.parte,#pasos').forEach(el=>el.classList.add('vivo'))}
+
+/* Barra fija: sólida, solo marca su línea al bajar */
+const barra=document.querySelector('nav');addEventListener('scroll',()=>barra.classList.toggle('bajo',scrollY>8),{passive:true});
+
+/* La barra de pestañas recorre sola Reels, Catálogo y Bolsa mientras la sección está a la vista */
+const tabs=[...document.querySelectorAll('.pestanas button')],partes=[...document.querySelectorAll('.parte')];
+let cur=0,timer=null;
+const marca=i=>{cur=i;tabs.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});partes.forEach((p,k)=>p.classList.toggle('act',k===i))};
+const ciclo=()=>{clearInterval(timer);if(!quieto)timer=setInterval(()=>marca((cur+1)%3),3200)};
+tabs.forEach((b,i)=>b.addEventListener('click',()=>{marca(i);ciclo();if(innerWidth<860)partes[i].scrollIntoView({behavior:quieto?'auto':'smooth',block:'center'})}));
+if(tabs.length){marca(0);if('IntersectionObserver' in window){const vista=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)ciclo();else clearInterval(timer)}),{threshold:.25});vista.observe(document.getElementById('que-es'))}else ciclo()}
+
+/* Iris se mueve al cargar y cada vez que la tocas; si el teléfono no puede con el video, se queda la figura */
+const orbe=document.getElementById('orbe'),vid=orbe&&orbe.querySelector('video');
+if(vid&&!quieto){let ok=true;
+vid.addEventListener('error',()=>{ok=false;orbe.classList.remove('anima')});
+vid.addEventListener('ended',()=>orbe.classList.remove('anima'));
+const play=()=>{if(!ok||!vid.paused)return;vid.currentTime=0;const pr=vid.play();if(pr)pr.then(()=>orbe.classList.add('anima')).catch(()=>{})};
+orbe.addEventListener('click',play);orbe.addEventListener('mouseenter',play);
+setTimeout(play,900);}
+}
+</script>
+</body>
+</html>
