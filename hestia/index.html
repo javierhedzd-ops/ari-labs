@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tu restaurante en línea, sin escribir un solo producto. Sube tu menú como ya lo tienes. Hestia lo arma por ti. Gratis para empezar.">
+<meta name="theme-color" content="#14110E">
+<link rel="canonical" href="https://arilabs.mx/hestia/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hestia">
+<meta property="og:title" content="Hestia · Tu restaurante en línea, sin escribir un solo producto">
+<meta property="og:description" content="Sube tu menú como ya lo tienes. Hestia lo arma por ti. Gratis para empezar.">
+<meta property="og:url" content="https://arilabs.mx/hestia/">
+<meta property="og:image" content="https://arilabs.mx/hestia/og-hestia.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arilabs.mx/hestia/og-hestia.jpg">
+<script>(function(){var h=location.hostname,pub=/(^|\.)arilabs\.mx$|github\.io$/.test(h);if(!pub||typeof claude!=="undefined")document.documentElement.classList.add("edicion")})();</script>
+<style>html:not(.edicion) [data-pendiente]{display:none!important}html:not(.edicion) .hero .in{grid-template-columns:minmax(0,1fr)!important;max-width:880px}</style>
+<title>Hestia · Tu restaurante en línea, sin escribir un solo producto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+
+:root{color-scheme:dark;--noche:#14110E;--brasa:#1c1814;--carbon:#26201b;--crema:#F4EFE6;--papel:#fbf8f2;--suave:#b5ada4;--linea:#2f2822;--acento:#C8421F;--fuego:#C8662E;--oro:#E0A43A;--tinta:#14110E;--ceniza:#6F675F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth;background:var(--noche)}
+body{margin:0;background:var(--noche);color:var(--crema);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.04;margin:0}
+.band{position:relative;padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+nav{position:fixed;inset:0 0 auto;z-index:20;padding:12px max(5vw,16px);background:rgba(20,17,14,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(224,164,58,.12)}
+nav .in{display:flex;align-items:center;gap:22px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Marcellus,serif;font-size:26px;margin-right:auto;color:var(--crema);text-decoration:none}
+.logo img{height:34px;width:auto;display:block}
+nav a.l{color:var(--suave);text-decoration:none;font-size:15px;transition:color .2s}
+nav a.l:hover{color:var(--oro)}
+@media(max-width:700px){nav a.l{display:none}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:999px;background:#C8421F;color:#fff;font:600 16px "Inter Tight",sans-serif;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -10px rgba(200,66,31,.7);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(224,164,58,.6)}
+.btn:focus-visible{outline:3px solid var(--oro);outline-offset:4px}
+.btn.sm{min-height:42px;padding:0 20px;font-size:14px}
+.btn .fl{display:inline-block;transition:transform .25s}.btn:hover .fl{transform:translateX(4px)}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;align-items:center;padding-top:110px;overflow:hidden;background:radial-gradient(120% 80% at 50% 118%,#7a2a10 0%,#3a160b 35%,var(--noche) 70%)}
+#brasas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);z-index:0;opacity:.6}
+.g1{width:55vw;height:55vw;left:-15vw;bottom:-25vw;background:#C8421F;animation:flota 14s ease-in-out infinite}
+.g2{width:40vw;height:40vw;right:-10vw;top:10%;background:#A9481F;animation:flota 18s ease-in-out infinite reverse}
+.g3{width:30vw;height:30vw;left:35%;bottom:-12vw;background:#E0A43A;opacity:.4;animation:flota 11s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-3vw) scale(1.12)}}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid rgba(224,164,58,.3);background:rgba(224,164,58,.08);color:var(--oro);font-size:14px;margin-bottom:22px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--fuego);box-shadow:0 0 12px var(--fuego);animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.35}}
+.hero h1{font-size:clamp(42px,6.6vw,80px);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(100deg,#F4BE55,#E0A43A 35%,#C8662E 60%,#F4BE55);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fuego 6s linear infinite}
+@keyframes fuego{to{background-position:-250% 0}}
+.hero p.sub{font-size:clamp(18px,1.8vw,21px);color:var(--suave);margin:22px 0 32px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.gratis{color:var(--suave);font-size:15px}
+.gratis b{color:var(--oro);font-weight:600}
+.sube{opacity:0;transform:translateY(24px);animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+@keyframes sube{to{opacity:1;transform:none}}
+
+.tel{position:relative;width:min(100%,320px);aspect-ratio:9/18.5;margin:0 auto;border-radius:44px;padding:12px;background:linear-gradient(160deg,#26201b,#14110E);box-shadow:0 0 0 1px rgba(224,164,58,.25),0 40px 100px -20px rgba(200,66,31,.55),0 0 120px -30px rgba(224,164,58,.6);animation:levita 7s ease-in-out infinite}
+@keyframes levita{50%{transform:translateY(-14px) rotate(-1deg)}}
+.tel.sube{opacity:0;transform:none;animation:aparece 1s ease .45s forwards,levita 7s ease-in-out 1.5s infinite}
+@keyframes aparece{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tel.sube{opacity:1}}
+.pantalla{height:100%;border-radius:34px;background:linear-gradient(180deg,#fffaf0,#F4EFE6);display:grid;place-items:center;text-align:center;padding:26px;color:#6F675F;font-size:14px;border:2px dashed rgba(200,66,31,.3);overflow:hidden;position:relative}
+.pantalla b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:21px;color:var(--tinta);margin-bottom:8px}
+.pantalla::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);background-size:250% 100%;animation:brillo 5s ease-in-out infinite}
+@keyframes brillo{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;color:var(--suave);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint span{width:22px;height:34px;border:1.5px solid rgba(224,164,58,.4);border-radius:12px;position:relative}
+.scroll-hint span::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--oro);animation:rueda 1.8s ease-in-out infinite}
+@keyframes rueda{60%{transform:translateY(10px);opacity:0}}
+@media(max-height:700px){.scroll-hint{display:none}}
+
+/* MARQUESINA */
+.cinta{position:relative;background:linear-gradient(90deg,#A9481F,#C8421F 50%,#A9481F);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Marcellus,serif;font-size:clamp(20px,2.4vw,28px);border-block:1px solid var(--linea)}
+.cinta div{display:inline-flex;gap:40px;animation:corre 28s linear infinite;padding-right:40px}
+.cinta span::after{content:"✦";margin-left:40px;color:var(--oro)}
+.cinta::before,.cinta::after{content:"";position:absolute;left:0;right:0;height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'%3E%3Cpath d='M0 11h6V3h10v6h-6V6' fill='none' stroke='%23E0A43A' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;opacity:.55}.cinta::before{top:3px}.cinta::after{bottom:3px;transform:scaleY(-1)}
+.cinta{padding:26px 0}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* PASOS */
+.pasos{background:var(--crema);color:var(--tinta)}
+.pasos h2,.demo h2,.planes h2,.faq h2{font-size:clamp(34px,4.6vw,56px)}
+.pasos .lead{color:#6F675F;font-size:18px;margin:14px 0 0;max-width:32em}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+@media(max-width:760px){.tres{grid-template-columns:minmax(0,1fr)}}
+.paso{position:relative;background:var(--papel);border:1px solid #e3dbcf;border-radius:28px;padding:34px 28px;overflow:hidden;transition:transform .35s,box-shadow .35s}
+.paso:hover,.paso.vivo{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(200,66,31,.45)}
+.paso svg{width:56px;height:56px;margin-bottom:22px}
+.paso h3{font-size:clamp(34px,3.6vw,46px);color:var(--acento)}
+.paso p{color:#6F675F;margin:10px 0 0;font-size:17px}
+.paso .n{position:absolute;right:-6px;top:-30px;font-family:Marcellus,serif;font-size:170px;line-height:1;color:rgba(200,66,31,.07)}
+
+/* DEMO */
+.demo{background:var(--brasa);overflow:hidden}
+.demo::before{content:"";position:absolute;width:60vw;height:60vw;right:-20vw;top:-20vw;border-radius:50%;background:radial-gradient(circle,rgba(200,66,31,.25),transparent 65%);animation:flota 16s ease-in-out infinite}
+.demo .in{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media(max-width:860px){.demo .in{grid-template-columns:minmax(0,1fr)}}
+.demo p{color:var(--suave);font-size:18px}
+.menu{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.menu li{border:1px solid rgba(224,164,58,.25);background:rgba(224,164,58,.07);color:var(--crema);border-radius:999px;padding:8px 16px;font-size:15px}
+.nota{font-size:13px;color:#8C847B;margin-top:14px}
+.hueco{min-height:420px;border-radius:32px;border:2px dashed rgba(224,164,58,.3);background:linear-gradient(160deg,rgba(224,164,58,.08),rgba(20,17,14,.4));display:grid;place-items:center;text-align:center;padding:28px;color:var(--suave)}
+.hueco b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:24px;color:var(--crema);margin-bottom:8px}
+
+/* PLANES */
+.planes{background:radial-gradient(110% 75% at 50% 110%,#6a220d,#2a120a 45%,var(--noche) 75%);overflow:hidden}
+.planes .lead{color:var(--suave);font-size:18px;max-width:34em;margin:14px 0 0}
+.escalera{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:56px;align-items:end}
+@media(max-width:860px){.escalera{grid-template-columns:minmax(0,1fr);align-items:stretch}}
+.esc{position:relative;border-radius:28px;padding:30px 28px;background:rgba(42,24,16,.75);border:1px solid var(--linea);overflow:hidden;transition:transform .35s}
+.esc:hover,.esc.vivo{transform:translateY(-6px)}
+.esc:nth-child(1){min-height:260px}.esc:nth-child(2){min-height:320px}.esc:nth-child(3){min-height:380px}
+@media(max-width:860px){.esc:nth-child(n){min-height:0}}
+.esc::before{content:"";position:absolute;inset:auto -30% -40% -30%;height:70%;border-radius:50%;filter:blur(40px);opacity:.5;z-index:0}
+.esc:nth-child(1)::before{background:#E0A43A;opacity:.4}
+.esc:nth-child(2)::before{background:#C8662E;opacity:.35}
+.esc:nth-child(3)::before{background:#C8421F;opacity:.55;animation:late 3s ease-in-out infinite}
+.esc>*{position:relative;z-index:1}
+.esc h3{font-size:40px}
+.esc .tag{display:inline-block;font-size:13px;border-radius:999px;padding:4px 13px;margin-bottom:18px;border:1px solid rgba(224,164,58,.3);color:var(--oro)}
+.esc.hoy{background:var(--crema);color:var(--tinta);border-color:var(--crema)}
+.esc.hoy .tag{background:#2c7a4b;border-color:#2c7a4b;color:#fff}
+.esc p{margin:12px 0 0;color:var(--suave);font-size:16px}
+.esc.hoy p{color:#6F675F}
+
+/* FAQ */
+.faq{background:var(--crema);color:var(--tinta)}
+.faq .in{max-width:820px}
+details{border-bottom:1px solid #e3dbcf;padding:22px 0}
+summary{cursor:pointer;font-family:Marcellus,serif;font-size:clamp(20px,2.2vw,24px);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:36px;height:36px;border-radius:50%;background-color:var(--tinta);background-image:linear-gradient(var(--crema),var(--crema)),linear-gradient(var(--crema),var(--crema));background-size:14px 2px,2px 14px;background-position:center;background-repeat:no-repeat;transform-origin:50% 50%;transition:transform .35s cubic-bezier(.4,0,.2,1),background-color .35s}
+details[open] summary::after{transform:rotate(45deg);background-color:var(--acento)}
+details p{color:#6F675F;margin:12px 0 0;font-size:17px}
+
+/* CIERRE */
+.cierre{text-align:center;overflow:hidden;background:radial-gradient(100% 90% at 50% 112%,#a8381a,#4a1a0c 40%,var(--noche) 75%)}
+#brasas2{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.cierre h2{font-size:clamp(38px,5.6vw,68px);max-width:14em;margin:0 auto 34px}
+.cierre .gratis{display:block;margin-top:16px}
+footer{background:var(--noche);padding:30px max(5vw,16px);color:#8C847B;font-size:14px;text-align:center;border-top:1px solid var(--linea)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sube{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+<a class="logo" href="#inicio"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMjAgLTkwMyAxMjg0MCAzMjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhlc3RpYSI+PHRpdGxlPkhlc3RpYTwvdGl0bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJoZyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxNDM0Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNEJFNTUiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0UwQTQzQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M4NjYyRSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0iYnIiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIwIiBzdGREZXZpYXRpb249IjE2MCIgZmxvb2QtY29sb3I9IiNFMEE0M0EiIGZsb29kLW9wYWNpdHk9IjAuNiIvPjwvZmlsdGVyPjxtYXNrIGlkPSJlcyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTIyMCIgeT0iLTkwMyIgd2lkdGg9IjEyODQwIiBoZWlnaHQ9IjMyNDAiPjxyZWN0IHg9Ii0yMjAiIHk9Ii05MDMiIHdpZHRoPSIxMjg0MCIgaGVpZ2h0PSIzMjQwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAyMy4wMCIgeT0iMTUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTEzNCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjQ5ODYuMDAiIHk9IjE1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjExMzQiIGZpbGw9IiMwMDAiLz48cmVjdCB4PSI1OTIyLjAwIiB5PSIxNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTM0IiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iOTAyNi4wMCIgeT0iMTUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTEzNCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjEwMzE5LjAwIiB5PSIxNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTM0IiBmaWxsPSIjMDAwIi8+PC9tYXNrPjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC02ODMpIHNjYWxlKDI4LjU3KSB0cmFuc2xhdGUoLTEgLTEpIj48cmVjdCB4PSI0MC4wMCIgeT0iOC4wMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjExIiByeD0iMy42IiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InJvdGF0ZSgwLjAwIDUwIDUwKSIvPjxyZWN0IHg9IjQwLjAwIiB5PSI4LjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTEiIHJ4PSIzLjYiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0icm90YXRlKDcyLjAwIDUwIDUwKSIvPjxyZWN0IHg9IjQwLjAwIiB5PSIyLjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTEiIHJ4PSIzLjYiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0icm90YXRlKDE1NS4wMCA1MCA1MCkiLz48cmVjdCB4PSI0MC4wMCIgeT0iOC4wMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjExIiByeD0iMy42IiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYuMDAgNTAgNTApIi8+PHJlY3QgeD0iNDAuMDAiIHk9IjguMDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMSIgcng9IjMuNiIgZmlsbD0iI2Y0ZWZlNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4LjAwIDUwIDUwKSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjZjRlZmU2Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMTEuNSIgZmlsbD0iI2M4NDIxZiIvPjwvZz48ZyBtYXNrPSJ1cmwoI2VzKSI+PHBhdGggZD0iTTExMzUgNjg2UTEwOTUgNjg3IDEwMzUuMCA2ODcuNVE5NzUgNjg4IDkwNC41IDY4OS4wUTgzNCA2OTAgNzU3LjUgNjkwLjVRNjgxIDY5MSA2MDguMCA2OTEuNVE1MzUgNjkyIDQ2OS4wIDY5MS4wUTQwMyA2OTAgMzU0IDY4OFYzOTFRMzU0IDMwNiAzNTYuNSAyNDIuNVEzNTkgMTc5IDM2Mi41IDEzMy4wUTM2NiA4NyAzNzEuNSA1Ni4wUTM3NyAyNSAzODMgNFYwSDE0M1Y0UTE0OSAyNSAxNTQuNSA1Ni4wUTE2MCA4NyAxNjQuMCAxMzMuMFExNjggMTc5IDE3MC4wIDI0Mi41UTE3MiAzMDYgMTcyIDM5MVYxMDQyUTE3MiAxMTI3IDE3MC4wIDExOTAuNVExNjggMTI1NCAxNjQuMCAxMzAwLjVRMTYwIDEzNDcgMTU0LjUgMTM3OC4wUTE0OSAxNDA5IDE0MyAxNDMwVjE0MzRIMzgzVjE0MzBRMzc3IDE0MDkgMzcxLjUgMTM3OC4wUTM2NiAxMzQ3IDM2Mi41IDEzMDAuNVEzNTkgMTI1NCAzNTYuNSAxMTkwLjVRMzU0IDExMjcgMzU0IDEwNDJWNzg2UTQwNiA3ODQgNDcyLjAgNzgzLjVRNTM4IDc4MyA2MTAuMCA3ODMuNVE2ODIgNzg0IDc1Ni41IDc4NS4wUTgzMSA3ODYgOTAwLjUgNzg3LjVROTcwIDc4OSAxMDMwLjUgNzkxLjBRMTA5MSA3OTMgMTEzNSA3OTVWMTA0MlExMTM1IDExMjcgMTEzMi41IDExOTAuNVExMTMwIDEyNTQgMTEyNi41IDEzMDAuNVExMTIzIDEzNDcgMTExNy41IDEzNzguMFExMTEyIDE0MDkgMTEwNiAxNDMwVjE0MzRIMTM0NlYxNDMwUTEzNDAgMTQwOSAxMzM0LjUgMTM3OC4wUTEzMjkgMTM0NyAxMzI1LjAgMTMwMC41UTEzMjEgMTI1NCAxMzE5LjAgMTE5MC41UTEzMTcgMTEyNyAxMzE3IDEwNDJWMzkxUTEzMTcgMzA2IDEzMTkuMCAyNDIuNVExMzIxIDE3OSAxMzI1LjAgMTMzLjBRMTMyOSA4NyAxMzM0LjUgNTYuMFExMzQwIDI1IDEzNDYgNFYwSDExMDZWNFExMTEyIDI1IDExMTcuNSA1Ni4wUTExMjMgODcgMTEyNi41IDEzMy4wUTExMzAgMTc5IDExMzIuNSAyNDIuNVExMTM1IDMwNiAxMTM1IDM5MVoiIGZpbGw9InVybCgjaGcpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcwIDE0MzQpIHNjYWxlKDEgLTEpIiBmaWx0ZXI9InVybCgjYnIpIi8+PHBhdGggZD0iTTE0MyAxNDM0UTI2OCAxNDM0IDM5MS41IDE0MzUuMFE1MTUgMTQzNiA2MTguMCAxNDM3LjVRNzIxIDE0MzkgNzk0LjAgMTQ0Mi4wUTg2NyAxNDQ1IDg5MyAxNDUwTDg0NCAxMzE3UTgxMSAxMzI2IDc2NyAxMzMzUTcyOSAxMzM5IDY3NC41IDEzNDQuNVE2MjAgMTM1MCA1NDkgMTM1MFE1MjUgMTM1MCA0OTEuNSAxMzQ4LjVRNDU4IDEzNDcgNDI3IDEzNDVRMzkxIDEzNDMgMzU0IDEzNDFWNzk1UTQ1NyA3OTYgNTQwLjAgODAxLjBRNjIzIDgwNiA2ODEgODExUTc0OSA4MTcgODAxIDgyNUw3NzAgNjgwUTcwMSA2ODkgNjI5IDY5N1E1NjcgNzA0IDQ5NC4wIDcwOS41UTQyMSA3MTUgMzU0IDcxNVY4OFE0NzIgODggNTcxLjAgOTguMFE2NzAgMTA4IDc0NCAxMjFRODMwIDEzNSA5MDEgMTU0TDg3MiAtOFE4NjAgLTcgODM2LjAgLTYuMFE4MTIgLTUgNzgyLjUgLTQuMFE3NTMgLTMgNzIwLjUgLTIuNVE2ODggLTIgNjU5LjAgLTEuNVE2MzAgLTEgNjA3LjUgLTAuNVE1ODUgMCA1NzUgMEgxNDNWNFExNDkgMjUgMTU0LjUgNTYuMFExNjAgODcgMTY0LjAgMTMzLjBRMTY4IDE3OSAxNzAuMCAyNDIuNVExNzIgMzA2IDE3MiAzOTFWMTA0MlExNzIgMTEyNyAxNzAuMCAxMTkwLjVRMTY4IDEyNTQgMTY0LjAgMTMwMC41UTE2MCAxMzQ3IDE1NC41IDEzNzguMFExNDkgMTQwOSAxNDMgMTQzMFYxNDM0WiIgZmlsbD0iI2Y0ZWZlNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTY2OSAxNDM0KSBzY2FsZSgxIC0xKSIvPjxwYXRoIGQ9Ik03NDEgMTIwNkg3MTlRNzExIDEyMjkgNjkzLjUgMTI1OC4wUTY3NiAxMjg3IDY0Ny41IDEzMTIuNVE2MTkgMTMzOCA1NzguNSAxMzU1LjBRNTM4IDEzNzIgNDgzIDEzNzJRNDM0IDEzNzIgMzk2LjAgMTM1Ny4wUTM1OCAxMzQyIDMzMi41IDEzMTUuMFEzMDcgMTI4OCAyOTQuMCAxMjUxLjBRMjgxIDEyMTQgMjgxIDExNjlRMjgxIDEwOTcgMzIxLjUgMTAzMS41UTM2MiA5NjYgNDIzLjAgOTAyLjBRNDg0IDgzOCA1NTUuMCA3NzQuMFE2MjYgNzEwIDY4Ny4wIDY0MS4wUTc0OCA1NzIgNzg4LjUgNDk2LjVRODI5IDQyMSA4MjkgMzM0UTgyOSAyNjkgODA2LjUgMjAzLjVRNzg0IDEzOCA3MzcuMCA4Ni4wUTY5MCAzNCA2MTYuMCAxLjVRNTQyIC0zMSA0NDAgLTMxUTM4MyAtMzEgMzMxLjUgLTIwLjVRMjgwIC0xMCAyMzYuNSA1LjVRMTkzIDIxIDE1OC41IDM5LjBRMTI0IDU3IDEwMiA3MkwxMjUgMjkzSDE1MFExNjEgMjQ2IDE4Ni4wIDIwMy41UTIxMSAxNjEgMjQ3LjUgMTI4LjVRMjg0IDk2IDMzMS4wIDc2LjVRMzc4IDU3IDQzNCA1N1E0ODUgNTcgNTI1LjUgNzIuNVE1NjYgODggNTk1LjAgMTE1LjVRNjI0IDE0MyA2MzkuNSAxODEuMFE2NTUgMjE5IDY1NSAyNjRRNjU1IDMyNyA2MzIuMCAzODAuNVE2MDkgNDM0IDU3MS41IDQ4Mi4wUTUzNCA1MzAgNDg2LjUgNTc1LjBRNDM5IDYyMCAzODkuMCA2NjUuNVEzMzkgNzExIDI5MS41IDc1OS4wUTI0NCA4MDcgMjA2LjUgODYxLjVRMTY5IDkxNiAxNDYuMCA5NzguNVExMjMgMTA0MSAxMjMgMTExNlExMjMgMTE5NSAxNTMuNSAxMjU4LjVRMTg0IDEzMjIgMjM0LjUgMTM2Ny4wUTI4NSAxNDEyIDM0OS4wIDE0MzYuMFE0MTMgMTQ2MCA0ODEgMTQ2MFE1MzEgMTQ2MCA1NzMuMCAxNDUyLjBRNjE1IDE0NDQgNjQ4LjUgMTQzMy4wUTY4MiAxNDIyIDcwNy4wIDE0MTEuMFE3MzIgMTQwMCA3NDggMTM5M1oiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwODMgMTQzNCkgc2NhbGUoMSAtMSkiLz48cGF0aCBkPSJNNTIwIDEzNDZRNDAyIDEzNDYgMzA3LjAgMTMzNS41UTIxMiAxMzI1IDE0MyAxMzEzUTYzIDEyOTggMCAxMjgwTDI5IDE0NDJRNDEgMTQ0MSA2NS4wIDE0NDAuMFE4OSAxNDM5IDExOC41IDE0MzguMFExNDggMTQzNyAxODAuNSAxNDM2LjVRMjEzIDE0MzYgMjQyLjAgMTQzNS41UTI3MSAxNDM1IDI5My41IDE0MzQuNVEzMTYgMTQzNCAzMjYgMTQzNEg4OTdROTA3IDE0MzQgOTI5LjUgMTQzNC41UTk1MiAxNDM1IDk4MS4wIDE0MzUuNVExMDEwIDE0MzYgMTA0Mi41IDE0MzYuNVExMDc1IDE0MzcgMTEwNC41IDE0MzguMFExMTM0IDE0MzkgMTE1OC4wIDE0NDAuMFExMTgyIDE0NDEgMTE5NCAxNDQyTDEyMjMgMTI4MFExMTU5IDEyOTggMTA3OSAxMzEzUTEwMTAgMTMyNSA5MTUuMCAxMzM1LjVRODIwIDEzNDYgNzAyIDEzNDZWMzkxUTcwMiAzMDYgNzA0LjUgMjQyLjVRNzA3IDE3OSA3MTAuNSAxMzMuMFE3MTQgODcgNzE5LjUgNTYuMFE3MjUgMjUgNzMxIDRWMEg0OTJWNFE0OTggMjUgNTAzLjAgNTYuMFE1MDggODcgNTEyLjAgMTMzLjBRNTE2IDE3OSA1MTguMCAyNDIuNVE1MjAgMzA2IDUyMCAzOTFaIiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NDI1IDE0MzQpIHNjYWxlKDEgLTEpIi8+PHBhdGggZD0iTTE1MiA0UTE1OCAyNSAxNjMuMCA1Ni4wUTE2OCA4NyAxNzIuMCAxMzMuMFExNzYgMTc5IDE3OC4wIDI0Mi41UTE4MCAzMDYgMTgwIDM5MVYxMDQyUTE4MCAxMTI3IDE3OC4wIDExOTAuNVExNzYgMTI1NCAxNzIuMCAxMzAwLjVRMTY4IDEzNDcgMTYzLjAgMTM3OC4wUTE1OCAxNDA5IDE1MiAxNDMwVjE0MzRIMzkxVjE0MzBRMzg1IDE0MDkgMzc5LjUgMTM3OC4wUTM3NCAxMzQ3IDM3MC41IDEzMDAuNVEzNjcgMTI1NCAzNjQuNSAxMTkwLjVRMzYyIDExMjcgMzYyIDEwNDJWMzkxUTM2MiAzMDYgMzY0LjUgMjQyLjVRMzY3IDE3OSAzNzAuNSAxMzMuMFEzNzQgODcgMzc5LjUgNTYuMFEzODUgMjUgMzkxIDRWMEgxNTJaIiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDA1OCAxNDM0KSBzY2FsZSgxIC0xKSIvPjxwYXRoIGQ9Ik0xMTM1IDBWNFExMTM3IDkgMTEzOC4wIDE5LjBRMTEzOSAyOSAxMTM5IDM3UTExMzkgNjggMTEzMC41IDEwNS41UTExMjIgMTQzIDEwOTggMTk5TDk3NyA0NzFROTIxIDQ3MyA4MjguMCA0NzMuMFE3MzUgNDczIDYyNyA0NzNRNTQ4IDQ3MyA0NzQuNSA0NzMuMFE0MDEgNDczIDM0MiA0NzFMMjI3IDIwN1EyMTIgMTcwIDE5NS4wIDEyNi4wUTE3OCA4MiAxNzggMzdRMTc4IDI0IDE4MC4wIDE1LjVRMTgyIDcgMTg0IDRWMEgtMjBWNFEtMiAyMyAyNS4wIDcxLjVRNTIgMTIwIDg0IDE5M0w2NTcgMTQ2NEg3MzdMMTI4MCAyNDJRMTI5OSAxOTkgMTMxOS41IDE1OC41UTEzNDAgMTE4IDEzNTguMCA4Ni4wUTEzNzYgNTQgMTM5MC4wIDMyLjBRMTQwNCAxMCAxNDA5IDRWMFpNNDg3IDU1OVE1NDUgNTU5IDYwNi4wIDU1OS41UTY2NyA1NjAgNzI1LjUgNTYwLjVRNzg0IDU2MSA4MzguMCA1NjEuNVE4OTIgNTYyIDkzNiA1NjNMNjU1IDExOThMMzc5IDU1OVoiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMDExIDE0MzQpIHNjYWxlKDEgLTEpIi8+PC9nPjwvc3ZnPg==" alt="Hestia" height="34"></a>
+<a class="l" href="#como">Cómo funciona</a><a class="l" href="#planes">Planes</a><a class="l" href="#preguntas">Preguntas</a>
+<a class="btn sm" href="#cierre">Crea tu restaurante</a>
+</div></nav>
+
+<section class="band hero" id="inicio">
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+<canvas id="brasas" aria-hidden="true"></canvas>
+<div class="in">
+<div>
+<div class="chip sube d1"><i></i>Hestia, la diosa del fuego del hogar</div>
+<h1 class="sube d2">Tu restaurante en línea, <em>sin escribir un solo producto.</em></h1>
+<p class="sub sube d3">Sube tu menú como ya lo tienes. Hestia lo arma por ti.</p>
+<div class="cta sube d4"><a class="btn" href="#cierre">Crea tu restaurante <span class="fl">→</span></a><span class="gratis"><b>Gratis</b> para empezar.</span></div>
+</div>
+<div class="tel sube d3" data-pendiente><div class="pantalla"><div><b>Captura real de Hestia</b>Espacio reservado. Va aquí cuando cierres el diseño visual.</div></div></div>
+</div>
+<div class="scroll-hint"><span></span>Desliza</div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div><span>Sube</span><span>Comparte</span><span>Vende</span><span>Sube</span><span>Comparte</span><span>Vende</span><span>Sube</span><span>Comparte</span><span>Vende</span><span>Sube</span><span>Comparte</span><span>Vende</span></div></div>
+
+<section class="band pasos" id="como"><div class="in">
+<h2>Así de sencillo.</h2>
+<p class="lead">Tres pasos y tu restaurante ya está recibiendo pedidos.</p>
+<div class="tres">
+<div class="paso"><span class="n">1</span><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="30" height="40" rx="5" fill="#F4EFE6" stroke="#14110E" stroke-width="2.5"/><path d="M17 17h16M17 24h16M17 31h10" stroke="#C8421F" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="40" r="11" fill="#C8421F"/><path d="M40 45v-10m-4 4 4-4 4 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Sube.</h3><p>Tu menú como ya lo tienes, en PDF o imagen.</p></div>
+<div class="paso"><span class="n">2</span><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="8" y="8" width="26" height="26" rx="4" fill="#F4EFE6" stroke="#14110E" stroke-width="2.5"/><rect x="14" y="14" width="6" height="6" fill="#14110E"/><rect x="22" y="22" width="6" height="6" fill="#14110E"/><rect x="22" y="14" width="6" height="6" fill="#C8421F"/><path d="M30 42c6 0 10-4 10-10h8" stroke="#C8421F" stroke-width="3" fill="none" stroke-linecap="round"/><path d="m44 28 4 4-4 4" stroke="#C8421F" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>Comparte.</h3><p>Tu enlace y tu código QR, listos para tus clientes.</p></div>
+<div class="paso"><span class="n">3</span><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M14 38V24a14 14 0 0 1 28 0v14l4 4H10z" fill="#F4EFE6" stroke="#14110E" stroke-width="2.5" stroke-linejoin="round"/><path d="M23 46a5 5 0 0 0 10 0" stroke="#14110E" stroke-width="2.5" fill="none"/><circle cx="42" cy="14" r="8" fill="#C8421F"/><text x="42" y="18" text-anchor="middle" font-size="11" font-family="Inter Tight" font-weight="700" fill="#fff">1</text></svg><h3>Vende.</h3><p>Los pedidos te llegan al panel, con sonido.</p></div>
+</div>
+</div></section>
+
+<section class="band demo" id="demo" data-pendiente><div class="in">
+<div>
+<h2>Pídele a nuestro restaurante.</h2>
+<p>Toca el menú como si fueras tu cliente y mira cómo llega el pedido.</p>
+<ul class="menu"><li>Tacos de cochinita</li><li>Panuchos</li><li>Salbutes</li><li>Marquesitas</li><li>Horchata</li></ul>
+<p class="nota">Clau Business, el restaurante de prueba de Hestia.</p>
+</div>
+<div class="hueco"><div><b>Demo del plan Gratis</b>Espacio reservado. Se arma cuando tengas el look final.</div></div>
+</div></section>
+
+<section class="band planes" id="planes"><div class="in">
+<h2>Empiezas chico. Hestia crece contigo.</h2>
+<p class="lead">El mismo sistema, de tu primer pedido a todo tu restaurante.</p>
+<div class="escalera">
+<div class="esc hoy"><span class="tag">Disponible</span><h3>Gratis</h3><p>Tu menú en línea, tu enlace, tu QR y tus pedidos en un panel.</p></div>
+<div class="esc"><span class="tag">Muy pronto</span><h3>Ember</h3><p>Un mesero con IA que atiende a tus clientes y nunca deja un pedido sin contestar.</p></div>
+<div class="esc"><span class="tag">Muy pronto</span><h3>Blaze</h3><p>Todo tu restaurante en un solo lugar: mesas, cocina, inventario y WhatsApp que contesta solo.</p></div>
+</div>
+</div></section>
+
+<section class="band faq" id="preguntas"><div class="in">
+<h2>Preguntas</h2>
+<details><summary>¿Es gratis de verdad?</summary><p>Sí. El plan Gratis no cuesta nada. Pruébalo tú mismo.</p></details>
+<details><summary>¿Qué pasa si llego a los 75 pedidos del mes?</summary><p>Tu panel te avisa cuando vas al 75% y al 90%. Al llegar al tope, los pedidos en línea se pausan hasta el siguiente mes, o subes de plan.</p></details>
+<details><summary>¿Mi cliente tiene que hacerse una cuenta?</summary><p>No. Entra a tu enlace, elige y pide.</p></details>
+<details><summary>¿Cómo recibo el pago?</summary><p>Tu cliente te paga directo a ti, en efectivo, con terminal o por transferencia. Hestia no toca tu dinero.</p></details>
+</div></section>
+
+<section class="band cierre" id="cierre">
+<canvas id="brasas2" aria-hidden="true"></canvas>
+<div class="in">
+<h2>Tu restaurante en línea, sin escribir un solo producto.</h2>
+<a class="btn" href="#inicio">Crea tu restaurante <span class="fl">→</span></a>
+<span class="gratis"><b>Gratis</b> para empezar.</span>
+</div></section>
+
+<footer><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yMjAgLTkwMyAxMjg0MCAzMjQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ikhlc3RpYSI+PHRpdGxlPkhlc3RpYTwvdGl0bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJoZyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxNDM0Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGNEJFNTUiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0UwQTQzQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0M4NjYyRSIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0iYnIiIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIwIiBzdGREZXZpYXRpb249IjE2MCIgZmxvb2QtY29sb3I9IiNFMEE0M0EiIGZsb29kLW9wYWNpdHk9IjAuNiIvPjwvZmlsdGVyPjxtYXNrIGlkPSJlcyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iLTIyMCIgeT0iLTkwMyIgd2lkdGg9IjEyODQwIiBoZWlnaHQ9IjMyNDAiPjxyZWN0IHg9Ii0yMjAiIHk9Ii05MDMiIHdpZHRoPSIxMjg0MCIgaGVpZ2h0PSIzMjQwIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iNDAyMy4wMCIgeT0iMTUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTEzNCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjQ5ODYuMDAiIHk9IjE1MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjExMzQiIGZpbGw9IiMwMDAiLz48cmVjdCB4PSI1OTIyLjAwIiB5PSIxNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTM0IiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iOTAyNi4wMCIgeT0iMTUwIiB3aWR0aD0iMjIiIGhlaWdodD0iMTEzNCIgZmlsbD0iIzAwMCIvPjxyZWN0IHg9IjEwMzE5LjAwIiB5PSIxNTAiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMTM0IiBmaWxsPSIjMDAwIi8+PC9tYXNrPjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIC02ODMpIHNjYWxlKDI4LjU3KSB0cmFuc2xhdGUoLTEgLTEpIj48cmVjdCB4PSI0MC4wMCIgeT0iOC4wMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjExIiByeD0iMy42IiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InJvdGF0ZSgwLjAwIDUwIDUwKSIvPjxyZWN0IHg9IjQwLjAwIiB5PSI4LjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTEiIHJ4PSIzLjYiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0icm90YXRlKDcyLjAwIDUwIDUwKSIvPjxyZWN0IHg9IjQwLjAwIiB5PSIyLjAwIiB3aWR0aD0iMjAiIGhlaWdodD0iMTEiIHJ4PSIzLjYiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0icm90YXRlKDE1NS4wMCA1MCA1MCkiLz48cmVjdCB4PSI0MC4wMCIgeT0iOC4wMCIgd2lkdGg9IjIwIiBoZWlnaHQ9IjExIiByeD0iMy42IiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InJvdGF0ZSgyMTYuMDAgNTAgNTApIi8+PHJlY3QgeD0iNDAuMDAiIHk9IjguMDAiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMSIgcng9IjMuNiIgZmlsbD0iI2Y0ZWZlNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjg4LjAwIDUwIDUwKSIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjI0IiBmaWxsPSIjZjRlZmU2Ii8+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMTEuNSIgZmlsbD0iI2M4NDIxZiIvPjwvZz48ZyBtYXNrPSJ1cmwoI2VzKSI+PHBhdGggZD0iTTExMzUgNjg2UTEwOTUgNjg3IDEwMzUuMCA2ODcuNVE5NzUgNjg4IDkwNC41IDY4OS4wUTgzNCA2OTAgNzU3LjUgNjkwLjVRNjgxIDY5MSA2MDguMCA2OTEuNVE1MzUgNjkyIDQ2OS4wIDY5MS4wUTQwMyA2OTAgMzU0IDY4OFYzOTFRMzU0IDMwNiAzNTYuNSAyNDIuNVEzNTkgMTc5IDM2Mi41IDEzMy4wUTM2NiA4NyAzNzEuNSA1Ni4wUTM3NyAyNSAzODMgNFYwSDE0M1Y0UTE0OSAyNSAxNTQuNSA1Ni4wUTE2MCA4NyAxNjQuMCAxMzMuMFExNjggMTc5IDE3MC4wIDI0Mi41UTE3MiAzMDYgMTcyIDM5MVYxMDQyUTE3MiAxMTI3IDE3MC4wIDExOTAuNVExNjggMTI1NCAxNjQuMCAxMzAwLjVRMTYwIDEzNDcgMTU0LjUgMTM3OC4wUTE0OSAxNDA5IDE0MyAxNDMwVjE0MzRIMzgzVjE0MzBRMzc3IDE0MDkgMzcxLjUgMTM3OC4wUTM2NiAxMzQ3IDM2Mi41IDEzMDAuNVEzNTkgMTI1NCAzNTYuNSAxMTkwLjVRMzU0IDExMjcgMzU0IDEwNDJWNzg2UTQwNiA3ODQgNDcyLjAgNzgzLjVRNTM4IDc4MyA2MTAuMCA3ODMuNVE2ODIgNzg0IDc1Ni41IDc4NS4wUTgzMSA3ODYgOTAwLjUgNzg3LjVROTcwIDc4OSAxMDMwLjUgNzkxLjBRMTA5MSA3OTMgMTEzNSA3OTVWMTA0MlExMTM1IDExMjcgMTEzMi41IDExOTAuNVExMTMwIDEyNTQgMTEyNi41IDEzMDAuNVExMTIzIDEzNDcgMTExNy41IDEzNzguMFExMTEyIDE0MDkgMTEwNiAxNDMwVjE0MzRIMTM0NlYxNDMwUTEzNDAgMTQwOSAxMzM0LjUgMTM3OC4wUTEzMjkgMTM0NyAxMzI1LjAgMTMwMC41UTEzMjEgMTI1NCAxMzE5LjAgMTE5MC41UTEzMTcgMTEyNyAxMzE3IDEwNDJWMzkxUTEzMTcgMzA2IDEzMTkuMCAyNDIuNVExMzIxIDE3OSAxMzI1LjAgMTMzLjBRMTMyOSA4NyAxMzM0LjUgNTYuMFExMzQwIDI1IDEzNDYgNFYwSDExMDZWNFExMTEyIDI1IDExMTcuNSA1Ni4wUTExMjMgODcgMTEyNi41IDEzMy4wUTExMzAgMTc5IDExMzIuNSAyNDIuNVExMTM1IDMwNiAxMTM1IDM5MVoiIGZpbGw9InVybCgjaGcpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNzcwIDE0MzQpIHNjYWxlKDEgLTEpIiBmaWx0ZXI9InVybCgjYnIpIi8+PHBhdGggZD0iTTE0MyAxNDM0UTI2OCAxNDM0IDM5MS41IDE0MzUuMFE1MTUgMTQzNiA2MTguMCAxNDM3LjVRNzIxIDE0MzkgNzk0LjAgMTQ0Mi4wUTg2NyAxNDQ1IDg5MyAxNDUwTDg0NCAxMzE3UTgxMSAxMzI2IDc2NyAxMzMzUTcyOSAxMzM5IDY3NC41IDEzNDQuNVE2MjAgMTM1MCA1NDkgMTM1MFE1MjUgMTM1MCA0OTEuNSAxMzQ4LjVRNDU4IDEzNDcgNDI3IDEzNDVRMzkxIDEzNDMgMzU0IDEzNDFWNzk1UTQ1NyA3OTYgNTQwLjAgODAxLjBRNjIzIDgwNiA2ODEgODExUTc0OSA4MTcgODAxIDgyNUw3NzAgNjgwUTcwMSA2ODkgNjI5IDY5N1E1NjcgNzA0IDQ5NC4wIDcwOS41UTQyMSA3MTUgMzU0IDcxNVY4OFE0NzIgODggNTcxLjAgOTguMFE2NzAgMTA4IDc0NCAxMjFRODMwIDEzNSA5MDEgMTU0TDg3MiAtOFE4NjAgLTcgODM2LjAgLTYuMFE4MTIgLTUgNzgyLjUgLTQuMFE3NTMgLTMgNzIwLjUgLTIuNVE2ODggLTIgNjU5LjAgLTEuNVE2MzAgLTEgNjA3LjUgLTAuNVE1ODUgMCA1NzUgMEgxNDNWNFExNDkgMjUgMTU0LjUgNTYuMFExNjAgODcgMTY0LjAgMTMzLjBRMTY4IDE3OSAxNzAuMCAyNDIuNVExNzIgMzA2IDE3MiAzOTFWMTA0MlExNzIgMTEyNyAxNzAuMCAxMTkwLjVRMTY4IDEyNTQgMTY0LjAgMTMwMC41UTE2MCAxMzQ3IDE1NC41IDEzNzguMFExNDkgMTQwOSAxNDMgMTQzMFYxNDM0WiIgZmlsbD0iI2Y0ZWZlNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTY2OSAxNDM0KSBzY2FsZSgxIC0xKSIvPjxwYXRoIGQ9Ik03NDEgMTIwNkg3MTlRNzExIDEyMjkgNjkzLjUgMTI1OC4wUTY3NiAxMjg3IDY0Ny41IDEzMTIuNVE2MTkgMTMzOCA1NzguNSAxMzU1LjBRNTM4IDEzNzIgNDgzIDEzNzJRNDM0IDEzNzIgMzk2LjAgMTM1Ny4wUTM1OCAxMzQyIDMzMi41IDEzMTUuMFEzMDcgMTI4OCAyOTQuMCAxMjUxLjBRMjgxIDEyMTQgMjgxIDExNjlRMjgxIDEwOTcgMzIxLjUgMTAzMS41UTM2MiA5NjYgNDIzLjAgOTAyLjBRNDg0IDgzOCA1NTUuMCA3NzQuMFE2MjYgNzEwIDY4Ny4wIDY0MS4wUTc0OCA1NzIgNzg4LjUgNDk2LjVRODI5IDQyMSA4MjkgMzM0UTgyOSAyNjkgODA2LjUgMjAzLjVRNzg0IDEzOCA3MzcuMCA4Ni4wUTY5MCAzNCA2MTYuMCAxLjVRNTQyIC0zMSA0NDAgLTMxUTM4MyAtMzEgMzMxLjUgLTIwLjVRMjgwIC0xMCAyMzYuNSA1LjVRMTkzIDIxIDE1OC41IDM5LjBRMTI0IDU3IDEwMiA3MkwxMjUgMjkzSDE1MFExNjEgMjQ2IDE4Ni4wIDIwMy41UTIxMSAxNjEgMjQ3LjUgMTI4LjVRMjg0IDk2IDMzMS4wIDc2LjVRMzc4IDU3IDQzNCA1N1E0ODUgNTcgNTI1LjUgNzIuNVE1NjYgODggNTk1LjAgMTE1LjVRNjI0IDE0MyA2MzkuNSAxODEuMFE2NTUgMjE5IDY1NSAyNjRRNjU1IDMyNyA2MzIuMCAzODAuNVE2MDkgNDM0IDU3MS41IDQ4Mi4wUTUzNCA1MzAgNDg2LjUgNTc1LjBRNDM5IDYyMCAzODkuMCA2NjUuNVEzMzkgNzExIDI5MS41IDc1OS4wUTI0NCA4MDcgMjA2LjUgODYxLjVRMTY5IDkxNiAxNDYuMCA5NzguNVExMjMgMTA0MSAxMjMgMTExNlExMjMgMTE5NSAxNTMuNSAxMjU4LjVRMTg0IDEzMjIgMjM0LjUgMTM2Ny4wUTI4NSAxNDEyIDM0OS4wIDE0MzYuMFE0MTMgMTQ2MCA0ODEgMTQ2MFE1MzEgMTQ2MCA1NzMuMCAxNDUyLjBRNjE1IDE0NDQgNjQ4LjUgMTQzMy4wUTY4MiAxNDIyIDcwNy4wIDE0MTEuMFE3MzIgMTQwMCA3NDggMTM5M1oiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcwODMgMTQzNCkgc2NhbGUoMSAtMSkiLz48cGF0aCBkPSJNNTIwIDEzNDZRNDAyIDEzNDYgMzA3LjAgMTMzNS41UTIxMiAxMzI1IDE0MyAxMzEzUTYzIDEyOTggMCAxMjgwTDI5IDE0NDJRNDEgMTQ0MSA2NS4wIDE0NDAuMFE4OSAxNDM5IDExOC41IDE0MzguMFExNDggMTQzNyAxODAuNSAxNDM2LjVRMjEzIDE0MzYgMjQyLjAgMTQzNS41UTI3MSAxNDM1IDI5My41IDE0MzQuNVEzMTYgMTQzNCAzMjYgMTQzNEg4OTdROTA3IDE0MzQgOTI5LjUgMTQzNC41UTk1MiAxNDM1IDk4MS4wIDE0MzUuNVExMDEwIDE0MzYgMTA0Mi41IDE0MzYuNVExMDc1IDE0MzcgMTEwNC41IDE0MzguMFExMTM0IDE0MzkgMTE1OC4wIDE0NDAuMFExMTgyIDE0NDEgMTE5NCAxNDQyTDEyMjMgMTI4MFExMTU5IDEyOTggMTA3OSAxMzEzUTEwMTAgMTMyNSA5MTUuMCAxMzM1LjVRODIwIDEzNDYgNzAyIDEzNDZWMzkxUTcwMiAzMDYgNzA0LjUgMjQyLjVRNzA3IDE3OSA3MTAuNSAxMzMuMFE3MTQgODcgNzE5LjUgNTYuMFE3MjUgMjUgNzMxIDRWMEg0OTJWNFE0OTggMjUgNTAzLjAgNTYuMFE1MDggODcgNTEyLjAgMTMzLjBRNTE2IDE3OSA1MTguMCAyNDIuNVE1MjAgMzA2IDUyMCAzOTFaIiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NDI1IDE0MzQpIHNjYWxlKDEgLTEpIi8+PHBhdGggZD0iTTE1MiA0UTE1OCAyNSAxNjMuMCA1Ni4wUTE2OCA4NyAxNzIuMCAxMzMuMFExNzYgMTc5IDE3OC4wIDI0Mi41UTE4MCAzMDYgMTgwIDM5MVYxMDQyUTE4MCAxMTI3IDE3OC4wIDExOTAuNVExNzYgMTI1NCAxNzIuMCAxMzAwLjVRMTY4IDEzNDcgMTYzLjAgMTM3OC4wUTE1OCAxNDA5IDE1MiAxNDMwVjE0MzRIMzkxVjE0MzBRMzg1IDE0MDkgMzc5LjUgMTM3OC4wUTM3NCAxMzQ3IDM3MC41IDEzMDAuNVEzNjcgMTI1NCAzNjQuNSAxMTkwLjVRMzYyIDExMjcgMzYyIDEwNDJWMzkxUTM2MiAzMDYgMzY0LjUgMjQyLjVRMzY3IDE3OSAzNzAuNSAxMzMuMFEzNzQgODcgMzc5LjUgNTYuMFEzODUgMjUgMzkxIDRWMEgxNTJaIiBmaWxsPSIjZjRlZmU2IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDA1OCAxNDM0KSBzY2FsZSgxIC0xKSIvPjxwYXRoIGQ9Ik0xMTM1IDBWNFExMTM3IDkgMTEzOC4wIDE5LjBRMTEzOSAyOSAxMTM5IDM3UTExMzkgNjggMTEzMC41IDEwNS41UTExMjIgMTQzIDEwOTggMTk5TDk3NyA0NzFROTIxIDQ3MyA4MjguMCA0NzMuMFE3MzUgNDczIDYyNyA0NzNRNTQ4IDQ3MyA0NzQuNSA0NzMuMFE0MDEgNDczIDM0MiA0NzFMMjI3IDIwN1EyMTIgMTcwIDE5NS4wIDEyNi4wUTE3OCA4MiAxNzggMzdRMTc4IDI0IDE4MC4wIDE1LjVRMTgyIDcgMTg0IDRWMEgtMjBWNFEtMiAyMyAyNS4wIDcxLjVRNTIgMTIwIDg0IDE5M0w2NTcgMTQ2NEg3MzdMMTI4MCAyNDJRMTI5OSAxOTkgMTMxOS41IDE1OC41UTEzNDAgMTE4IDEzNTguMCA4Ni4wUTEzNzYgNTQgMTM5MC4wIDMyLjBRMTQwNCAxMCAxNDA5IDRWMFpNNDg3IDU1OVE1NDUgNTU5IDYwNi4wIDU1OS41UTY2NyA1NjAgNzI1LjUgNTYwLjVRNzg0IDU2MSA4MzguMCA1NjEuNVE4OTIgNTYyIDkzNiA1NjNMNjU1IDExOThMMzc5IDU1OVoiIGZpbGw9IiNmNGVmZTYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMDExIDE0MzQpIHNjYWxlKDEgLTEpIi8+PC9nPjwvc3ZnPg==" alt="Hestia" style="height:40px;width:auto;margin:0 auto 10px;display:block">Un producto de Ari Labs · Mérida, Yucatán</footer>
+
+<script>
+{
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function brasas(id,n){
+  const c=document.getElementById(id);if(!c)return;
+  const x=c.getContext('2d');let w,h,ps=[];
+  const dpr=Math.min(devicePixelRatio||1,2);
+  function size(){w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
+  function nueva(inicio){return{x:Math.random()*w,y:inicio?Math.random()*h:h+10,r:Math.random()*2.8+.7,v:Math.random()*.6+.25,d:Math.random()*Math.PI*2,a:Math.random()*.6+.4,hue:18+Math.random()*22}}
+  const ro=new ResizeObserver(()=>{size();if(!ps.length)ps=Array.from({length:n},()=>nueva(true))});ro.observe(c);
+  function paso(){
+    x.clearRect(0,0,w,h);
+    for(const p of ps){
+      p.y-=p.v;p.d+=.02;p.x+=Math.sin(p.d)*.4;
+      const vida=Math.max(0,Math.min(1,p.y/h));
+      const al=p.a*vida;
+      const g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      g.addColorStop(0,`hsla(${p.hue},100%,70%,${al})`);g.addColorStop(1,`hsla(${p.hue},100%,50%,0)`);
+      x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*4,0,7);x.fill();
+      if(p.y<-10)Object.assign(p,nueva(false));
+    }
+    // mide qué tan rápido dibuja el teléfono y quita brasas si va lento
+    const ahora=performance.now();if(ult){const dt=ahora-ult;suma+=dt;cuenta++;if(cuenta===40){if(suma/cuenta>24&&ps.length>12)ps.length=Math.floor(ps.length/2);suma=0;cuenta=0}}ult=ahora;
+    if(!quieto&&visible&&!document.hidden)requestAnimationFrame(paso);else{ult=0;corre=false}
+  }
+  let ult=0,suma=0,cuenta=0,visible=true,corre=true;
+  const arranca=()=>{if(!corre&&!quieto){corre=true;requestAnimationFrame(paso)}};
+  const io=new IntersectionObserver(e=>{const antes=visible;visible=e[0].isIntersecting;if(visible&&!antes)arranca()});io.observe(c);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible)arranca()});
+  requestAnimationFrame(paso);
+}
+// teléfonos con poca memoria o pocos núcleos empiezan con menos brasas
+const debil=(navigator.deviceMemory&&navigator.deviceMemory<=3)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+const f=debil?.4:1;
+brasas('brasas',Math.round((innerWidth<600?80:160)*f));
+brasas('brasas2',Math.round((innerWidth<600?60:120)*f));
+}
+</script>
+<script>
+(()=>{if(!matchMedia('(hover: none)').matches)return;
+const grupos=[...document.querySelectorAll('.pasos-g,.escalera')];
+const todas=[...document.querySelectorAll('.paso,.esc')];let pend=false;
+function mira(){pend=false;const h=innerHeight,c=h/2;let mejor=null,dmin=h*.3;
+todas.forEach(el=>{const r=el.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-c);if(d<dmin){dmin=d;mejor=el}});
+todas.forEach(el=>el.classList.toggle('vivo',el===mejor));}
+const pide=()=>{if(!pend){pend=true;requestAnimationFrame(mira)}};
+addEventListener('scroll',pide,{passive:true});addEventListener('resize',pide);mira();})();
+</script>
+</body>
+</html>
