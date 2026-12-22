@@ -482,6 +482,10 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 .comod{gap:10px;border-top:0}
 .comod div{flex-direction:column;justify-content:center;text-align:center;gap:10px;min-height:128px;padding:18px 10px!important;border:1px solid transparent!important;border-radius:22px;background:#fff;position:relative;transition:transform .35s var(--qw-ease)}
 .comod svg{width:54px;height:54px;padding:13px;border-radius:50%;background:rgba(36,56,166,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .35s}
+.comod div::after{border-color:var(--borde)}
+.elegir a,.regla.vivo,.serv.vivo,.comod div.vivo{z-index:1}
+.cartel .datos div.vivo{z-index:2}
+@media(hover:none){.regla:hover,.serv:hover,.comod div:hover{z-index:1}.cartel .datos div:hover{z-index:2}}
 .comod div.vivo{transform:translateY(-4px)}
 .comod div.vivo svg{transform:rotate(-8deg) scale(1.08);background:rgba(36,56,166,.14)}
 
