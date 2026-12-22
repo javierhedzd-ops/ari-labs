@@ -297,6 +297,13 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 .cartel::before{width:80vw;height:80vw;max-width:640px;max-height:640px;right:-30vw;top:34%;background:var(--manta);opacity:.30;animation:qw-flota 14s ease-in-out infinite}
 .cartel::after{width:60vw;height:60vw;max-width:480px;max-height:480px;left:-28vw;top:6%;background:var(--ficha);opacity:.22;animation:qw-flota 18s ease-in-out infinite reverse}
 @keyframes qw-flota{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-3vw) scale(1.12)}}
+/* Burbujas que suben por detrás de la portada (las mismas de la tarjeta de Quick Wash en arilabs.mx).
+   Cada <i> mide lo alto de la portada y lleva su burbuja abajo: así solo se mueve con transform y opacity, que en iPhone no da tirones. */
+.qw-bur{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:-1;pointer-events:none}
+.qw-bur i{position:absolute;top:0;height:100%;opacity:0;will-change:transform,opacity;animation:qw-burbuja 16s linear infinite}
+.qw-bur i::before{content:"";position:absolute;left:0;bottom:-40px;width:100%;height:0;padding-top:100%;box-sizing:content-box;margin:0 -1.5px;border-radius:50%;border:1.5px solid rgba(91,164,222,.6);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(160,190,238,.32) 60%,rgba(184,196,234,.1) 72%)}
+@keyframes qw-burbuja{0%{transform:translate3d(0,0,0);opacity:0}6%{opacity:1}12.5%{transform:translate3d(6px,-12.5%,0)}25%{transform:translate3d(9px,-25%,0)}37.5%{transform:translate3d(6px,-37.5%,0)}50%{transform:translate3d(0,-50%,0)}62.5%{transform:translate3d(-6px,-62.5%,0)}75%{transform:translate3d(-9px,-75%,0)}87.5%{transform:translate3d(-6px,-87.5%,0)}88%{opacity:.8}100%{transform:translate3d(0,-100%,0);opacity:0}}
+.qw-bur.quietas i{animation-play-state:paused}
 .oscuro{position:relative;overflow:hidden;isolation:isolate}
 .oscuro::before,.oscuro::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);z-index:-1;pointer-events:none}
 .oscuro::before{width:90vw;height:90vw;max-width:700px;max-height:700px;right:-35vw;top:-10%;background:#2438A6;opacity:.55;animation:qw-flota 16s ease-in-out infinite}
@@ -405,6 +412,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 
 @media(prefers-reduced-motion:reduce){
   .cartel::before,.cartel::after,.oscuro::before,.oscuro::after,.ceja::before,.parte::before,.cartel .manta::after{animation:none}
+  .qw-bur{display:none}
   .ojo.rev{animation:none!important;opacity:1;transform:none}
   .qw-js .qw-ap{opacity:1;transform:none;transition:none}
 }
@@ -412,6 +420,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 </head>
 <body>
 <div class="cartel">
+<div class="qw-bur" aria-hidden="true"><i style="left:4%;width:20px;animation-duration:19.5s;animation-delay:-6.4s"></i><i style="left:12%;width:9px;animation-duration:14.3s;animation-delay:-2.2s"></i><i style="left:21%;width:30px;animation-duration:24.7s;animation-delay:-16.1s"></i><i style="left:30%;width:13px;animation-duration:16.9s;animation-delay:-1.2s"></i><i style="left:38%;width:8px;animation-duration:13.0s;animation-delay:-7.0s"></i><i style="left:47%;width:18px;animation-duration:20.8s;animation-delay:-7.7s"></i><i style="left:56%;width:11px;animation-duration:15.6s;animation-delay:-0.9s"></i><i style="left:64%;width:26px;animation-duration:23.4s;animation-delay:-11.8s"></i><i style="left:71%;width:9px;animation-duration:14.3s;animation-delay:-0.5s"></i><i style="left:78%;width:15px;animation-duration:18.2s;animation-delay:-7.9s"></i><i style="left:85%;width:34px;animation-duration:27.3s;animation-delay:-2.0s"></i><i style="left:90%;width:12px;animation-duration:15.6s;animation-delay:-1.4s"></i><i style="left:95%;width:20px;animation-duration:20.8s;animation-delay:-8.8s"></i><i style="left:8%;width:14px;animation-duration:22.1s;animation-delay:-18.3s"></i></div>
 <div class="franja">Muestra · Ari Labs · hasta el domingo 16 de noviembre</div>
 <p class="aviso-negocio" id="aviso-negocio" hidden></p>
 <div class="cont">
@@ -740,6 +749,8 @@ function vencer(){
   const tambor = v.parentElement;
   /* Si el teléfono no deja reproducir videos solos (por ejemplo, iPhone en ahorro de batería), se queda la foto de la puerta. */
   const sinVideo = () => tambor.classList.add('sin-video');
+  /* En cuanto el video sí corre (por ejemplo, al primer toque), se quita la foto. */
+  v.addEventListener('playing', () => tambor.classList.remove('sin-video'));
   const dale = () => { if (document.hidden) return; const p = v.play(); if (p && p.catch) p.catch(sinVideo); };
   /* Safari a veces se detiene al repetir o al volver a la pestaña: lo volvemos a arrancar. */
   v.addEventListener('pause', () => setTimeout(dale, 120));
@@ -751,6 +762,10 @@ function vencer(){
   ['touchstart','click','scroll'].forEach(ev => addEventListener(ev, () => { if (v.paused) dale(); }, { passive: true, once: true }));
   setInterval(() => { if (v.paused && !document.hidden && !tambor.classList.contains('sin-video')) dale(); }, 1500);
   dale(); })();
+
+/* Las burbujas descansan cuando la portada no está en pantalla. */
+(function(){ const b = document.querySelector('.qw-bur'); if (!b || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es => { b.classList.toggle('quietas', !es[es.length - 1].isIntersecting); }).observe(b); })();
 
 /* ===== Panel de la dueña (dirección + #panel) ===== */
 (function(){
