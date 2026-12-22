@@ -8,7 +8,14 @@ try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){LT.pu
 function di(t){parent.postMessage(t,'*')}
 var X={video:'.lavando{display:none!important}',luces:'.cartel::before,.cartel::after,.oscuro::before,.oscuro::after{display:none!important}',bur:'.qw-bur{display:none!important}',manta:'.cartel .manta::after{display:none!important}',ojo:'.ojo.rev{animation:none!important;opacity:1!important;transform:none!important}',late:'.ceja::before,.parte::before{animation:none!important}',vivo:'.elegir a,.datos div,.regla,.serv,.comod div{transition:none!important}'};
 addEventListener('load',function(){document.documentElement.style.scrollBehavior='auto';(Q.get('x')||'').split('.').forEach(function(k){if(X[k]){var c=document.createElement('style');c.textContent=X[k];document.head.append(c)}});
- if(Q.has('medir'))setTimeout(medir,2500); else setTimeout(congela,2800)});
+ if(Q.has('red'))return; if(Q.has('medir'))setTimeout(medir,2500); else setTimeout(congela,2800)});
+if(Q.has('red')){var M={},an=function(k){if(!M[k]){M[k]=1;di((performance.now()/1000).toFixed(1)+'s '+k)}},pz=setInterval(function(){
+ performance.getEntriesByName('first-contentful-paint').length&&an('se ve la pagina');
+ var t=document.querySelector('.tambor'),v=document.querySelector('.lavando'),f=document.querySelector('.girando');if(!t)return;an('puerta puesta');
+ performance.getEntriesByType('resource').some(function(r){return /puerta\.jpg/.test(r.name)&&r.responseEnd>0&&r.decodedBodySize>0})&&an('foto lista');
+ v&&v.currentTime>0.05&&an('video corre');t.classList.contains('corre')&&an('foto relevada');v&&v.error&&an('video fallo');M['foto relevada']&&!t.classList.contains('corre')&&an('regresa la foto');
+ M['video corre']&&v.paused&&an('pausado');M['pausado']&&!v.paused&&an('sigue');document.readyState==='complete'&&an('carga completa')},60);
+ var baja=Q.get('baja');if(baja)setTimeout(function(){scrollTo(0,4000);setTimeout(function(){di('abajo pausado='+document.querySelector('.lavando').paused);scrollTo(0,0);setTimeout(function(){var v=document.querySelector('.lavando'),a=v.currentTime;setTimeout(function(){di('regreso avanza='+(v.currentTime!==a)+' pausado='+v.paused)},700)},300)},3000)},+baja*1000)}
 function est(d){var s=d.slice().sort(function(a,b){return a-b}),n=s.length,sum=d.reduce(function(a,b){return a+b},0),p=function(q){return s[Math.min(n-1,Math.floor(n*q))].toFixed(1)};
  return (1000*n/sum).toFixed(1)+'fps p95='+p(.95)+' peor='+s[n-1].toFixed(0)}
 function tramo(ms,f){return new Promise(function(ok){var t0=performance.now(),a=t0,d=[];requestAnimationFrame(function k(){var t=performance.now();d.push(t-a);a=t;f((t-t0)/1000);if(t-t0<ms)requestAnimationFrame(k);else ok({d:d.slice(1),l:LT.filter(function(x){return x[0]>=t0}).reduce(function(s,x){return s+x[1]},0)})})})}
@@ -18,7 +25,7 @@ async function medir(){var H=document.documentElement.scrollHeight-innerHeight,o
  di('FIN '+o.join(' ## '))}
 function congela(){var y=Q.get('y'),T=+(Q.get('t')||4000);document.querySelectorAll('.qw-ap').forEach(function(e){e.classList.add('ya')});
  document.querySelectorAll('.tira img').forEach(function(i){i.loading='eager'});
- document.querySelector('.tambor').classList.add('sin-video');
+ document.querySelector('.tambor').classList.add('sin-video');var fz=document.createElement('style');fz.textContent='.ojo .girando{opacity:1!important;visibility:visible!important;transition:none!important}';document.head.append(fz);
  var e=isNaN(+y)?document.querySelector(y):null; scrollTo(0,e?e.getBoundingClientRect().top+scrollY-innerHeight/2+e.offsetHeight/2:+y);
  setTimeout(function(){document.querySelector('.tambor').classList.add('sin-video');document.querySelectorAll('.qw-pausa').forEach(function(x){x.classList.remove('qw-pausa')});
   document.getAnimations().forEach(function(a){try{if(a instanceof CSSTransition||a.effect.getTiming().iterations===1)a.finish();else{a.pause();a.currentTime=T}}catch(z){}});
@@ -44,10 +51,20 @@ function congela(){var y=Q.get('y'),T=+(Q.get('t')||4000);document.querySelector
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "DryCleaningOrLaundry", "name": "Quick Wash", "description": "Lavandería de autoservicio y servicio por encargo en Vista Alegre Norte, Mérida.", "url": "https://arilabs.mx/clientes/quick-wash/", "telephone": "+52 999 429 9914", "address": {"@type": "PostalAddress", "streetAddress": "Calle 18 esq. Calle 1, Local 1", "addressLocality": "Mérida", "addressRegion": "Yucatán", "addressCountry": "MX", "description": "Vista Alegre Norte"}, "areaServed": "Mérida, Yucatán", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "20:00"}], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wifi", "value": true}]}</script>
 <title>Quick Wash · Lavandería en Vista Alegre Norte, Mérida</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=Archivo:ital,wght@0,900;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="puerta.jpg" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="letras/archivo-cursiva.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="letras/figtree.woff2" crossorigin>
 <style>
+@font-face{font-family:'Archivo';font-style:italic;font-weight:800;font-display:swap;src:url(letras/archivo-cursiva.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:italic;font-weight:900;font-display:swap;src:url(letras/archivo-cursiva.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-style:normal;font-weight:900;font-display:swap;src:url(letras/archivo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(letras/bricolage.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(letras/bricolage.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:800;font-display:swap;src:url(letras/bricolage.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:400;font-display:swap;src:url(letras/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:500;font-display:swap;src:url(letras/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:600;font-display:swap;src:url(letras/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 :root{
   color-scheme:light;
   --navy:#0A1445; --navy2:#111F5C; --linea:rgba(255,255,255,.14);
@@ -312,12 +329,11 @@ legend{font-weight:800;font-size:15px;padding:0 6px}
 /* La puerta completa (aro, manija, vidrio y ropa) viene en el video: aquí solo se recorta en círculo. */
 .ojo{width:min(80vw,388px);height:min(80vw,388px);background:none;border:0}
 .ojo::before,.ojo::after{display:none}
-.ojo .tambor{inset:0;border:0;background:#8b93a8}
+.ojo .tambor{inset:0;border:0;background:#8b93a8 url(data:image/webp;base64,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) center/cover}
 .ojo .lavando{transform:none}
 /* Respaldo: si el video no puede reproducirse, se queda la foto de la puerta. */
-.ojo .girando{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:none;animation:none}
-.ojo .tambor.sin-video .lavando{display:none}
-.ojo .tambor.sin-video .girando{display:block}
+.ojo .girando{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transform:none;animation:none}
+.ojo .corre .girando{opacity:0;visibility:hidden;transition:opacity .35s linear,visibility 0s .35s}
 /* sin el cuadro azul que Android pone al tocar */
 a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:transparent}
 
@@ -515,7 +531,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
       <button type="button" class="btn azul-b" data-contacto="Hola, quiero preguntar por el servicio de lavandería">Preguntar por WhatsApp</button>
       <a class="btn" href="#precios">Ver precios</a>
     </div>
-    <div class="ojo rev" style="animation-delay:.42s" aria-hidden="true"><div class="tambor"><img class="girando" src="puerta.jpg" alt="" aria-hidden="true"><video class="lavando" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="puerta.jpg" aria-hidden="true"><source src="puerta.mp4" type="video/mp4"></video></div></div>
+    <div class="ojo rev" style="animation-delay:.42s" aria-hidden="true"><div class="tambor"><img class="girando" src="puerta.jpg" width="760" height="760" fetchpriority="high" alt="" aria-hidden="true"><video class="lavando" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" data-src="puerta.mp4" aria-hidden="true"></video></div></div>
     <div class="manta"><span>Contamos con servicio de</span>Planchado y tintorería</div>
     <div class="elegir">
       <a href="#precios"><b>Lo lavo yo</b><span>Autoservicio: elige tu máquina y mira cuánto sale.</span></a>
@@ -821,31 +837,40 @@ function vencer(){
   document.body.innerHTML = '<main class="vencida"><h1>Esta muestra ya no está disponible</h1><p>Era una muestra hecha por Ari Labs para Quick Wash. Si quiere su página, escríbanos.</p></main>';
 }
 
-/* Si el teléfono pide menos movimiento, el video se queda quieto en su primera imagen. */
+/* La puerta: primero la foto (es el primer cuadro del video), y el video la releva cuando ya puede correr.
+   Sin internet, con el video bloqueado o si el teléfono pide menos movimiento, se queda la foto. */
 (function(){ const v = document.querySelector('.lavando'); if (!v) return;
-  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (quieto) { v.removeAttribute('autoplay'); v.pause(); return; }
-  const tambor = v.parentElement;
-  /* Si el teléfono no deja reproducir videos solos (por ejemplo, iPhone en ahorro de batería), se queda la foto de la puerta. */
-  const sinVideo = () => tambor.classList.add('sin-video');
-  /* En cuanto el video sí corre (por ejemplo, al primer toque), se quita la foto. */
-  v.addEventListener('playing', () => tambor.classList.remove('sin-video'));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); return; }
+  const tambor = v.parentElement, foto = tambor.querySelector('.girando');
+  let cerca = true, dormir = 0, fallas = 0, puesto = false;
   /* Fuera de pantalla el video descansa; arranca otra vez antes de que se vuelva a ver. */
-  let cerca = true, dormir = 0;
-  const dale = () => { if (document.hidden || !cerca) return; const p = v.play(); if (p && p.catch) p.catch(e => { if (cerca && !(e && e.name === 'AbortError')) sinVideo(); }); };
+  const dale = () => { if (document.hidden || !cerca || !puesto) return; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  /* 4 = ya hay para correr sin parar; 1 = el teléfono dejó de bajar video hasta que se le pida */
+  const dormido = () => puesto && v.paused && !v.error && (v.readyState > 3 || v.networkState === 1);
+  const quita = () => { if (!v.paused) tambor.classList.add('corre'); };
+  const pon = () => { if (puesto) return; puesto = true; v.src = v.dataset.src; };
+  const otra = () => { if (puesto && v.error) { v.load(); } };
+  /* La foto se quita cuando el primer cuadro del video ya está pintado debajo. */
+  v.addEventListener('playing', () => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(quita); });
+  v.addEventListener('timeupdate', () => { if (v.currentTime > 0) quita(); });
+  v.addEventListener('canplaythrough', dale);
+  v.addEventListener('suspend', () => { if (dormido()) dale(); });
+  /* Si se corta el internet a media carga, vuelve la foto y se intenta de nuevo. */
+  v.addEventListener('error', () => { tambor.classList.remove('corre'); if (fallas < 6) setTimeout(otra, 3000 * ++fallas); });
+  addEventListener('online', otra);
   /* Safari a veces se detiene al repetir o al volver a la pestaña: lo volvemos a arrancar. */
-  v.addEventListener('pause', () => setTimeout(dale, 120));
+  v.addEventListener('pause', () => setTimeout(() => { if (dormido()) dale(); }, 120));
   v.addEventListener('ended', () => { v.currentTime = 0; dale(); });
-  v.addEventListener('stalled', dale); v.addEventListener('suspend', () => { if (v.paused) dale(); });
-  document.addEventListener('visibilitychange', dale);
-  addEventListener('pageshow', dale);
+  document.addEventListener('visibilitychange', () => { if (dormido()) dale(); });
+  addEventListener('pageshow', () => { if (dormido()) dale(); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { clearTimeout(dormir);
-    if (es[es.length - 1].isIntersecting) { cerca = true; if (v.paused) dale(); }
+    if (es[es.length - 1].isIntersecting) { cerca = true; if (dormido()) dale(); }
     else dormir = setTimeout(() => { cerca = false; v.pause(); }, 700);
   }, { rootMargin: '60% 0px' }).observe(v.closest('.ojo'));
-  ['touchstart','click','scroll'].forEach(ev => addEventListener(ev, () => { if (v.paused) dale(); }, { passive: true, once: true }));
-  setInterval(() => { if (v.paused && !document.hidden && !tambor.classList.contains('sin-video')) dale(); }, 1500);
-  dale(); })();
+  ['touchend','click','scroll'].forEach(ev => addEventListener(ev, () => { if (puesto && v.paused && !v.error) dale(); }, { passive: true, once: true }));
+  setInterval(() => { if (dormido()) dale(); }, 1500);
+  /* Primero baja la foto, después el video: así no se pelean por el internet. */
+  if (foto.complete) pon(); else { foto.addEventListener('load', pon); foto.addEventListener('error', pon); setTimeout(pon, 8000); } })();
 
 /* Las luces, las burbujas y los puntos que laten descansan cuando su parte no está en pantalla. */
 (function(){ if (!('IntersectionObserver' in window)) return; const t = new Map();
