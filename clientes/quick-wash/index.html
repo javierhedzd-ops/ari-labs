@@ -272,11 +272,15 @@ legend{font-weight:800;font-size:15px;padding:0 6px}
 .cartel .manta span{letter-spacing:.08em}
 #encargo[hidden]{display:none!important}
 
-/* Respaldo: si el video no puede reproducirse, la foto del tambor gira despacio. */
-.ojo .girando{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:scale(1.25)}
+/* La puerta completa (aro, manija, vidrio y ropa) viene en el video: aquí solo se recorta en círculo. */
+.ojo{width:min(80vw,388px);height:min(80vw,388px);background:none;border:0}
+.ojo::before,.ojo::after{display:none}
+.ojo .tambor{inset:0;border:0;background:#8b93a8}
+.ojo .lavando{transform:none}
+/* Respaldo: si el video no puede reproducirse, se queda la foto de la puerta. */
+.ojo .girando{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:none;animation:none}
 .ojo .tambor.sin-video .lavando{display:none}
-.ojo .tambor.sin-video .girando{display:block;animation:giro 9s linear infinite}
-@media (prefers-reduced-motion:reduce){.ojo .tambor.sin-video .girando{animation:none}}
+.ojo .tambor.sin-video .girando{display:block}
 /* sin el cuadro azul que Android pone al tocar */
 a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:transparent}
 
@@ -318,7 +322,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
 .btn:active,button.btn:active{transform:scale(.97)}
 
 /* La ventanita de la lavadora flota despacio, como el teléfono de Hestia */
-.ojo{box-shadow:0 34px 60px -26px rgba(35,55,176,.5),0 0 0 1px rgba(10,20,69,.06)}
+.ojo{box-shadow:0 34px 60px -26px rgba(35,55,176,.5),0 0 0 1px #8b93a8,0 0 0 7px #fff,0 0 0 8px #cfd6e6}
 .ojo.rev{animation:ent .7s var(--qw-ease) forwards,qw-levita 7s ease-in-out infinite!important;animation-delay:.42s,1.4s!important}
 @keyframes qw-levita{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
@@ -423,7 +427,7 @@ a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:tran
       <button type="button" class="btn azul-b" data-contacto="Hola, quiero preguntar por el servicio de lavandería">Preguntar por WhatsApp</button>
       <a class="btn" href="#precios">Ver precios</a>
     </div>
-    <div class="ojo rev" style="animation-delay:.42s" aria-hidden="true"><div class="tambor"><img class="girando" src="lavando.jpg" alt="" aria-hidden="true"><video class="lavando" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="lavando.jpg" aria-hidden="true"><source src="lavando.mp4" type="video/mp4"><source src="lavando.webm" type="video/webm"></video></div><i class="brillo"></i></div>
+    <div class="ojo rev" style="animation-delay:.42s" aria-hidden="true"><div class="tambor"><img class="girando" src="puerta.jpg" alt="" aria-hidden="true"><video class="lavando" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="puerta.jpg" aria-hidden="true"><source src="puerta.mp4" type="video/mp4"></video></div></div>
     <div class="manta"><span>Contamos con servicio de</span>Planchado y tintorería</div>
     <div class="elegir">
       <a href="#precios"><b>Lo lavo yo</b><span>Autoservicio: elige tu máquina y mira cuánto sale.</span></a>
@@ -734,14 +738,13 @@ function vencer(){
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (quieto) { v.removeAttribute('autoplay'); v.pause(); return; }
   const tambor = v.parentElement;
-  /* Si el teléfono no deja reproducir videos solos (por ejemplo, iPhone en ahorro de batería), gira la foto. */
+  /* Si el teléfono no deja reproducir videos solos (por ejemplo, iPhone en ahorro de batería), se queda la foto de la puerta. */
   const sinVideo = () => tambor.classList.add('sin-video');
   const dale = () => { if (document.hidden) return; const p = v.play(); if (p && p.catch) p.catch(sinVideo); };
   /* Safari a veces se detiene al repetir o al volver a la pestaña: lo volvemos a arrancar. */
   v.addEventListener('pause', () => setTimeout(dale, 120));
   v.addEventListener('ended', () => { v.currentTime = 0; dale(); });
   v.addEventListener('stalled', dale); v.addEventListener('suspend', () => { if (v.paused) dale(); });
-  v.addEventListener('timeupdate', () => { if (v.duration && v.currentTime > v.duration - 0.08) v.currentTime = 0.01; });
   document.addEventListener('visibilitychange', dale);
   addEventListener('pageshow', dale);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) dale(); })).observe(v);
