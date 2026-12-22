@@ -24,7 +24,7 @@ async function medir(){var H=document.documentElement.scrollHeight-innerHeight,o
  var r=await tramo(3500,function(){scrollTo(0,0)});o.push(est(r.d));
  r=await tramo(5000,function(t){scrollTo(0,H/2*(1-Math.cos(2*Math.PI*t/2.5)))});o.push(est(r.d));
  di('FIN '+o.join(' ## '))}
-function congela(){var y=Q.get('y'),T=+(Q.get('t')||4000);document.querySelectorAll('.qw-ap').forEach(function(e){e.classList.add('ya')});
+function congela(){var y=Q.get('yy'),T=+(Q.get('t')||4000);document.querySelectorAll('.qw-ap').forEach(function(e){e.classList.add('ya')});
  document.querySelectorAll('.tira img').forEach(function(i){i.loading='eager'});
  document.querySelector('.tambor').classList.add('sin-video');var fz=document.createElement('style');fz.textContent='.ojo .girando{opacity:1!important;visibility:visible!important;transition:none!important}';document.head.append(fz);
  var e=isNaN(+y)?document.querySelector(y):null; scrollTo(0,e?e.getBoundingClientRect().top+scrollY-innerHeight/2+e.offsetHeight/2:+y);
