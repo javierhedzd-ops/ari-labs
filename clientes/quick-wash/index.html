@@ -701,7 +701,7 @@ function numero(a){
   if(quieto){ $("total").textContent="$"+a; mostrado=a; return; }
   const de = mostrado, t0 = performance.now();
   (function paso(n){
-    const k = Math.min(1,(n-t0)/320), e = 1-Math.pow(1-k,3);
+    const k = Math.max(0,Math.min(1,(n-t0)/320)), e = 1-Math.pow(1-k,3);
     mostrado = Math.round(de+(a-de)*e); $("total").textContent = "$"+mostrado;
     if(k<1) anim = requestAnimationFrame(paso);
   })(t0);
