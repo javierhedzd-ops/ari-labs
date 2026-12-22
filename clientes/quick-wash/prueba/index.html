@@ -1,2 +1,0 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Prueba terminada</title><p role="status" id="r">Limpiando</p><script>
-navigator.serviceWorker.getRegistrations().then(async function(l){var t=l.map(function(x){return x.scope});for(var x of l)await x.unregister();document.getElementById('r').textContent='LIMPIO quitados: '+(t.join(' ')||'ninguno')+' quedan: '+(await navigator.serviceWorker.getRegistrations()).length})</script>
