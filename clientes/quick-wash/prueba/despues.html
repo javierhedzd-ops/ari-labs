@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><base href="../"><script>
+(function(){var m=window.matchMedia.bind(window);window.matchMedia=function(q){if(q.replace(/\s/g,'')==='(hover:none)')return {matches:true,addEventListener:function(){},addListener:function(){}};return m(q)}})();
+var Q=new URLSearchParams(location.search),LT=[];
+try{new PerformanceObserver(function(l){l.getEntries().forEach(function(e){LT.push([e.startTime,e.duration])})}).observe({entryTypes:['longtask']})}catch(e){}
+function di(t){parent.postMessage(t,'*')}
+addEventListener('load',function(){document.documentElement.style.scrollBehavior='auto';
+ if(Q.has('medir'))setTimeout(medir,3500); else setTimeout(congela,2800)});
+function est(d){var s=d.slice().sort(function(a,b){return a-b}),n=s.length,sum=d.reduce(function(a,b){return a+b},0),p=function(q){return s[Math.min(n-1,Math.floor(n*q))].toFixed(1)};
+ return 'cuadros/s '+(1000*n/sum).toFixed(1)+' | medio '+(sum/n).toFixed(1)+' ms | p95 '+p(.95)+' | p99 '+p(.99)+' | peor '+s[n-1].toFixed(0)+' | >34ms '+(100*d.filter(function(x){return x>34}).length/n).toFixed(0)+'%'}
+function tramo(ms,f){return new Promise(function(ok){var t0=performance.now(),a=t0,d=[];requestAnimationFrame(function k(){var t=performance.now();d.push(t-a);a=t;f((t-t0)/1000);if(t-t0<ms)requestAnimationFrame(k);else ok({d:d.slice(1),l:LT.filter(function(x){return x[0]>=t0}).reduce(function(s,x){return s+x[1]},0)})})})}
+async function medir(){var H=document.documentElement.scrollHeight-innerHeight,o=[];
+ var r=await tramo(5000,function(){scrollTo(0,0)});o.push('PORTADA QUIETA: '+est(r.d)+' | tareas largas '+r.l.toFixed(0)+' ms');
+ r=await tramo(10000,function(t){scrollTo(0,H/2*(1-Math.cos(2*Math.PI*t/2.5)))});o.push('SUBE Y BAJA RAPIDO: '+est(r.d)+' | tareas largas '+r.l.toFixed(0)+' ms');
+ r=await tramo(8000,function(t){scrollTo(0,1100*(1-Math.cos(2*Math.PI*t/4)))});o.push('PORTADA Y PRECIOS: '+est(r.d)+' | tareas largas '+r.l.toFixed(0)+' ms');
+ di('FIN '+o.join(' ## '))}
+function congela(){var y=Q.get('y'),T=+(Q.get('t')||4000);document.querySelectorAll('.qw-ap').forEach(function(e){e.classList.add('ya')});
+ document.querySelectorAll('.tira img').forEach(function(i){i.loading='eager'});
+ document.querySelector('.tambor').classList.add('sin-video');
+ var e=isNaN(+y)?document.querySelector(y):null; scrollTo(0,e?e.getBoundingClientRect().top+scrollY-innerHeight/2+e.offsetHeight/2:+y);
+ setTimeout(function(){document.querySelector('.tambor').classList.add('sin-video');document.querySelectorAll('.qw-pausa').forEach(function(x){x.classList.remove('qw-pausa')});
+  document.getAnimations().forEach(function(a){try{if(a instanceof CSSTransition||a.effect.getTiming().iterations===1)a.finish();else{a.pause();a.currentTime=T}}catch(z){}});
+  setTimeout(function(){di('LISTO '+Math.round(scrollY)+' alto '+document.documentElement.scrollHeight+' vivas '+document.querySelectorAll('.vivo').length)},300)},1500)}
+</script>
+<meta name="description" content="Quick Wash, lavandería de autoservicio y por encargo en Calle 18 esq. Calle 1, Montecarlo, Vista Alegre Norte, Mérida. Calcula cuánto pagas por carga, mira si está abierto y pregunta por WhatsApp.">
+<meta property="og:title" content="Quick Wash · Lavandería en Vista Alegre Norte">
+<meta property="og:description" content="Lavas tú o te lo dejamos listo. Aire acondicionado y wifi mientras esperas. Calcula tu precio aquí.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quick Wash">
+<meta property="og:url" content="https://arilabs.mx/clientes/quick-wash/">
+<meta property="og:image" content="https://arilabs.mx/clientes/quick-wash/og-quick-wash.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quick Wash, lavandería en Vista Alegre Norte, Mérida">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quick Wash · Lavandería en Vista Alegre Norte">
+<meta name="twitter:description" content="Lavas tú o te lo dejamos listo. Aire acondicionado y wifi mientras esperas. Calcula tu precio aquí.">
+<meta name="twitter:image" content="https://arilabs.mx/clientes/quick-wash/og-quick-wash.jpg">
+<meta name="theme-color" content="#ffffff">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "DryCleaningOrLaundry", "name": "Quick Wash", "description": "Lavandería de autoservicio y servicio por encargo en Vista Alegre Norte, Mérida.", "url": "https://arilabs.mx/clientes/quick-wash/", "telephone": "+52 999 429 9914", "address": {"@type": "PostalAddress", "streetAddress": "Calle 18 esq. Calle 1, Local 1", "addressLocality": "Mérida", "addressRegion": "Yucatán", "addressCountry": "MX", "description": "Vista Alegre Norte"}, "areaServed": "Mérida, Yucatán", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "08:00", "closes": "21:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "08:00", "closes": "20:00"}], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Aire acondicionado", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wifi", "value": true}]}</script>
+<title>Quick Wash · Lavandería en Vista Alegre Norte, Mérida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=Archivo:ital,wght@0,900;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#0A1445; --navy2:#111F5C; --linea:rgba(255,255,255,.14);
+  --marfil:#F5F7FC; --tinta:#0A1445; --gris:#4A5575; --borde:#D9E0F1;
+  --azul:#2438A6; --rojo:#C8302C; --rojo2:#FF6159; --ficha:#F4B92B; --ficha2:#FCDB82; --hielo:#B8C4EA;
+  --t:.25s cubic-bezier(.2,.7,.2,1);
+  --disp:'Bricolage Grotesque',system-ui,sans-serif; --txt:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html,body{background:var(--marfil);color:var(--tinta);font-family:var(--txt);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom,0px)}
+.franja{display:block;width:fit-content;max-width:calc(100% - 32px);margin:calc(10px + env(safe-area-inset-top,0px)) auto 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:var(--hielo);font-size:12px;line-height:1.3;text-align:center;letter-spacing:.02em;padding:7px 15px;border-radius:999px}
+.oscuro{background:var(--navy);color:#fff}
+.cont{max-width:760px;margin:0 auto;padding:0 20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0}
+.logo{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo span{color:var(--rojo2)}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;border:1px solid var(--linea);border-radius:28px;padding:6px 14px;min-height:32px;color:#E8EDFB;white-space:nowrap}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--hielo)}
+.abierto .punto{background:#4ADE9A}.cerrado .punto{background:var(--rojo2)}
+.hero{padding:40px 0 0}
+h1{font-family:var(--disp);font-weight:700;font-size:clamp(40px,11.5vw,76px);line-height:.98;letter-spacing:-.045em;max-width:12ch}
+h2{font-family:var(--disp);font-weight:700;font-size:clamp(30px,8vw,44px);line-height:1.02;letter-spacing:-.035em;margin-bottom:12px}
+.lead{color:var(--hielo);max-width:42ch;margin-top:20px}
+.claro .lead{color:var(--gris);margin-top:0}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 40px}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;min-height:52px;border-radius:28px;border:1.5px solid currentColor;background:transparent;color:inherit;padding:0 26px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background var(--t),color var(--t),transform var(--t);-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.97)}
+.marfil-b{background:var(--marfil);color:var(--navy);border-color:var(--marfil)}
+.azul-b{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (hover:none){.marfil-b:hover{background:#fff}.azul-b:hover{background:var(--azul);border-color:var(--azul)}.oscuro .btn:not(.marfil-b):hover{background:rgba(255,255,255,.08)}}
+:focus-visible{outline:3px solid var(--ficha);outline-offset:3px}
+.foto{display:block;width:100%;height:min(62vw,380px);object-fit:cover;object-position:center 38%;border-radius:28px 28px 0 0}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea);padding:20px 0 0;margin-top:0}
+.datos div{padding-right:12px;font-size:13px;color:var(--hielo);line-height:1.35}
+.datos b{display:block;font-family:var(--disp);font-size:26px;color:#fff;letter-spacing:-.03em;font-weight:700;line-height:1.1}
+.precios{padding:72px 0 80px}
+.cambio{display:inline-flex;border:1px solid var(--linea);border-radius:28px;padding:4px;margin:24px 0 28px}
+.cambio button{min-height:44px;border:0;padding:0 18px;font-size:14px;color:var(--hielo)}
+.cambio [aria-pressed="true"]{background:var(--marfil);color:var(--navy)}
+.panel{background:var(--navy2);border:1px solid var(--linea);border-radius:28px;padding:24px 20px 34px}
+.tit{font-size:13px;font-weight:600;color:var(--hielo);letter-spacing:.02em;margin-bottom:14px}
+.monedas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;justify-items:center}
+.monedas.dos{grid-template-columns:repeat(2,1fr);max-width:68%}
+.moneda{width:100%;max-width:112px;aspect-ratio:1;border-radius:50%;padding:0;border:0;background:var(--ficha);color:var(--navy);box-shadow:inset 0 0 0 6px var(--ficha2),inset 0 0 0 7px rgba(10,20,69,.28);flex-direction:column;line-height:1.05;min-height:0}
+.moneda small{font-size:12px;font-weight:600}
+.moneda b{font-family:var(--disp);font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.moneda[aria-pressed="true"]{background:var(--marfil);box-shadow:0 0 0 4px var(--ficha),inset 0 0 0 6px #fff,inset 0 0 0 7px rgba(10,20,69,.2);transform:scale(1.06)}
+.extras{display:flex;gap:8px;flex-wrap:wrap}
+.extras button{min-height:44px;font-size:14px;border-color:var(--linea);color:#fff}
+.extras [aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo)}
+.sep{height:1px;background:var(--linea);margin:24px 0}
+.total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:28px;padding-top:22px;border-top:1px solid var(--linea);flex-wrap:wrap}
+.total span{font-size:14px;color:var(--hielo);max-width:20ch;min-width:0;flex:1 1 auto}
+.total b{font-family:var(--disp);font-size:clamp(56px,18vw,96px);line-height:.95;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;flex:0 0 auto;max-width:100%;white-space:nowrap}
+.total.vacio b{font-size:clamp(36px,11vw,56px);color:var(--hielo);opacity:.6}
+.nota{font-size:13px;color:var(--hielo);margin-top:20px}
+.claro{padding:72px 0 0}
+.lista-serv{margin-top:28px;border-top:1px solid var(--borde)}
+.serv{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--borde)}
+.serv h3{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.serv p{color:var(--gris);font-size:14px;margin-top:2px}
+.serv b{font-family:var(--disp);font-size:46px;font-weight:800;letter-spacing:-.04em;color:var(--azul);line-height:1}
+.serv .sin{font-family:var(--txt);font-size:13px;line-height:1.25;font-weight:600;letter-spacing:0;color:var(--rojo);text-align:right;text-decoration:none;padding:9px 0 9px 12px;display:inline-block;-webkit-tap-highlight-color:transparent}
+.serv a.sin:active{opacity:.6}
+.comod{display:grid;grid-template-columns:1fr 1fr;margin-top:28px;border-top:1px solid var(--borde)}
+.comod div{display:flex;gap:12px;align-items:center;min-height:72px;border-bottom:1px solid var(--borde);font-weight:500}
+.comod div:nth-child(odd){border-right:1px solid var(--borde);padding-right:12px}
+.comod div:nth-child(even){padding-left:16px}
+.comod svg{flex:none;stroke:var(--azul);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.donde{display:grid;gap:28px;margin-top:28px}
+@media(min-width:680px){.donde{grid-template-columns:1.15fr 1fr;align-items:start}}
+.letrero{display:block;width:100%;border-radius:22px;border:1px solid var(--borde)}
+.fila{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--borde)}
+.fila b{font-weight:600;text-align:right}
+.dir{font-size:18px;line-height:1.4;margin:4px 0 20px}
+footer{margin-top:80px;background:#060D31;color:var(--hielo);padding:32px 0 40px;font-size:13px}
+footer .logo{color:#fff;font-size:20px;margin-bottom:12px}
+#aviso{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:520px;margin:0 auto;background:var(--marfil);color:var(--navy);border-radius:18px;padding:14px 18px;font-size:14px;font-weight:500;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity var(--t),transform var(--t);z-index:9;box-shadow:0 8px 28px rgba(6,13,49,.35)}
+#aviso.ver{opacity:1;transform:none}
+.rev{opacity:0;transform:translateY(14px);animation:ent .7s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ent{to{opacity:1;transform:none}}
+@media(max-width:420px){.monedas{gap:8px}.moneda small{font-size:12px}.moneda b{font-size:25px}.panel{padding:22px 16px 34px}.total{gap:8px}.total b{font-size:clamp(48px,16vw,72px)}.estado{font-size:12px;padding:5px 10px;gap:6px}.nav{gap:8px;padding:16px 0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rev{opacity:1;transform:none}}
+.tira{display:flex;gap:12px;overflow-x:auto;margin:22px -20px 0;padding:0 20px 10px;
+scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira img{height:min(74vw,360px);width:auto;flex:0 0 auto;border-radius:22px;scroll-snap-align:start;
+object-fit:cover;border:1px solid var(--borde);box-shadow:0 10px 30px -18px rgba(10,20,69,.45)}
+.tira-pie{font-size:13.5px;color:var(--gris);margin-top:6px}
+
+button.sin{border:0;border-radius:0;background:none;min-height:44px;padding:9px 0 9px 12px;display:inline-block;text-align:right}
+
+.vencida{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:#F5F7FC;color:#0A1445;font-family:var(--txt,system-ui)}
+.vencida h1{font-size:26px;margin:0}.vencida p{margin:0;max-width:34ch;color:#4A5575}
+
+/* Identidad tomada de su letrero: blanco, azul de las letras con rayas de velocidad, rojo y la manta azul cielo. */
+:root{--letra:#2337B0;--manta:#5BA4DE;--qw:'Archivo','Bricolage Grotesque',system-ui,sans-serif}
+.cartel{background:#fff;color:var(--tinta);border-bottom:6px solid var(--rojo)}
+.cartel .franja{background:var(--marfil);border-color:var(--borde);color:var(--gris)}
+.qw{font-family:var(--qw);font-style:italic;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;color:var(--letra);background:repeating-linear-gradient(to bottom,var(--letra) 0 3px,transparent 3px 4.5px);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.marca{display:flex;align-items:center;gap:10px;min-width:0}
+.marca .ico{width:42px;height:auto;border-radius:10px;flex:none}
+.marca b{display:block;font-size:23px;line-height:1}
+.marca small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);margin-top:3px;white-space:nowrap}
+.cartel .estado{color:var(--tinta);border-color:var(--borde)}
+.ceja{font-family:var(--qw);font-weight:800;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--rojo);margin-bottom:14px}
+.cartel h1.qw{font-size:clamp(40px,11.5vw,74px);line-height:.98;letter-spacing:-.02em;max-width:11ch;background:repeating-linear-gradient(to bottom,var(--letra) 0 .09em,transparent .09em .13em);-webkit-background-clip:text;background-clip:text}
+.cartel .lead{color:var(--gris)}
+.cartel .btn:not(.azul-b){color:var(--letra)}
+.ojo{position:relative;width:min(78vw,340px);aspect-ratio:1;margin:8px auto 0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#e9edf6 58%,#c3cbdc 59%,#f6f8fc 66%,#aab4c8 72%,#dfe4ee 73%);padding:13%;box-shadow:0 18px 40px rgba(10,20,69,.18)}
+.tambor{width:100%;height:100%;border-radius:50%;overflow:hidden;border:5px solid #8C96AC;background:#333}
+.tambor img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);animation:giro 26s linear infinite}
+.brillo{position:absolute;inset:13%;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%);pointer-events:none}
+@keyframes giro{to{transform:scale(1.25) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tambor img{animation:none}}
+.manta{margin:30px auto 0;max-width:420px;background:var(--manta);color:#fff;text-align:center;font-family:var(--qw);font-weight:900;font-style:italic;text-transform:uppercase;font-size:clamp(20px,6vw,26px);line-height:1.05;padding:12px 16px 14px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 6px 0 rgba(10,20,69,.12)}
+.manta span{display:block;font-size:.55em;letter-spacing:.06em;margin-bottom:4px;opacity:.95}
+.cartel .datos{border-top-color:var(--borde);margin-top:30px;padding-bottom:28px}
+.cartel .datos div{color:var(--gris)}
+.cartel .datos b{color:var(--letra)}
+.serv h3,.claro h2,.oscuro h2{font-family:var(--qw);font-style:italic;font-weight:900;letter-spacing:-.01em}
+.oscuro{padding-top:8px}
+.logo{font-family:var(--qw);font-style:italic;font-weight:900;text-transform:uppercase}
+.cartel .nav{flex-wrap:wrap;row-gap:12px}
+.cartel .estado{margin-left:auto}
+.marca small{white-space:normal}
+.marca b.qw{background:none;-webkit-text-fill-color:var(--letra);color:var(--letra)}
+@media(min-width:900px){
+  .cartel .cont{max-width:1100px}
+  .cartel .hero{display:grid;grid-template-columns:1.15fr .85fr;column-gap:48px;align-items:start}
+  .cartel .hero>*{grid-column:1}
+  .cartel .ojo{grid-column:2;grid-row:1/5;align-self:center;margin:0 auto}
+  .cartel .manta{grid-column:2;grid-row:5;margin-top:0}
+  .cartel .datos{grid-column:1/-1}
+  .cartel .acciones{margin-bottom:28px}
+}
+
+/* El letrero, hecho en código a partir de la foto. Todo se mide en cqw para que escale con su caja. */
+.anuncio{container-type:inline-size;width:100%;max-width:560px;padding:4cqw 3cqw 0;background:linear-gradient(#cfe3f5,#eef5fb);border-radius:22px;border:1px solid var(--borde)}
+.tabla{position:relative;background:#fff;border:1.2cqw solid #e4e7ee;box-shadow:0 0 0 .35cqw #b9c0cf,0 2cqw 4cqw rgba(10,20,69,.12);padding:3cqw 4cqw 3.4cqw;display:grid;grid-template-columns:21cqw 1fr;grid-template-areas:"ico marca" "ico rojo" "lema edre";column-gap:3cqw;align-items:center}
+.a-ico{grid-area:ico;width:100%;height:auto;align-self:start;border-radius:2cqw;mix-blend-mode:multiply}
+.a-marca{grid-area:marca;text-align:center}
+.a-marca .qw{display:block;white-space:nowrap;font-size:9.2cqw;line-height:.95;letter-spacing:-.01em;background:repeating-linear-gradient(to bottom,var(--letra) 0 .085em,transparent .085em .125em);-webkit-background-clip:text;background-clip:text}
+.a-sub{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;margin-top:1cqw}
+.a-sub span{white-space:nowrap;font:700 2.3cqw/1 var(--txt);letter-spacing:.04em;text-transform:uppercase;color:#1a1f33}
+.a-sub strong{white-space:nowrap;font:900 3.3cqw/1 'Archivo',var(--txt);font-stretch:condensed;text-transform:uppercase;color:#1a1f33}
+.a-rojo{grid-area:rojo;margin-top:2cqw;white-space:nowrap;text-align:center;font:900 3.9cqw/1.12 'Archivo',var(--txt);text-transform:uppercase;color:var(--rojo);letter-spacing:.01em}
+.a-lema{grid-area:lema;margin-top:3cqw;white-space:nowrap;font:900 2.1cqw/1.15 'Archivo',var(--txt);text-transform:uppercase;color:#1a1f33;text-align:center}
+.a-edre{grid-area:edre;margin-top:3cqw;white-space:nowrap;text-align:right;font:900 2.7cqw/1 'Archivo',var(--txt);text-transform:uppercase;color:#1a1f33}
+.a-manta{width:76%;margin:-.6cqw auto 0;white-space:nowrap;background:var(--manta);border:.5cqw solid #3d84c4;color:#fff;text-align:center;font:900 3.9cqw/1.12 'Archivo',var(--txt);font-style:italic;text-transform:uppercase;letter-spacing:.01em;padding:2.2cqw 3cqw 2.6cqw;text-shadow:0 .3cqw 0 rgba(10,20,69,.25)}
+.marca .ico{width:52px;border-radius:0}
+.a-ico{mix-blend-mode:normal;border-radius:0}
+.marca .ico{width:58px;height:auto;filter:drop-shadow(0 3px 4px rgba(10,20,69,.18))}
+.a-ico{align-self:center;filter:drop-shadow(0 .8cqw 1cqw rgba(10,20,69,.15))}
+
+.anuncio .a-marca .qw{font-family:var(--qw);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;-webkit-text-fill-color:transparent;background:repeating-linear-gradient(to bottom,var(--letra) 0 .085em,transparent .085em .125em);-webkit-background-clip:text;background-clip:text}
+
+/* La ventana de la lavadora: tambor de acero, ropa que da vueltas, agua que se mueve y burbujas. */
+.tambor{position:relative;background:#2a3040;isolation:isolate}
+.interior{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.18) 1.2px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle at 50% 40%,#8d96a8,#4d5567 62%,#2a3040)}
+.giro{position:absolute;inset:6%;border-radius:50%;animation:tumbo 2.6s cubic-bezier(.45,.05,.55,.95) infinite}
+.prenda{position:absolute;display:block;border-radius:46% 54% 40% 60%/55% 45% 55% 45%;box-shadow:inset -4px -6px 0 rgba(0,0,0,.14)}
+.p1{width:34%;height:22%;left:14%;top:56%;background:var(--rojo);transform:rotate(-18deg)}
+.p2{width:30%;height:20%;left:52%;top:62%;background:#7CC8B0;transform:rotate(12deg)}
+.p3{width:26%;height:18%;left:30%;top:70%;background:#F4F4F2;transform:rotate(30deg)}
+.p4{width:24%;height:16%;left:58%;top:24%;background:#5FA8DC;transform:rotate(-30deg)}
+.p5{width:20%;height:14%;left:22%;top:26%;background:#F4B92B;transform:rotate(22deg)}
+.p6{width:18%;height:12%;left:42%;top:44%;background:#F4F4F2;transform:rotate(-8deg)}
+@keyframes tumbo{0%{transform:rotate(0)}45%{transform:rotate(200deg)}55%{transform:rotate(185deg)}100%{transform:rotate(360deg)}}
+.agua{position:absolute;left:-10%;width:120%;bottom:0;height:52%;overflow:visible;animation:vaiven 2.6s ease-in-out infinite}
+.ola{fill:rgba(120,190,240,.42)}
+.o2{fill:rgba(170,215,248,.38)}
+.o1{animation:ola 1.6s linear infinite}
+.o2{animation:ola 2.3s linear infinite reverse}
+@keyframes ola{to{transform:translateX(-100px)}}
+@keyframes vaiven{0%,100%{transform:rotate(-7deg) translateY(2%)}50%{transform:rotate(7deg) translateY(-2%)}}
+.espuma{position:absolute;inset:0;overflow:hidden;border-radius:50%;pointer-events:none}
+.burbuja{position:absolute;bottom:-12%;display:block;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.95),rgba(255,255,255,.35) 60%,rgba(255,255,255,.1));animation:sube 3.4s ease-in infinite}
+.b1{left:18%;width:9%;aspect-ratio:1;animation-delay:0s}
+.b2{left:34%;width:6%;aspect-ratio:1;animation-delay:.7s}
+.b3{left:50%;width:11%;aspect-ratio:1;animation-delay:1.3s}
+.b4{left:64%;width:7%;aspect-ratio:1;animation-delay:.3s}
+.b5{left:76%;width:5%;aspect-ratio:1;animation-delay:2s}
+.b6{left:42%;width:5%;aspect-ratio:1;animation-delay:2.6s}
+.b7{left:26%;width:8%;aspect-ratio:1;animation-delay:1.8s}
+@keyframes sube{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-560%) scale(1.05);opacity:0}}
+@media (prefers-reduced-motion:reduce){.giro,.agua,.ola,.burbuja{animation:none}.burbuja{opacity:.8;bottom:20%}}
+.prenda{border-radius:38% 62% 30% 70%/60% 30% 70% 40%}
+.p1{width:44%;height:28%}.p2{width:38%;height:25%;background:repeating-linear-gradient(90deg,#7CC8B0 0 6px,#E9F6F1 6px 11px)}
+.p3{width:34%;height:22%}.p4{width:32%;height:21%;background:repeating-linear-gradient(0deg,#5FA8DC 0 5px,#F4F4F2 5px 9px)}
+.p5{width:26%;height:18%}.p6{width:24%;height:16%}
+.lavando{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.04)}
+.tambor{background:#1d2230}
+.aviso-negocio{max-width:760px;margin:12px auto 0;padding:12px 18px;background:var(--letra);color:#fff;border-radius:14px;font-family:var(--pre);font-weight:700;text-align:center;width:calc(100% - 32px)}
+.cambio[hidden],.franja[hidden]{display:none!important}
+
+.panel-duena{position:fixed;inset:0;z-index:80;background:rgba(10,20,69,.55);overflow-y:auto;padding:max(16px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 40px max(12px,env(safe-area-inset-left,0px))}
+.pd-caja{max-width:520px;margin:0 auto;background:#fff;color:var(--navy);border-radius:22px;padding:22px 18px 26px;font-family:var(--pre)}
+.pd-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.pd-top h2{margin:0;font-size:26px}
+.pd-cerrar{color:var(--letra);font-weight:700;text-decoration:none;min-height:44px;display:flex;align-items:center}
+.pd-form{display:grid;gap:12px}.pd-form label{font-size:14px;font-weight:600;color:var(--gris)}
+.pd-form input{font:600 18px/1.2 var(--pre);color:var(--navy);min-height:52px;padding:10px 14px;border:1.5px solid var(--borde);border-radius:14px;width:100%;background:#fff}
+.pd-form input:focus{outline:none;border-color:var(--letra)}
+fieldset{border:1px solid var(--borde);border-radius:16px;padding:12px 14px 14px;margin:0;display:grid;gap:10px}
+legend{font-weight:800;font-size:15px;padding:0 6px}
+.pd-fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.pd-campo{display:grid;gap:4px}
+.pd-boton{min-height:54px;border-radius:28px;border:0;background:var(--navy);color:#fff;font:700 17px var(--pre);cursor:pointer}
+.pd-sec{background:#fff;color:var(--navy);border:1.5px solid var(--borde)}
+.pd-msg{min-height:22px;font-weight:600;font-size:15px}.pd-msg.ok{color:#15803D}.pd-msg.mal{color:var(--rojo)}
+.pd-ayuda{color:var(--gris);font-size:14px;margin:0}
+.pd-ari{margin-top:10px;border-top:1px solid var(--borde);padding-top:12px}.pd-ari summary{cursor:pointer;color:var(--gris);font-size:14px;min-height:44px;display:flex;align-items:center}
+.pd-ari[open]{display:grid;gap:10px}
+.pd-form[hidden],.panel-duena[hidden]{display:none!important}
+.pd-ari .pd-boton{width:100%}
+.pie-ari{font-size:.85em;opacity:.75}.pie-ari a{color:inherit}
+
+/* Ventanita a prueba de iPhone: tamaño fijo (alto = ancho) y el video encerrado en un círculo que no puede estirar. */
+.ojo{width:min(78vw,340px);height:min(78vw,340px);aspect-ratio:auto;padding:0;flex:none}
+.ojo .tambor{position:absolute;inset:13%;width:auto;height:auto;border-radius:50%;overflow:hidden;transform:translateZ(0)}
+/* La máscara solo hace falta en iPhone y iPad; en los demás obligaba a recortar el video dos veces por cuadro. */
+@supports (-webkit-touch-callout:none){.ojo .tambor{-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(circle,#000 70%,#000 71%)}}
+.ojo .lavando{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+
+/* Vista previa: dos partes, edredones, pet friendly y planchado */
+.marca .ico{width:74px}
+.elegir{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:26px 0 0}
+.elegir a{display:block;text-decoration:none;color:#fff;background-color:var(--letra);border-radius:18px;padding:16px 16px 18px}
+.elegir a+a{background-color:var(--rojo)}
+.elegir b{display:block;font-family:var(--qw);font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(19px,5.4vw,26px);line-height:1}
+.elegir span{display:block;font-size:13.5px;line-height:1.35;margin-top:8px;opacity:.92}
+@media(min-width:900px){.cartel .elegir{grid-column:1}}
+.parte{font-family:var(--qw);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ficha);margin:0 0 10px}
+.claro .parte{color:var(--rojo)}
+.reglas{display:grid;gap:14px;margin-top:28px}
+@media(min-width:760px){.reglas{grid-template-columns:1.3fr 1fr}}
+.regla{background:rgba(255,255,255,.07);border:1px solid transparent;border-radius:18px;padding:18px 18px 8px}
+.regla h3{font-family:var(--qw);font-style:italic;font-weight:900;text-transform:uppercase;font-size:20px;margin-bottom:6px}
+.regla .fila{border-color:rgba(255,255,255,.14)}
+.regla .fila b{text-align:right}
+.regla.pet{background:var(--ficha);color:var(--navy);border:0;padding-bottom:18px}
+.regla.pet p{font-size:15px;line-height:1.45}
+.sub{font-family:var(--qw);font-style:italic;font-weight:900;text-transform:uppercase;font-size:24px;color:var(--letra);margin:36px 0 6px}
+.plancha .fila{align-items:center}.plancha .fila span{flex:1;min-width:0}.plancha .fila b{flex:none;width:auto;max-width:none;overflow:visible;white-space:nowrap;font-family:var(--qw);font-style:italic;font-weight:900;font-size:22px;color:var(--rojo);background:none;-webkit-text-fill-color:var(--rojo)}
+.nota-plancha{color:var(--gris);font-size:14px;margin:10px 0 0}
+
+/* Nombre junto al logo, igual que el cartel: letras azules inclinadas con rayas de velocidad */
+.nav .marca{flex:1 1 100%;min-width:0;max-width:440px}
+.marca .marca-txt{min-width:0;flex:1 1 auto;container-type:inline-size;max-width:340px}
+.marca b.qw{font-family:'Archivo',var(--qw);font-style:italic;font-weight:900;text-transform:uppercase;font-size:13cqw;line-height:.95;display:block;transform:skewX(-9deg);transform-origin:left bottom;letter-spacing:-.01em;white-space:nowrap;color:var(--letra);-webkit-text-fill-color:transparent;background:repeating-linear-gradient(to bottom,var(--letra) 0 .085em,transparent .085em .125em);-webkit-background-clip:text;background-clip:text;padding-right:.08em}
+.m-sub{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;margin-top:4px;white-space:nowrap}
+.m-sub span{font-family:'Archivo',var(--txt);font-weight:700;font-size:3.5cqw;letter-spacing:.02em;text-transform:uppercase;color:#1a1f33}
+.m-sub strong{font-family:'Archivo',var(--txt);font-weight:900;font-size:4.7cqw;text-transform:uppercase;color:#1a1f33}
+
+/* Manta derecha y nítida (sin girar: el giro la hacía ver chueca y borrosa en Android) */
+.cartel .manta{transform:none;border-radius:14px;box-shadow:none;border:2px solid #3d84c4;background:var(--manta);-webkit-font-smoothing:antialiased;padding:14px 18px 16px}
+.cartel .manta span{letter-spacing:.08em}
+#encargo[hidden]{display:none!important}
+
+/* La puerta completa (aro, manija, vidrio y ropa) viene en el video: aquí solo se recorta en círculo. */
+.ojo{width:min(80vw,388px);height:min(80vw,388px);background:none;border:0}
+.ojo::before,.ojo::after{display:none}
+.ojo .tambor{inset:0;border:0;background:#8b93a8}
+.ojo .lavando{transform:none}
+/* Respaldo: si el video no puede reproducirse, se queda la foto de la puerta. */
+.ojo .girando{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;transform:none;animation:none}
+.ojo .tambor.sin-video .lavando{display:none}
+.ojo .tambor.sin-video .girando{display:block}
+/* sin el cuadro azul que Android pone al tocar */
+a,button,summary,label,[role=button],[role=tab]{-webkit-tap-highlight-color:transparent}
+
+</style>
+<style id="estilo-ari">
+/* ===== Estilo Ari Labs / Hestia sobre la identidad de Quick Wash (prueba 17/12) ===== */
+*{-webkit-tap-highlight-color:transparent}
+:focus:not(:focus-visible){outline:none}
+:root{--qw-ease:cubic-bezier(.2,.7,.2,1)}
+
+/* Luces suaves que flotan detrás, con los colores del letrero */
+.cartel{position:relative;overflow:hidden;isolation:isolate}
+/* Antes eran círculos con filter:blur, que el teléfono volvía a difuminar en cada cuadro. Ahora el difuminado ya viene
+   pintado en el degradado (mismas medidas, calculado con la misma curva): --r es el radio del círculo original. */
+.cartel::before,.cartel::after,.oscuro::before,.oscuro::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:calc(2*var(--r) + 2*var(--m));height:calc(2*var(--r) + 2*var(--m));margin:calc(-1*var(--m))}
+.cartel::before,.cartel::after{--m:217px}
+.cartel::before{--r:min(40vw,320px);right:-30vw;top:34%;opacity:.30;animation:qw-flota 14s ease-in-out infinite}
+.cartel::after{--r:min(30vw,240px);left:-28vw;top:6%;opacity:.22;animation:qw-flota 18s ease-in-out infinite reverse}
+@keyframes qw-flota{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(4vw,-3vw) scale(1.12)}}
+/* Burbujas que suben por detrás de la portada (las mismas de la tarjeta de Quick Wash en arilabs.mx).
+   Cada <i> mide lo alto de la portada y lleva su burbuja abajo: así solo se mueve con transform y opacity, que en iPhone no da tirones. */
+.qw-bur{position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden;z-index:-1;pointer-events:none}
+.qw-bur i{position:absolute;top:0;height:100%;opacity:0;will-change:transform,opacity;animation:qw-burbuja 16s linear infinite}
+.qw-bur i::before{content:"";position:absolute;left:0;bottom:-40px;width:100%;height:0;padding-top:100%;box-sizing:content-box;margin:0 -1.5px;border-radius:50%;border:1.5px solid rgba(91,164,222,.6);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(160,190,238,.32) 60%,rgba(184,196,234,.1) 72%)}
+@keyframes qw-burbuja{0%{transform:translate3d(0,0,0);opacity:0}6%{opacity:1}12.5%{transform:translate3d(6px,-12.5%,0)}25%{transform:translate3d(9px,-25%,0)}37.5%{transform:translate3d(6px,-37.5%,0)}50%{transform:translate3d(0,-50%,0)}62.5%{transform:translate3d(-6px,-62.5%,0)}75%{transform:translate3d(-9px,-75%,0)}87.5%{transform:translate3d(-6px,-87.5%,0)}88%{opacity:.8}100%{transform:translate3d(0,-100%,0);opacity:0}}
+.oscuro{position:relative;overflow:hidden;isolation:isolate}
+.oscuro::before,.oscuro::after{--m:248px}
+.oscuro::before{--r:min(45vw,350px);right:-35vw;top:-10%;opacity:.55;animation:qw-flota 16s ease-in-out infinite}
+.oscuro::after{--r:min(35vw,280px);left:-30vw;bottom:-10%;opacity:.28;animation:qw-flota 20s ease-in-out infinite reverse}
+.cartel::before{background:radial-gradient(circle,rgba(91,164,222,.836) 0,rgba(91,164,222,.783) calc(var(--r) - 91px),rgba(91,164,222,.692) calc(var(--r) - 63px),rgba(91,164,222,.567) calc(var(--r) - 35px),rgba(91,164,222,.426) calc(var(--r) - 7px),rgba(91,164,222,.289) calc(var(--r) + 21px),rgba(91,164,222,.175) calc(var(--r) + 49px),rgba(91,164,222,.094) calc(var(--r) + 77px),rgba(91,164,222,.045) calc(var(--r) + 105px),rgba(91,164,222,.018) calc(var(--r) + 133px),rgba(91,164,222,.007) calc(var(--r) + 161px),rgba(91,164,222,.002) calc(var(--r) + 189px),rgba(91,164,222,0) calc(var(--r) + 217px))}
+@media(min-width:350px){.cartel::before{background:radial-gradient(circle,rgba(91,164,222,.89) 0,rgba(91,164,222,.87) calc(var(--r) - 119px),rgba(91,164,222,.811) calc(var(--r) - 91px),rgba(91,164,222,.713) calc(var(--r) - 63px),rgba(91,164,222,.584) calc(var(--r) - 35px),rgba(91,164,222,.438) calc(var(--r) - 7px),rgba(91,164,222,.298) calc(var(--r) + 21px),rgba(91,164,222,.181) calc(var(--r) + 49px),rgba(91,164,222,.097) calc(var(--r) + 77px),rgba(91,164,222,.046) calc(var(--r) + 105px),rgba(91,164,222,.019) calc(var(--r) + 133px),rgba(91,164,222,.007) calc(var(--r) + 161px),rgba(91,164,222,.002) calc(var(--r) + 189px),rgba(91,164,222,0) calc(var(--r) + 217px))}}
+@media(min-width:400px){.cartel::before{background:radial-gradient(circle,rgba(91,164,222,.956) 0,rgba(91,164,222,.945) calc(var(--r) - 147px),rgba(91,164,222,.909) calc(var(--r) - 119px),rgba(91,164,222,.841) calc(var(--r) - 91px),rgba(91,164,222,.739) calc(var(--r) - 63px),rgba(91,164,222,.606) calc(var(--r) - 35px),rgba(91,164,222,.456) calc(var(--r) - 7px),rgba(91,164,222,.311) calc(var(--r) + 21px),rgba(91,164,222,.189) calc(var(--r) + 49px),rgba(91,164,222,.102) calc(var(--r) + 77px),rgba(91,164,222,.048) calc(var(--r) + 105px),rgba(91,164,222,.02) calc(var(--r) + 133px),rgba(91,164,222,.007) calc(var(--r) + 161px),rgba(91,164,222,.002) calc(var(--r) + 189px),rgba(91,164,222,0) calc(var(--r) + 217px))}}
+@media(min-width:520px){.cartel::before{background:radial-gradient(circle,rgba(91,164,222,.985) 0,rgba(91,164,222,.98) calc(var(--r) - 175px),rgba(91,164,222,.962) calc(var(--r) - 147px),rgba(91,164,222,.923) calc(var(--r) - 119px),rgba(91,164,222,.856) calc(var(--r) - 91px),rgba(91,164,222,.754) calc(var(--r) - 63px),rgba(91,164,222,.62) calc(var(--r) - 35px),rgba(91,164,222,.468) calc(var(--r) - 7px),rgba(91,164,222,.32) calc(var(--r) + 21px),rgba(91,164,222,.196) calc(var(--r) + 49px),rgba(91,164,222,.106) calc(var(--r) + 77px),rgba(91,164,222,.05) calc(var(--r) + 105px),rgba(91,164,222,.021) calc(var(--r) + 133px),rgba(91,164,222,.008) calc(var(--r) + 161px),rgba(91,164,222,.002) calc(var(--r) + 189px),rgba(91,164,222,0) calc(var(--r) + 217px))}}
+.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.625) 0,rgba(244,185,43,.58) calc(var(--r) - 63px),rgba(244,185,43,.49) calc(var(--r) - 35px),rgba(244,185,43,.374) calc(var(--r) - 7px),rgba(244,185,43,.256) calc(var(--r) + 21px),rgba(244,185,43,.156) calc(var(--r) + 49px),rgba(244,185,43,.084) calc(var(--r) + 77px),rgba(244,185,43,.04) calc(var(--r) + 105px),rgba(244,185,43,.016) calc(var(--r) + 133px),rgba(244,185,43,.006) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}
+@media(min-width:340px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.675) 0,rgba(244,185,43,.612) calc(var(--r) - 63px),rgba(244,185,43,.512) calc(var(--r) - 35px),rgba(244,185,43,.388) calc(var(--r) - 7px),rgba(244,185,43,.264) calc(var(--r) + 21px),rgba(244,185,43,.161) calc(var(--r) + 49px),rgba(244,185,43,.086) calc(var(--r) + 77px),rgba(244,185,43,.041) calc(var(--r) + 105px),rgba(244,185,43,.017) calc(var(--r) + 133px),rgba(244,185,43,.006) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+@media(min-width:370px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.744) 0,rgba(244,185,43,.722) calc(var(--r) - 91px),rgba(244,185,43,.65) calc(var(--r) - 63px),rgba(244,185,43,.538) calc(var(--r) - 35px),rgba(244,185,43,.405) calc(var(--r) - 7px),rgba(244,185,43,.275) calc(var(--r) + 21px),rgba(244,185,43,.167) calc(var(--r) + 49px),rgba(244,185,43,.09) calc(var(--r) + 77px),rgba(244,185,43,.042) calc(var(--r) + 105px),rgba(244,185,43,.017) calc(var(--r) + 133px),rgba(244,185,43,.006) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+@media(min-width:410px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.819) 0,rgba(244,185,43,.773) calc(var(--r) - 91px),rgba(244,185,43,.685) calc(var(--r) - 63px),rgba(244,185,43,.563) calc(var(--r) - 35px),rgba(244,185,43,.422) calc(var(--r) - 7px),rgba(244,185,43,.287) calc(var(--r) + 21px),rgba(244,185,43,.174) calc(var(--r) + 49px),rgba(244,185,43,.093) calc(var(--r) + 77px),rgba(244,185,43,.044) calc(var(--r) + 105px),rgba(244,185,43,.018) calc(var(--r) + 133px),rgba(244,185,43,.007) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+@media(min-width:460px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.89) 0,rgba(244,185,43,.87) calc(var(--r) - 119px),rgba(244,185,43,.811) calc(var(--r) - 91px),rgba(244,185,43,.713) calc(var(--r) - 63px),rgba(244,185,43,.584) calc(var(--r) - 35px),rgba(244,185,43,.438) calc(var(--r) - 7px),rgba(244,185,43,.298) calc(var(--r) + 21px),rgba(244,185,43,.181) calc(var(--r) + 49px),rgba(244,185,43,.097) calc(var(--r) + 77px),rgba(244,185,43,.046) calc(var(--r) + 105px),rgba(244,185,43,.019) calc(var(--r) + 133px),rgba(244,185,43,.007) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+@media(min-width:530px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.956) 0,rgba(244,185,43,.945) calc(var(--r) - 147px),rgba(244,185,43,.909) calc(var(--r) - 119px),rgba(244,185,43,.841) calc(var(--r) - 91px),rgba(244,185,43,.739) calc(var(--r) - 63px),rgba(244,185,43,.606) calc(var(--r) - 35px),rgba(244,185,43,.456) calc(var(--r) - 7px),rgba(244,185,43,.311) calc(var(--r) + 21px),rgba(244,185,43,.189) calc(var(--r) + 49px),rgba(244,185,43,.102) calc(var(--r) + 77px),rgba(244,185,43,.048) calc(var(--r) + 105px),rgba(244,185,43,.02) calc(var(--r) + 133px),rgba(244,185,43,.007) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+@media(min-width:700px){.cartel::after{background:radial-gradient(circle,rgba(244,185,43,.97) 0,rgba(244,185,43,.953) calc(var(--r) - 147px),rgba(244,185,43,.916) calc(var(--r) - 119px),rgba(244,185,43,.848) calc(var(--r) - 91px),rgba(244,185,43,.746) calc(var(--r) - 63px),rgba(244,185,43,.612) calc(var(--r) - 35px),rgba(244,185,43,.461) calc(var(--r) - 7px),rgba(244,185,43,.315) calc(var(--r) + 21px),rgba(244,185,43,.192) calc(var(--r) + 49px),rgba(244,185,43,.104) calc(var(--r) + 77px),rgba(244,185,43,.049) calc(var(--r) + 105px),rgba(244,185,43,.02) calc(var(--r) + 133px),rgba(244,185,43,.007) calc(var(--r) + 161px),rgba(244,185,43,.002) calc(var(--r) + 189px),rgba(244,185,43,0) calc(var(--r) + 217px))}}
+.oscuro::before{background:radial-gradient(circle,rgba(36,56,166,.819) 0,rgba(36,56,166,.773) calc(var(--r) - 104px),rgba(36,56,166,.685) calc(var(--r) - 72px),rgba(36,56,166,.563) calc(var(--r) - 40px),rgba(36,56,166,.422) calc(var(--r) - 8px),rgba(36,56,166,.287) calc(var(--r) + 24px),rgba(36,56,166,.174) calc(var(--r) + 56px),rgba(36,56,166,.093) calc(var(--r) + 88px),rgba(36,56,166,.044) calc(var(--r) + 120px),rgba(36,56,166,.018) calc(var(--r) + 152px),rgba(36,56,166,.007) calc(var(--r) + 184px),rgba(36,56,166,.002) calc(var(--r) + 216px),rgba(36,56,166,0) calc(var(--r) + 248px))}
+@media(min-width:350px){.oscuro::before{background:radial-gradient(circle,rgba(36,56,166,.878) 0,rgba(36,56,166,.862) calc(var(--r) - 136px),rgba(36,56,166,.805) calc(var(--r) - 104px),rgba(36,56,166,.709) calc(var(--r) - 72px),rgba(36,56,166,.58) calc(var(--r) - 40px),rgba(36,56,166,.435) calc(var(--r) - 8px),rgba(36,56,166,.296) calc(var(--r) + 24px),rgba(36,56,166,.18) calc(var(--r) + 56px),rgba(36,56,166,.097) calc(var(--r) + 88px),rgba(36,56,166,.046) calc(var(--r) + 120px),rgba(36,56,166,.019) calc(var(--r) + 152px),rgba(36,56,166,.007) calc(var(--r) + 184px),rgba(36,56,166,.002) calc(var(--r) + 216px),rgba(36,56,166,0) calc(var(--r) + 248px))}}
+@media(min-width:390px){.oscuro::before{background:radial-gradient(circle,rgba(36,56,166,.937) 0,rgba(36,56,166,.931) calc(var(--r) - 168px),rgba(36,56,166,.899) calc(var(--r) - 136px),rgba(36,56,166,.833) calc(var(--r) - 104px),rgba(36,56,166,.731) calc(var(--r) - 72px),rgba(36,56,166,.599) calc(var(--r) - 40px),rgba(36,56,166,.45) calc(var(--r) - 8px),rgba(36,56,166,.306) calc(var(--r) + 24px),rgba(36,56,166,.186) calc(var(--r) + 56px),rgba(36,56,166,.101) calc(var(--r) + 88px),rgba(36,56,166,.048) calc(var(--r) + 120px),rgba(36,56,166,.02) calc(var(--r) + 152px),rgba(36,56,166,.007) calc(var(--r) + 184px),rgba(36,56,166,.002) calc(var(--r) + 216px),rgba(36,56,166,0) calc(var(--r) + 248px))}}
+@media(min-width:470px){.oscuro::before{background:radial-gradient(circle,rgba(36,56,166,.985) 0,rgba(36,56,166,.98) calc(var(--r) - 200px),rgba(36,56,166,.962) calc(var(--r) - 168px),rgba(36,56,166,.923) calc(var(--r) - 136px),rgba(36,56,166,.856) calc(var(--r) - 104px),rgba(36,56,166,.754) calc(var(--r) - 72px),rgba(36,56,166,.62) calc(var(--r) - 40px),rgba(36,56,166,.468) calc(var(--r) - 8px),rgba(36,56,166,.32) calc(var(--r) + 24px),rgba(36,56,166,.196) calc(var(--r) + 56px),rgba(36,56,166,.106) calc(var(--r) + 88px),rgba(36,56,166,.05) calc(var(--r) + 120px),rgba(36,56,166,.021) calc(var(--r) + 152px),rgba(36,56,166,.008) calc(var(--r) + 184px),rgba(36,56,166,.002) calc(var(--r) + 216px),rgba(36,56,166,0) calc(var(--r) + 248px))}}
+.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.65) 0,rgba(200,48,44,.597) calc(var(--r) - 72px),rgba(200,48,44,.502) calc(var(--r) - 40px),rgba(200,48,44,.381) calc(var(--r) - 8px),rgba(200,48,44,.26) calc(var(--r) + 24px),rgba(200,48,44,.158) calc(var(--r) + 56px),rgba(200,48,44,.085) calc(var(--r) + 88px),rgba(200,48,44,.04) calc(var(--r) + 120px),rgba(200,48,44,.017) calc(var(--r) + 152px),rgba(200,48,44,.006) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}
+@media(min-width:340px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.699) 0,rgba(200,48,44,.688) calc(var(--r) - 104px),rgba(200,48,44,.626) calc(var(--r) - 72px),rgba(200,48,44,.521) calc(var(--r) - 40px),rgba(200,48,44,.394) calc(var(--r) - 8px),rgba(200,48,44,.268) calc(var(--r) + 24px),rgba(200,48,44,.163) calc(var(--r) + 56px),rgba(200,48,44,.088) calc(var(--r) + 88px),rgba(200,48,44,.041) calc(var(--r) + 120px),rgba(200,48,44,.017) calc(var(--r) + 152px),rgba(200,48,44,.006) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+@media(min-width:370px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.744) 0,rgba(200,48,44,.722) calc(var(--r) - 104px),rgba(200,48,44,.65) calc(var(--r) - 72px),rgba(200,48,44,.538) calc(var(--r) - 40px),rgba(200,48,44,.405) calc(var(--r) - 8px),rgba(200,48,44,.275) calc(var(--r) + 24px),rgba(200,48,44,.167) calc(var(--r) + 56px),rgba(200,48,44,.09) calc(var(--r) + 88px),rgba(200,48,44,.042) calc(var(--r) + 120px),rgba(200,48,44,.017) calc(var(--r) + 152px),rgba(200,48,44,.006) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+@media(min-width:400px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.802) 0,rgba(200,48,44,.763) calc(var(--r) - 104px),rgba(200,48,44,.678) calc(var(--r) - 72px),rgba(200,48,44,.557) calc(var(--r) - 40px),rgba(200,48,44,.419) calc(var(--r) - 8px),rgba(200,48,44,.284) calc(var(--r) + 24px),rgba(200,48,44,.172) calc(var(--r) + 56px),rgba(200,48,44,.093) calc(var(--r) + 88px),rgba(200,48,44,.044) calc(var(--r) + 120px),rgba(200,48,44,.018) calc(var(--r) + 152px),rgba(200,48,44,.007) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+@media(min-width:430px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.851) 0,rgba(200,48,44,.842) calc(var(--r) - 136px),rgba(200,48,44,.791) calc(var(--r) - 104px),rgba(200,48,44,.698) calc(var(--r) - 72px),rgba(200,48,44,.572) calc(var(--r) - 40px),rgba(200,48,44,.429) calc(var(--r) - 8px),rgba(200,48,44,.291) calc(var(--r) + 24px),rgba(200,48,44,.177) calc(var(--r) + 56px),rgba(200,48,44,.095) calc(var(--r) + 88px),rgba(200,48,44,.045) calc(var(--r) + 120px),rgba(200,48,44,.019) calc(var(--r) + 152px),rgba(200,48,44,.007) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+@media(min-width:480px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.911) 0,rgba(200,48,44,.884) calc(var(--r) - 136px),rgba(200,48,44,.821) calc(var(--r) - 104px),rgba(200,48,44,.721) calc(var(--r) - 72px),rgba(200,48,44,.59) calc(var(--r) - 40px),rgba(200,48,44,.443) calc(var(--r) - 8px),rgba(200,48,44,.301) calc(var(--r) + 24px),rgba(200,48,44,.183) calc(var(--r) + 56px),rgba(200,48,44,.099) calc(var(--r) + 88px),rgba(200,48,44,.047) calc(var(--r) + 120px),rgba(200,48,44,.019) calc(var(--r) + 152px),rgba(200,48,44,.007) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+@media(min-width:540px){.oscuro::after{background:radial-gradient(circle,rgba(200,48,44,.977) 0,rgba(200,48,44,.974) calc(var(--r) - 200px),rgba(200,48,44,.957) calc(var(--r) - 168px),rgba(200,48,44,.919) calc(var(--r) - 136px),rgba(200,48,44,.851) calc(var(--r) - 104px),rgba(200,48,44,.749) calc(var(--r) - 72px),rgba(200,48,44,.615) calc(var(--r) - 40px),rgba(200,48,44,.464) calc(var(--r) - 8px),rgba(200,48,44,.317) calc(var(--r) + 24px),rgba(200,48,44,.193) calc(var(--r) + 56px),rgba(200,48,44,.105) calc(var(--r) + 88px),rgba(200,48,44,.05) calc(var(--r) + 120px),rgba(200,48,44,.021) calc(var(--r) + 152px),rgba(200,48,44,.007) calc(var(--r) + 184px),rgba(200,48,44,.002) calc(var(--r) + 216px),rgba(200,48,44,0) calc(var(--r) + 248px))}}
+/* Lo que no está en pantalla descansa (nadie lo ve) y sigue al volver. */
+.qw-pausa,.qw-pausa::before,.qw-pausa::after,.qw-pausa .ceja::before,.qw-pausa .parte::before,.qw-pausa .manta::after,.qw-pausa .qw-bur i,.qw-pausa .ojo.rev{animation-play-state:paused!important}
+
+/* Etiquetas de arriba de cada parte, como la pastilla de Hestia con su punto que late */
+.ceja,.parte{display:inline-flex;align-items:center;gap:9px;padding:7px 15px 7px 13px;border-radius:16px;line-height:1.25;font-size:12px;letter-spacing:.06em}
+.ceja{border:1px solid rgba(200,48,44,.28);background:rgba(200,48,44,.06)}
+.ceja::before,.parte::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:qw-late 1.6s ease-in-out infinite}
+@keyframes qw-late{50%{opacity:.35}}
+.oscuro .parte{border:1px solid rgba(244,185,43,.32);background:rgba(244,185,43,.08)}
+.claro .parte{border:1px solid rgba(200,48,44,.28);background:rgba(200,48,44,.06)}
+
+/* Botones: píldora que sube un poco y brilla */
+.btn,button.btn{transition:transform .25s var(--qw-ease),box-shadow .25s,background .25s,color .25s}
+.azul-b{box-shadow:0 12px 30px -12px rgba(35,55,176,.75)}
+.cartel .btn:not(.azul-b){background:rgba(255,255,255,.7);border-color:rgba(35,55,176,.35)}
+@media(hover:none){
+  .btn:hover{transform:translateY(-2px)}
+  .azul-b:hover{box-shadow:0 18px 40px -10px rgba(35,55,176,.7)}
+  .cartel .btn:not(.azul-b):hover{background:#fff;border-color:var(--letra)}
+}
+.btn:active,button.btn:active{transform:scale(.97)}
+
+/* La ventanita de la lavadora flota despacio, como el teléfono de Hestia */
+.ojo{box-shadow:0 0 0 1px #8b93a8,0 0 0 7px #fff,0 0 0 8px #cfd6e6,0 34px 60px -26px rgba(35,55,176,.5)}
+.ojo.rev{animation:ent .7s var(--qw-ease) forwards,qw-levita 7s ease-in-out infinite!important;animation-delay:.42s,1.4s!important}
+@keyframes qw-levita{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Manta: un brillo que pasa cada tanto */
+.cartel .manta{position:relative;overflow:hidden}
+.cartel .manta::after{content:"";position:absolute;top:0;bottom:0;left:-260%;width:520%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.45) 50%,transparent 62%) 0 0/50% 100%;animation:qw-brillo 5.5s ease-in-out infinite;pointer-events:none}
+/* Mismo recorrido de antes, pero deslizando la capa en vez de volver a pintarla. */
+@keyframes qw-brillo{0%{transform:translateX(-46.1538%)}60%,100%{transform:translateX(18.4615%)}}
+
+/* Las dos opciones: tarjetas que se encienden */
+.elegir{gap:12px}
+/* En todas las tarjetas: ::before es la sombra y el borde de reposo, ::after los de encendida. Solo cambia su opacity,
+   así el teléfono no vuelve a pintar sombras en cada cuadro. */
+.elegir a::before,.elegir a::after,.cartel .datos div::before,.cartel .datos div::after,.regla::before,.regla::after,.serv::before,.serv::after,.comod div::before,.comod div::after{content:"";position:absolute;top:-1px;right:-1px;bottom:-1px;left:-1px;border:1px solid transparent;border-radius:inherit;pointer-events:none;transition:opacity .35s}
+.elegir a::after,.cartel .datos div::after,.regla::after,.serv::after,.comod div::after{opacity:0}
+.elegir a.vivo::before,.cartel .datos div.vivo::before,.regla.vivo::before,.serv.vivo::before,.comod div.vivo::before{opacity:0}
+.elegir a.vivo::after,.cartel .datos div.vivo::after,.regla.vivo::after,.serv.vivo::after,.comod div.vivo::after{opacity:1}
+.elegir a::before,.elegir a::after,.regla.pet::before,.regla.pet::after{top:0;right:0;bottom:0;left:0;border:0}
+.elegir a{position:relative;border-radius:24px;padding:20px 18px 22px;background-image:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.112),transparent 62%);transition:transform .35s var(--qw-ease)}
+.elegir a>*{position:relative;z-index:1}
+.elegir a::before{box-shadow:0 16px 32px -20px rgba(35,55,176,.9)}
+.elegir a+a::before{box-shadow:0 16px 32px -20px rgba(200,48,44,.9)}
+.elegir a::after{background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.234),transparent 62%);box-shadow:0 28px 50px -22px rgba(35,55,176,.95)}
+.elegir a+a::after{box-shadow:0 28px 50px -22px rgba(200,48,44,.95)}
+.elegir a.vivo{transform:translateY(-6px)}
+@media(hover:none){.elegir a:hover{transform:translateY(-6px)}.elegir a::after,.elegir a+a::after{box-shadow:none}.elegir a:hover::after{opacity:1}}
+.elegir a:active{transform:scale(.98)}
+
+/* Datos: tres tarjetas iguales, centradas */
+.cartel .datos{gap:10px;border-top:0;padding-top:0;margin-top:22px}
+.cartel .datos div{text-align:center;padding:16px 6px 14px;border-radius:20px;background:rgba(255,255,255,.85);border:1px solid transparent;position:relative;transition:transform .35s var(--qw-ease)}
+.cartel .datos div::before{border-color:var(--borde);box-shadow:0 12px 26px -22px rgba(10,20,69,.55)}
+.cartel .datos div::after{border-color:rgba(35,55,176,.35);box-shadow:0 22px 40px -24px rgba(35,55,176,.8)}
+.cartel .datos b{font-size:36px;margin-bottom:2px}
+.cartel .datos div.vivo{transform:translateY(-4px)}
+
+/* Calculadora */
+.panel{border-radius:30px;background:linear-gradient(170deg,#16267a,#0f1b58 55%,#0c1650);box-shadow:0 40px 80px -40px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)}
+.moneda{transition:transform .3s var(--qw-ease),box-shadow .3s}
+.moneda[aria-pressed="true"]{box-shadow:0 0 0 4px var(--ficha),0 0 28px rgba(244,185,43,.55),inset 0 0 0 6px #fff,inset 0 0 0 7px rgba(10,20,69,.2)}
+.moneda.qw-pop{animation:qw-pop .4s var(--qw-ease)}
+@keyframes qw-pop{0%{transform:scale(.9)}60%{transform:scale(1.12)}100%{transform:scale(1.06)}}
+@media(hover:none){.moneda:hover{transform:translateY(-3px)}.moneda[aria-pressed="true"]:hover{transform:scale(1.06)}}
+.moneda:active{transform:scale(.94)}
+.extras button{transition:background .25s,border-color .25s,transform .2s}
+.extras button:active{transform:scale(.96)}
+.cambio{background:rgba(255,255,255,.04)}
+.cambio button{transition:background .3s,color .3s}
+
+/* Reglas: tarjetas que se encienden */
+.regla{border-radius:24px;position:relative;transition:transform .35s var(--qw-ease)}
+.regla::before{border-color:rgba(255,255,255,.14)}
+.regla::after{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.032);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.regla.pet::after{background:none;box-shadow:0 30px 60px -28px rgba(244,185,43,.7)}
+.regla.vivo{transform:translateY(-5px)}
+
+/* Encargo: cada servicio en su tarjeta */
+.lista-serv{border-top:0;display:grid;gap:12px}
+.lista-serv>#encargo{display:grid;gap:12px}
+.serv{background:#fff;border:1px solid transparent;border-radius:22px;padding:18px 18px 18px 20px;position:relative;transition:transform .35s var(--qw-ease)}
+.serv::before,.comod div::before{border-color:var(--borde);box-shadow:0 14px 30px -26px rgba(10,20,69,.6)}
+.serv::after,.comod div::after{border-color:rgba(35,55,176,.3);box-shadow:0 26px 46px -28px rgba(35,55,176,.75)}
+.serv.vivo{transform:translateY(-4px)}
+.plancha{background:#fff;border:1px solid var(--borde);border-radius:24px;padding:4px 20px;box-shadow:0 14px 30px -26px rgba(10,20,69,.6)}
+.plancha .fila:last-child{border-bottom:0}
+.plancha .fila{transition:padding .3s var(--qw-ease)}
+@media(hover:none){.plancha .fila:hover{padding-left:6px;padding-right:6px}}
+
+/* Mientras esperas: cuatro tarjetas simétricas */
+.comod{gap:10px;border-top:0}
+.comod div{flex-direction:column;justify-content:center;text-align:center;gap:10px;min-height:128px;padding:18px 10px!important;border:1px solid transparent!important;border-radius:22px;background:#fff;position:relative;transition:transform .35s var(--qw-ease)}
+.comod svg{width:54px;height:54px;padding:13px;border-radius:50%;background:rgba(36,56,166,.08);transition:transform .5s cubic-bezier(.2,.8,.2,1),background .35s}
+.comod div.vivo{transform:translateY(-4px)}
+.comod div.vivo svg{transform:rotate(-8deg) scale(1.08);background:rgba(36,56,166,.14)}
+
+/* Fotos y letrero */
+.tira img{transition:transform .35s var(--qw-ease),box-shadow .35s}
+@media(hover:none){.tira img:hover{transform:translateY(-4px)}}
+.anuncio{box-shadow:0 26px 50px -34px rgba(35,55,176,.7)}
+
+
+/* En computadora: lo mismo al pasar el mouse */
+@media(hover:none){
+  .cartel .datos div:hover,.serv:hover,.comod div:hover{transform:translateY(-4px)}
+  .regla:hover{transform:translateY(-5px)}
+  .regla.pet::after{box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .cartel .datos div:hover::before,.regla:hover::before,.serv:hover::before,.comod div:hover::before{opacity:0}
+  .cartel .datos div:hover::after,.regla:hover::after,.serv:hover::after,.comod div:hover::after{opacity:1}
+  .comod div:hover svg{transform:rotate(-8deg) scale(1.08);background:rgba(36,56,166,.14)}
+}
+
+/* Aparece al bajar (solo con JavaScript; sin él todo se ve normal) */
+.qw-js .qw-ap{opacity:0;transform:translateY(22px);transition:opacity .8s var(--qw-ease),transform .8s var(--qw-ease)}
+.qw-js .qw-ap.ya{opacity:1;transform:none}
+
+@media(prefers-reduced-motion:reduce){
+  .cartel::before,.cartel::after,.oscuro::before,.oscuro::after,.ceja::before,.parte::before,.cartel .manta::after{animation:none}
+  .qw-bur{display:none}
+  .elegir a::before,.elegir a::after,.cartel .datos div::before,.cartel .datos div::after,.regla::before,.regla::after,.serv::before,.serv::after,.comod div::before,.comod div::after{transition:none}
+  .ojo.rev{animation:none!important;opacity:1;transform:none}
+  .qw-js .qw-ap{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div class="cartel">
+<div class="qw-bur" aria-hidden="true"><i style="left:4%;width:20px;animation-duration:19.5s;animation-delay:-6.4s"></i><i style="left:12%;width:9px;animation-duration:14.3s;animation-delay:-2.2s"></i><i style="left:21%;width:30px;animation-duration:24.7s;animation-delay:-16.1s"></i><i style="left:30%;width:13px;animation-duration:16.9s;animation-delay:-1.2s"></i><i style="left:38%;width:8px;animation-duration:13.0s;animation-delay:-7.0s"></i><i style="left:47%;width:18px;animation-duration:20.8s;animation-delay:-7.7s"></i><i style="left:56%;width:11px;animation-duration:15.6s;animation-delay:-0.9s"></i><i style="left:64%;width:26px;animation-duration:23.4s;animation-delay:-11.8s"></i><i style="left:71%;width:9px;animation-duration:14.3s;animation-delay:-0.5s"></i><i style="left:78%;width:15px;animation-duration:18.2s;animation-delay:-7.9s"></i><i style="left:85%;width:34px;animation-duration:27.3s;animation-delay:-2.0s"></i><i style="left:90%;width:12px;animation-duration:15.6s;animation-delay:-1.4s"></i><i style="left:95%;width:20px;animation-duration:20.8s;animation-delay:-8.8s"></i><i style="left:8%;width:14px;animation-duration:22.1s;animation-delay:-18.3s"></i></div>
+<div class="franja">Muestra · Ari Labs · hasta el domingo 16 de noviembre</div>
+<p class="aviso-negocio" id="aviso-negocio" hidden></p>
+<div class="cont">
+  <header class="nav">
+    <div class="marca"><img class="ico" src="logo.webp" alt="" width="720" height="675"><div class="marca-txt"><b class="qw">Quick Wash</b><div class="m-sub"><span>Lavandería de calidad</span><strong>Coin laundry</strong></div></div></div>
+    <div class="estado" id="estado" role="status"><i class="punto"></i><span>Revisando horario</span></div>
+  </header>
+  <section class="hero">
+    <p class="ceja rev">Lavandería de autoservicio · Servicio por encargo</p>
+    <h1 class="rev qw" style="animation-delay:.05s">Haz tu trabajo sucio más rápido.</h1>
+    <p class="lead rev" style="animation-delay:.18s">En Calle 18 esq. Calle 1, Local 1, Montecarlo, Vista Alegre Norte. Lavas tú o te lo dejamos listo, con aire acondicionado y wifi mientras esperas.</p>
+    <div class="acciones rev" style="animation-delay:.3s">
+      <button type="button" class="btn azul-b" data-contacto="Hola, quiero preguntar por el servicio de lavandería">Preguntar por WhatsApp</button>
+      <a class="btn" href="#precios">Ver precios</a>
+    </div>
+    <div class="ojo rev" style="animation-delay:.42s" aria-hidden="true"><div class="tambor"><img class="girando" src="puerta.jpg" alt="" aria-hidden="true"><video class="lavando" autoplay muted loop playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="puerta.jpg" aria-hidden="true"><source src="puerta.mp4" type="video/mp4"></video></div></div>
+    <div class="manta"><span>Contamos con servicio de</span>Planchado y tintorería</div>
+    <div class="elegir">
+      <a href="#precios"><b>Lo lavo yo</b><span>Autoservicio: elige tu máquina y mira cuánto sale.</span></a>
+      <a href="#encargo-sec"><b>Se lo dejamos listo</b><span>Encargo: lavado, doblado, planchado y tintorería.</span></a>
+    </div>
+    <div class="datos">
+      <div><b>3</b>tamaños de lavadora</div>
+      <div><b>2</b>tamaños de secadora</div>
+      <div><b>7</b>días a la semana</div>
+    </div>
+  </section>
+</div>
+</div>
+<div class="oscuro">
+<div class="cont">
+  <section class="precios" id="precios">
+    <p class="parte">Lo lavo yo · Autoservicio</p>
+    <h2>Elige tu máquina.<br>Mira cuánto sale.</h2>
+    <p class="lead" style="margin-top:0">Toca las fichas: una lavadora, una secadora, o las dos.</p>
+    <div class="cambio" role="group" aria-label="Fecha de precios">
+      <button id="m-hoy" aria-pressed="true">Hasta el 30 de nov</button>
+      <button id="m-dic" aria-pressed="false">Desde el 1 de dic</button>
+    </div>
+    <div class="panel">
+      <p class="tit">Lavadora</p>
+      <div class="monedas" id="op-lav" role="group" aria-label="Tamaño de lavadora"></div>
+      <div class="sep"></div>
+      <p class="tit">Secadora</p>
+      <div class="monedas dos" id="op-sec" role="group" aria-label="Tamaño de secadora"></div>
+      <div class="sep"></div>
+      <p class="tit">Extras</p>
+      <div class="extras" id="op-ext" role="group" aria-label="Extras"></div>
+      <div class="total"><span id="detalle">Elige una lavadora</span><b id="total">$0</b></div>
+    </div>
+    <p class="nota" id="nota-precios"></p>
+    <div class="reglas">
+      <div class="regla"><h3>Edredones</h3>
+        <div class="fila"><span>Lavadora grande</span><b>1 king size o 2 matrimoniales</b></div>
+        <div class="fila"><span>Lavadora mediana</span><b>1 queen size o 2 individuales</b></div>
+        <div class="fila"><span>Lavadora chica</span><b>No se permiten edredones</b></div>
+      </div>
+      <div class="regla pet"><h3>Lavadora pet friendly</h3><p>Lave aquí las camas, cobijas y ropa de su mascota, en una lavadora solo para eso, sin mezclarla con la ropa de los demás. Para saber cuál es y su precio, pregunte a la encargada o a cualquier colaborador en el local.</p></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<div class="claro">
+<div class="cont">
+  <section>
+    <p class="parte" id="encargo-sec">Se lo dejamos listo · Servicio por encargo</p>
+    <h2>¿Prefieres dejarla?</h2>
+    <p class="lead">Deja tu ropa y la recoges lista.</p>
+    <div class="lista-serv">
+      <div id="encargo" hidden></div>
+      <div class="serv" id="encargo-fijo"><div><h3>Lavado, secado y doblado</h3><p>Pregunte el precio a la encargada o a cualquier colaborador en el local</p></div><button type="button" class="sin" data-contacto="Hola, quiero saber el precio del lavado por encargo">Pregunta<br>por WhatsApp</button></div>
+    </div>
+    <h3 class="sub">Planchado</h3>
+    <div class="plancha">
+      <div class="fila"><span>Docena</span><b>$180</b></div>
+      <div class="fila"><span>Pieza</span><b>$17</b></div>
+      <div class="fila"><span>Guayabera de lino manga larga</span><b>$50</b></div>
+      <div class="fila"><span>Camisa de lino manga corta</span><b>$40</b></div>
+      <div class="fila"><span>Vestido de lino</span><b>$60</b></div>
+      <div class="fila"><span>Vestido largo</span><b>$50</b></div>
+      <div class="fila"><span>Vestido corto</span><b>$40</b></div>
+      <div class="fila"><span>Batas</span><b>$40</b></div>
+      <div class="fila"><span>Ganchos</span><b>$5</b></div>
+    </div>
+    <p class="nota-plancha">Pieza express: doble costo. Precios en pesos mexicanos.</p>
+    <div class="lista-serv">
+      <div class="serv"><div><h3>Tintorería</h3><p>Se cotiza al entregar su ropa en el local</p></div><button type="button" class="sin" data-contacto="Hola, quiero preguntar por la tintorería">Pregunta<br>por WhatsApp</button></div>
+    </div>
+  </section>
+
+  <section style="margin-top:72px">
+    <h2>Mientras esperas</h2>
+    <div class="comod">
+      <div><svg width="26" height="26" viewBox="0 0 24 24"><path d="M12 2v20M4.9 6l14.2 12M4.9 18L19.1 6M2 12h20"/></svg>Aire acondicionado</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>Wifi</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>TV</div>
+      <div><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 9h12l-1.2 11H7.2L6 9zM8 9l1-5h6l1 5"/></svg>Snacks a la venta</div>
+    </div>
+  </section>
+
+    <section style="margin-top:72px">
+    <h2>Pásele, este es su lugar.</h2>
+    <p style="color:var(--gris);max-width:40ch;margin-top:14px">Lavadoras y secadoras industriales, todo limpio y con aire acondicionado. Desliza para ver el local.</p>
+    <div class="tira">
+      <img src="fotos/local-1.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Fila de lavadoras industriales frente al vidrio con el nombre Quick Wash">
+      <img src="fotos/local-2.webp" width="1100" height="1071" loading="lazy" decoding="async" alt="Secadoras numeradas del 1 al 6">
+      <img src="fotos/local-3.webp" width="900" height="1056" loading="lazy" decoding="async" alt="Lavadoras de acero inoxidable">
+      <img src="fotos/local-4.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Lavadoras y secadoras, con el letrero de lavado de edredones">
+    </div>
+    <p class="tira-pie">Fotos del local.</p>
+  </section>
+
+<section style="margin-top:72px">
+    <h2>Así nos encuentras</h2>
+    <div class="donde">
+      <div class="anuncio" role="img" aria-label="Letrero de Quick Wash: lavandería de calidad, coin laundry, lavandería de autoservicio, servicio por encargo, lavadoras para edredones; contamos con servicio de planchado y tintorería">
+  <div class="tabla">
+    <img class="a-ico" src="logo.webp" alt="">
+    <div class="a-marca"><b class="qw">Quick Wash</b><div class="a-sub"><span>Lavandería de calidad</span><strong>Coin laundry</strong></div></div>
+    <p class="a-rojo">Lavandería de autoservicio<br>Servicio por encargo</p>
+    <p class="a-lema">Haz tu trabajo<br>sucio más rápido</p>
+    <p class="a-edre">* Lavadoras para edredones</p>
+  </div>
+  <div class="a-manta">Contamos con servicio de<br>planchado y tintorería</div>
+</div>
+      <div>
+        <p class="dir">Calle 18 esq. Calle 1, Local 1<br>Montecarlo, Vista Alegre Norte, a 3 cuadras de VW Altabrisa<br>97130 Mérida, Yucatán</p>
+        <div class="fila"><span>Lunes a sábado</span><b>8:00 a. m. a 9:00 p. m.</b></div>
+        <div class="fila"><span>Domingo</span><b>8:00 a. m. a 8:00 p. m.</b></div>
+        <div class="fila"><span>Teléfono</span><b><a href="tel:+529994299914" style="color:inherit">999 429 9914</a></b></div>
+        <div class="acciones" style="margin:24px 0 0">
+          <a class="btn azul-b" href="https://www.google.com/maps/search/?api=1&query=Quick+Wash+Calle+18+Esq+Calle+1+Local+1+Montecarlo+Vista+Alegre+Norte+Merida+Yucatan" target="_blank" rel="noopener">Cómo llegar</a>
+          <button type="button" class="btn" data-contacto="tel">Llamar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="cont">
+    <div class="logo">Quick <span>Wash</span></div>
+    <p>Lavandería de autoservicio y servicio por encargo. Calle 18 esq. Calle 1, Local 1, Montecarlo, Vista Alegre Norte, Mérida.</p>
+    <p class="pie-ari">Página hecha por Ari Labs · <a href="#panel">Acceso de la dueña</a></p>
+  </div>
+</footer>
+</div>
+
+<div class="panel-duena" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="pd-titulo">
+  <div class="pd-caja">
+    <div class="pd-top"><h2 id="pd-titulo">Mi página</h2><a class="pd-cerrar" href="#">Cerrar</a></div>
+    <form id="pd-entrar" class="pd-form">
+      <p class="pd-ayuda">Escriba su clave para cambiar sus precios.</p>
+      <label for="pd-clave">Clave</label>
+      <input id="pd-clave" type="password" autocomplete="current-password" required>
+      <button class="pd-boton" type="submit">Entrar</button>
+      <p class="pd-msg" id="pd-msg-entrar" role="status"></p>
+    </form>
+    <form id="pd-editar" class="pd-form" hidden>
+      <fieldset><legend>Lavadoras (precio de hoy)</legend><div class="pd-fila" id="pd-lav"></div></fieldset>
+      <fieldset><legend>Secadoras (precio de hoy)</legend><div class="pd-fila" id="pd-sec"></div></fieldset>
+      <fieldset><legend>Cambio de precios programado</legend>
+        <label for="pd-desde">Desde el día</label><input id="pd-desde" type="date">
+        <p class="pd-ayuda">Ese día la página cambia sola a estos precios. Déjelo vacío si no hay cambio.</p>
+        <div class="pd-fila" id="pd-lavN"></div><div class="pd-fila" id="pd-secN"></div></fieldset>
+      <fieldset><legend>Extras</legend><div class="pd-fila" id="pd-ext"></div></fieldset>
+      <fieldset><legend>Servicio por encargo</legend><div class="pd-fila" id="pd-enc"></div></fieldset>
+      <fieldset><legend>Aviso o promoción</legend>
+        <label for="pd-aviso">Se ve arriba de su página. Déjelo vacío para quitarlo.</label>
+        <input id="pd-aviso" type="text" maxlength="140" placeholder="Ej. Martes 2x1 en secadoras"></fieldset>
+      <fieldset><legend>WhatsApp del negocio</legend><input id="pd-wa" type="tel" inputmode="numeric" maxlength="10"></fieldset>
+      <button class="pd-boton" type="submit">Guardar cambios</button>
+      <button class="pd-boton pd-sec" type="button" id="pd-deshacer">Deshacer el último cambio</button>
+      <p class="pd-msg" id="pd-msg" role="status"></p>
+    </form>
+      <details class="pd-ari"><summary>Solo para Ari Labs</summary>
+        <label for="pd-correo">Correo</label><input id="pd-correo" type="email" autocomplete="username">
+        <label for="pd-clave-ari">Clave de Ari Labs</label><input id="pd-clave-ari" type="password" autocomplete="off">
+        <button class="pd-boton" type="button" id="pd-activar">Activar página (ya pagó)</button>
+        <button class="pd-boton pd-sec" type="button" id="pd-desactivar">Volver a muestra</button>
+        <p class="pd-msg" id="pd-msg-ari" role="status"></p>
+        <p class="pd-msg"><a href="../../qr/?n=Lavander%C3%ADa%20Quick%20Wash&amp;u=https%3A%2F%2Farilabs.mx%2Fclientes%2Fquick-wash%2F&amp;t=Vea%20nuestros%20precios%20aqu%C3%AD&amp;c=%230a1445" target="_blank" rel="noopener">QR para imprimir</a> · <a href="../../guias/redes/?n=Quick%20Wash&amp;u=https%3A%2F%2Farilabs.mx%2Fclientes%2Fquick-wash%2F" target="_blank" rel="noopener">Guía de WhatsApp, Facebook y Google</a></p>
+      </details>
+  </div>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+/* Datos del negocio. Se cargan de la nube (Supabase de Ari Labs); estos son el respaldo si no hay internet. */
+const NUBE = { url:"https://hmzlpfljzdkpjqleejyd.supabase.co", llave:"sb_publishable_fCh99nyY0yU6btdyTA2qWA_Y3x4LOG6", negocio:"quick-wash" };
+let D = { whatsapp:"9994560112", telefono:"9994299914", lav:[["Chica",44],["Mediana",54],["Grande",64]], sec:[["Mediana",56],["Grande",76]],
+  desde:"2026-12-01", lavNuevo:[47,58,68], secNuevo:[60,80], extras:[["Detergente",10],["Desmanchante",12],["15 min extra secadora grande",48],["15 min extra secadora mediana",38]],
+  encargo:[{n:"Lavada, secada y medio acomodada",d:"Más lo que se use",p:60},{n:"Lavada, secada y bien doblada",d:"Precio desde",p:80}], aviso:"" };
+/* Página pagada y entregada (13/11/2026): siempre activa aunque la base de datos no responda. */
+let ACTIVA = true;
+let P = { lav:D.lav, sec:D.sec }, EXTRA = D.extras;
+const estado = { mes:"hoy", lav:null, sec:null, ext:[false,false] };
+const $ = id => document.getElementById(id);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const precio = (t,i) => (estado.mes==="dic" && D[t+"Nuevo"] && D[t+"Nuevo"][i] != null) ? D[t+"Nuevo"][i] : P[t][i][1];
+
+function monedas(id, tipo){
+  $(id).innerHTML = P[tipo].map((x,i)=>'<button class="moneda" data-t="'+tipo+'" data-i="'+i+'" aria-pressed="'+(estado[tipo]===i)+'" aria-label="'+x[0]+', '+precio(tipo,i)+' pesos"><small>'+x[0]+'</small><b>$'+precio(tipo,i)+'</b></button>').join("");
+}
+let mostrado = 0, anim = 0;
+function numero(a){
+  cancelAnimationFrame(anim);
+  if(quieto){ $("total").textContent="$"+a; mostrado=a; return; }
+  const de = mostrado, t0 = performance.now();
+  (function paso(n){
+    const k = Math.min(1,(n-t0)/320), e = 1-Math.pow(1-k,3);
+    mostrado = Math.round(de+(a-de)*e); $("total").textContent = "$"+mostrado;
+    if(k<1) anim = requestAnimationFrame(paso);
+  })(t0);
+}
+function pintar(){
+  $("m-hoy").setAttribute("aria-pressed", estado.mes==="hoy");
+  $("m-dic").setAttribute("aria-pressed", estado.mes==="dic");
+  monedas("op-lav","lav"); monedas("op-sec","sec");
+  $("op-ext").innerHTML = EXTRA.map((x,i)=>'<button data-t="ext" data-i="'+i+'" aria-pressed="'+estado.ext[i]+'">'+x[0]+' +$'+x[1]+'</button>').join("");
+  let total = 0, partes = [];
+  if(estado.lav!==null){ total += precio("lav",estado.lav); partes.push("Lavadora "+P.lav[estado.lav][0].toLowerCase()); }
+  if(estado.sec!==null){ total += precio("sec",estado.sec); partes.push("secadora "+P.sec[estado.sec][0].toLowerCase()); }
+  estado.ext.forEach((on,i)=>{ if(on){ total += EXTRA[i][1]; partes.push(EXTRA[i][0].toLowerCase()); } });
+  $("detalle").textContent = partes.length ? partes.join(" + ") : "Elige una lavadora";
+  $("total").parentElement.classList.toggle("vacio", total===0);
+  numero(total);
+}
+let tm;
+function aviso(t){ const a=$("aviso"); a.textContent=t; a.classList.add("ver"); clearTimeout(tm); tm=setTimeout(()=>a.classList.remove("ver"),2800); }
+document.addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.aviso){ aviso(b.dataset.aviso); return; }
+  if(b.id==="m-hoy"){ estado.mes="hoy"; pintar(); }
+  else if(b.id==="m-dic"){ estado.mes="dic"; pintar(); }
+  else if(b.dataset.t==="ext"){ const i=+b.dataset.i; estado.ext[i]=!estado.ext[i]; pintar(); }
+  else if(b.dataset.t){ const i=+b.dataset.i; estado[b.dataset.t] = estado[b.dataset.t]===i ? null : i; pintar(); }
+});
+function revisarHorario(){
+  const f = new Intl.DateTimeFormat("en-US",{timeZone:"America/Merida",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+  const g = k => f.find(p=>p.type===k).value;
+  const dia = g("weekday"), min = (+g("hour")%24)*60 + +g("minute");
+  const cierre = dia==="Sun" ? 20*60 : 21*60;
+  const abierto = min>=8*60 && min<cierre;
+  const el = $("estado");
+  el.className = "estado "+(abierto?"abierto":"cerrado");
+  el.lastChild.textContent = abierto
+    ? (dia==="Sun" ? "Abierto · cierra 8:00 p. m." : "Abierto · cierra 9:00 p. m.")
+    : (min < 8*60 ? "Cerrado · abre 8:00 a. m." : "Cerrado · abre mañana 8:00 a. m.");
+}
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const fechaTxt = iso => { const [a,m,d] = iso.split("-").map(Number); return d + " de " + MESES[m-1]; };
+const hoyISO = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Merida"}).format(new Date());
+function aplicarDatos(){
+  P = { lav:D.lav, sec:D.sec }; EXTRA = D.extras; estado.ext = EXTRA.map(()=>false);
+  const hay = D.desde && D.lavNuevo && D.secNuevo, yaPaso = hay && hoyISO() >= D.desde;
+  const cambio = document.querySelector(".cambio");
+  if (!hay || yaPaso){ estado.mes = yaPaso ? "dic" : "hoy"; cambio.hidden = true; }
+  else {
+    cambio.hidden = false;
+    const d = new Date(D.desde + "T12:00:00"); d.setDate(d.getDate()-1);
+    $("m-hoy").textContent = "Hasta el " + fechaTxt(d.toISOString().slice(0,10));
+    $("m-dic").textContent = "Desde el " + fechaTxt(D.desde);
+  }
+  const ex = EXTRA.map(x => x[0] + ": " + x[1] + " pesos").join(". ");
+  $("nota-precios").textContent = ex + "." + (hay && !yaPaso ? " Desde el " + fechaTxt(D.desde) + " cambian los precios de las máquinas." : "");
+  $("encargo").innerHTML = "";
+  for (const e of D.encargo || []){
+    const f = document.createElement("div"); f.className = "serv";
+    const t = document.createElement("div"); const h = document.createElement("h3"); h.textContent = e.n; t.append(h);
+    if (e.d){ const q = document.createElement("p"); q.textContent = e.d; t.append(q); }
+    const b = document.createElement("b"); b.textContent = "$" + e.p; f.append(t, b); $("encargo").append(f);
+  }
+  const hayEnc = !!(D.encargo && D.encargo.length); $("encargo").hidden = !hayEnc; const fijo = $("encargo-fijo"); if (fijo) fijo.hidden = hayEnc; // las filas con precio estaban escondidas
+  const av = $("aviso-negocio"); av.hidden = !D.aviso; av.textContent = D.aviso || "";
+  conectarBotones(); pintar();
+}
+function conectarBotones(){
+  document.querySelectorAll("[data-contacto]").forEach(b => {
+    if (ACTIVA){ b.removeAttribute("data-aviso"); }
+    else b.dataset.aviso = "Es una muestra: este botón se activa cuando se entrega la página.";
+  });
+  document.querySelector(".franja").hidden = ACTIVA;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-contacto]"); if (!b || !ACTIVA) return;
+  const esTel = b.dataset.contacto === "tel";
+  const num = String((esTel ? (D.telefono || D.whatsapp) : D.whatsapp) || "").replace(/\D/g, "");
+  if (esTel) location.href = "tel:+52" + num;
+  else window.open("https://wa.me/52" + num + "?text=" + encodeURIComponent(b.dataset.contacto), "_blank", "noopener");
+});
+async function nube(ruta, cuerpo){
+  const r = await fetch(NUBE.url + "/rest/v1/" + ruta, { method: cuerpo ? "POST" : "GET", cache: "no-store",
+    headers: Object.assign({ apikey: NUBE.llave }, cuerpo ? { "Content-Type": "application/json" } : {}), body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+async function cargarNube(){
+  try {
+    const f = await nube("paginas?id=eq." + NUBE.negocio + "&select=datos,activa");
+    if (f && f[0]){
+      const base = D.extras;
+      D = Object.assign({}, D, f[0].datos); ACTIVA = !!f[0].activa;
+      /* Extras nuevos del código que la nube aún no tiene (12/2026: tiempo extra de secadora). Al guardar desde el panel quedan en la nube. */
+      const tiene = new Set((D.extras || []).map(x => x[0]));
+      D.extras = (D.extras || []).concat(base.filter(x => !tiene.has(x[0])));
+    }
+  } catch (e) { /* sin internet: se queda con los datos de respaldo */ }
+  aplicarDatos(); vencer();
+}
+aplicarDatos(); revisarHorario(); setInterval(revisarHorario,60000); cargarNube();
+
+/* La muestra se apaga sola el lunes 17 de noviembre a las 00:00 de Mérida. */
+function vencer(){
+  const fin = Date.parse("2026-11-17T06:00:00Z");
+  if (ACTIVA || Date.now() < fin || location.hash === "#panel") return;
+  document.body.innerHTML = '<main class="vencida"><h1>Esta muestra ya no está disponible</h1><p>Era una muestra hecha por Ari Labs para Quick Wash. Si quiere su página, escríbanos.</p></main>';
+}
+
+/* Si el teléfono pide menos movimiento, el video se queda quieto en su primera imagen. */
+(function(){ const v = document.querySelector('.lavando'); if (!v) return;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto) { v.removeAttribute('autoplay'); v.pause(); return; }
+  const tambor = v.parentElement;
+  /* Si el teléfono no deja reproducir videos solos (por ejemplo, iPhone en ahorro de batería), se queda la foto de la puerta. */
+  const sinVideo = () => tambor.classList.add('sin-video');
+  /* En cuanto el video sí corre (por ejemplo, al primer toque), se quita la foto. */
+  v.addEventListener('playing', () => tambor.classList.remove('sin-video'));
+  /* Fuera de pantalla el video descansa; arranca otra vez antes de que se vuelva a ver. */
+  let cerca = true, dormir = 0;
+  const dale = () => { if (document.hidden || !cerca) return; const p = v.play(); if (p && p.catch) p.catch(e => { if (cerca && !(e && e.name === 'AbortError')) sinVideo(); }); };
+  /* Safari a veces se detiene al repetir o al volver a la pestaña: lo volvemos a arrancar. */
+  v.addEventListener('pause', () => setTimeout(dale, 120));
+  v.addEventListener('ended', () => { v.currentTime = 0; dale(); });
+  v.addEventListener('stalled', dale); v.addEventListener('suspend', () => { if (v.paused) dale(); });
+  document.addEventListener('visibilitychange', dale);
+  addEventListener('pageshow', dale);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { clearTimeout(dormir);
+    if (es[es.length - 1].isIntersecting) { cerca = true; if (v.paused) dale(); }
+    else dormir = setTimeout(() => { cerca = false; v.pause(); }, 700);
+  }, { rootMargin: '60% 0px' }).observe(v.closest('.ojo'));
+  ['touchstart','click','scroll'].forEach(ev => addEventListener(ev, () => { if (v.paused) dale(); }, { passive: true, once: true }));
+  setInterval(() => { if (v.paused && !document.hidden && !tambor.classList.contains('sin-video')) dale(); }, 1500);
+  dale(); })();
+
+/* Las luces, las burbujas y los puntos que laten descansan cuando su parte no está en pantalla. */
+(function(){ if (!('IntersectionObserver' in window)) return; const t = new Map();
+  const io = new IntersectionObserver(es => es.forEach(e => { clearTimeout(t.get(e.target));
+    if (e.isIntersecting) e.target.classList.remove('qw-pausa');
+    else t.set(e.target, setTimeout(() => e.target.classList.add('qw-pausa'), 700)); }), { rootMargin: '40% 0px' });
+  document.querySelectorAll('.cartel,.oscuro,.claro .parte').forEach(el => io.observe(el)); })();
+
+/* Las fotos del local no frenan la entrada; en cuanto termina de cargar lo demás, se traen para que ya estén al bajar. */
+addEventListener('load', () => setTimeout(() => document.querySelectorAll('.tira img').forEach(i => { i.loading = 'eager'; }), 300));
+
+/* ===== Panel de la dueña (dirección + #panel) ===== */
+(function(){
+  const $p = id => document.getElementById(id);
+  let clave = ""; try { clave = sessionStorage.getItem("qw_clave") || ""; } catch (e) {}
+  const num = v => { const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 && n < 100000 ? n : null; };
+  function campo(id, etiqueta, valor, tipo){
+    const c = document.createElement("div"); c.className = "pd-campo";
+    const l = document.createElement("label"); l.htmlFor = id; l.textContent = etiqueta;
+    const i = document.createElement("input"); i.id = id; i.type = tipo || "number"; i.inputMode = tipo ? "text" : "numeric"; i.value = valor == null ? "" : valor;
+    c.append(l, i); return c;
+  }
+  function llenar(){
+    const f = (cont, items) => { const e = $p(cont); e.innerHTML = ""; items.forEach(x => e.append(x)); };
+    f("pd-lav", D.lav.map((x,i) => campo("pd-lav"+i, "Lavadora " + x[0].toLowerCase(), x[1])));
+    f("pd-sec", D.sec.map((x,i) => campo("pd-sec"+i, "Secadora " + x[0].toLowerCase(), x[1])));
+    $p("pd-desde").value = D.desde || "";
+    f("pd-lavN", D.lav.map((x,i) => campo("pd-lavN"+i, "Lavadora " + x[0].toLowerCase(), (D.lavNuevo||[])[i])));
+    f("pd-secN", D.sec.map((x,i) => campo("pd-secN"+i, "Secadora " + x[0].toLowerCase(), (D.secNuevo||[])[i])));
+    f("pd-ext", D.extras.map((x,i) => campo("pd-ext"+i, x[0], x[1])));
+    f("pd-enc", (D.encargo||[]).map((x,i) => campo("pd-enc"+i, x.n, x.p)));
+    $p("pd-aviso").value = D.aviso || ""; $p("pd-wa").value = D.whatsapp || "";
+  }
+  function leer(){
+    const v = id => num($p(id).value), nuevo = JSON.parse(JSON.stringify(D)), faltan = [];
+    nuevo.lav = D.lav.map((x,i) => { const n = v("pd-lav"+i); if (n == null) faltan.push("lavadora " + x[0]); return [x[0], n]; });
+    nuevo.sec = D.sec.map((x,i) => { const n = v("pd-sec"+i); if (n == null) faltan.push("secadora " + x[0]); return [x[0], n]; });
+    nuevo.extras = D.extras.map((x,i) => { const n = v("pd-ext"+i); if (n == null) faltan.push(x[0]); return [x[0], n]; });
+    nuevo.encargo = (D.encargo||[]).map((x,i) => { const n = v("pd-enc"+i); if (n == null) faltan.push(x.n); return Object.assign({}, x, { p: n }); });
+    const desde = $p("pd-desde").value;
+    if (desde){ nuevo.desde = desde; nuevo.lavNuevo = D.lav.map((x,i) => v("pd-lavN"+i)); nuevo.secNuevo = D.sec.map((x,i) => v("pd-secN"+i));
+      if ([...nuevo.lavNuevo, ...nuevo.secNuevo].some(n => n == null)) faltan.push("precios del cambio programado"); }
+    else { nuevo.desde = ""; nuevo.lavNuevo = null; nuevo.secNuevo = null; }
+    nuevo.aviso = $p("pd-aviso").value.trim().slice(0, 140);
+    const wa = $p("pd-wa").value.replace(/\D/g, ""); if (wa.length !== 10) faltan.push("WhatsApp de 10 números"); nuevo.whatsapp = wa;
+    return { nuevo, faltan };
+  }
+  const msg = (id, t, ok) => { const e = $p(id); e.textContent = t; e.className = "pd-msg " + (ok ? "ok" : "mal"); };
+  async function abrir(){
+    if (location.hash !== "#panel"){ $p("panel").hidden = true; document.body.style.overflow = ""; return; }
+    $p("panel").hidden = false; document.body.style.overflow = "hidden";
+    if (clave){ try { if (await nube("rpc/entrar", { p_negocio: NUBE.negocio, p_clave: clave })) return mostrarEditor(); } catch (e) {} }
+    $p("pd-entrar").hidden = false; $p("pd-editar").hidden = true; setTimeout(() => $p("pd-clave").focus(), 50);
+  }
+  function mostrarEditor(){ llenar(); $p("pd-entrar").hidden = true; $p("pd-editar").hidden = false; }
+  $p("pd-entrar").addEventListener("submit", async e => {
+    e.preventDefault(); const c = $p("pd-clave").value.trim(); msg("pd-msg-entrar", "Revisando…", true);
+    try {
+      if (await nube("rpc/entrar", { p_negocio: NUBE.negocio, p_clave: c })){ clave = c; try { sessionStorage.setItem("qw_clave", c); } catch (er) {} msg("pd-msg-entrar", "", true); mostrarEditor(); }
+      else msg("pd-msg-entrar", "Esa clave no es. Revísela y vuelva a intentar.", false);
+    } catch (er) { msg("pd-msg-entrar", "No hay conexión. Intente de nuevo en un momento.", false); }
+  });
+  $p("pd-editar").addEventListener("submit", async e => {
+    e.preventDefault(); const { nuevo, faltan } = leer();
+    if (faltan.length) return msg("pd-msg", "Falta o está mal: " + faltan.join(", ") + ".", false);
+    msg("pd-msg", "Guardando…", true);
+    try { await nube("rpc/guardar", { p_negocio: NUBE.negocio, p_clave: clave, p_datos: nuevo }); D = nuevo; aplicarDatos(); msg("pd-msg", "Listo. Sus clientes ya ven los cambios.", true); }
+    catch (er) { msg("pd-msg", /clave/.test(er.message) ? "Su sesión se cerró. Cierre y vuelva a entrar." : "No se pudo guardar. Revise su internet e intente otra vez.", false); }
+  });
+  $p("pd-deshacer").addEventListener("click", async () => {
+    msg("pd-msg", "Deshaciendo…", true);
+    try { const d = await nube("rpc/deshacer", { p_negocio: NUBE.negocio, p_clave: clave }); D = Object.assign({}, D, d); aplicarDatos(); llenar(); msg("pd-msg", "Listo. Se regresó a como estaba antes.", true); }
+    catch (er) { msg("pd-msg", /deshacer/.test(er.message) ? "No hay cambios para deshacer." : "No se pudo deshacer. Intente otra vez.", false); }
+  });
+  async function activar(si){
+    msg("pd-msg-ari", si ? "Activando…" : "Regresando a muestra…", true);
+    try { await nube("rpc/activar", { p_negocio: NUBE.negocio, p_correo: $p("pd-correo").value.trim(), p_clave: $p("pd-clave-ari").value, p_activa: si });
+      ACTIVA = si; conectarBotones(); msg("pd-msg-ari", si ? "Página activada: WhatsApp y llamar ya funcionan." : "La página volvió a ser muestra.", true); }
+    catch (er) { msg("pd-msg-ari", /clave/.test(er.message) ? "Correo o clave de Ari Labs incorrectos." : "No se pudo. Revise su internet.", false); }
+  }
+  $p("pd-activar").addEventListener("click", () => activar(true));
+  $p("pd-desactivar").addEventListener("click", () => activar(false));
+  addEventListener("hashchange", abrir); abrir();
+})();
+</script>
+<script id="movimiento-ari">
+/* Micromovimientos (estilo Hestia / Ari Labs). Solo efectos visuales; no toca precios ni datos. */
+(function(){
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* La ficha que tocas da un saltito */
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('.moneda'); if(!b) return;
+    var t = b.dataset.t, i = b.dataset.i;
+    requestAnimationFrame(function(){
+      var n = document.querySelector('.moneda[data-t="'+t+'"][data-i="'+i+'"]');
+      if(n && n.getAttribute('aria-pressed')==='true' && !quieto) n.classList.add('qw-pop');
+    });
+  });
+  if(quieto) return;
+  /* Aparece al bajar */
+  if('IntersectionObserver' in window){
+    var sel = '.oscuro h2,.oscuro .lead,.oscuro .parte,.cambio,.panel,.nota,.reglas,.claro h2,.claro .lead,.claro .parte,.lista-serv,.sub,.plancha,.nota-plancha,.comod,.tira,.tira-pie,.donde>*';
+    var els = [].slice.call(document.querySelectorAll(sel));
+    document.documentElement.classList.add('qw-js');
+    els.forEach(function(el){ el.classList.add('qw-ap'); });
+    var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('ya'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){ io.observe(el); });
+    /* Si algo no se mostró a tiempo, se muestra igual */
+    setTimeout(function(){ els.forEach(function(el){ var r=el.getBoundingClientRect(); if(r.top<innerHeight) el.classList.add('ya'); }); }, 2500);
+  }
+  /* En el celular: se enciende la tarjeta (o la fila de tarjetas) que queda al centro de la pantalla */
+  var grupo = '.elegir a,.cartel .datos>div,.regla,.serv:not([hidden]),.comod>div';
+  /* Las posiciones se miden una vez (y otra si la página cambia de alto), no en cada cuadro. */
+  var pend = false, sucio = true, todas = [], cen = [], viva = [], yA = 0, tA = 0, fin = 0;
+  function medir(){
+    sucio = false; todas = [].slice.call(document.querySelectorAll(grupo)); viva = todas.map(function(el){ return el.classList.contains('vivo'); });
+    cen = todas.map(function(el){ var h = el.offsetHeight, y = 0, n = el; if(!h) return 1e9; while(n){ y += n.offsetTop; n = n.offsetParent; } return y + h/2; });
+  }
+  function mira(t){
+    pend = false;
+    var y = scrollY, dt = Math.max(8, t - tA), v = Math.abs(y - yA)/dt; yA = y; tA = t; clearTimeout(fin);
+    /* Si la página va volando, las tarjetas esperan a que baje la velocidad */
+    if(v > 2){ fin = setTimeout(pide, 90); return; }
+    if(sucio) medir();
+    var h = innerHeight, c = y + h/2, dmin = h*.28, k, d, on;
+    for(k=0;k<cen.length;k++){ d = Math.abs(cen[k]-c); if(d < dmin) dmin = d; }
+    for(k=0;k<cen.length;k++){ on = dmin < h*.28 && Math.abs(cen[k]-c) - dmin < 6; if(on !== viva[k]){ viva[k] = on; todas[k].classList.toggle('vivo', on); } }
+  }
+  function pide(){ if(!pend){ pend = true; requestAnimationFrame(mira); } }
+  if(matchMedia('(hover: none)').matches){
+    var cambio = function(){ sucio = true; pide(); };
+    addEventListener('scroll', pide, {passive:true}); addEventListener('resize', pide); setTimeout(cambio, 900);
+    if('ResizeObserver' in window) new ResizeObserver(cambio).observe(document.body);
+    if('MutationObserver' in window) new MutationObserver(cambio).observe(document.getElementById('encargo'), {childList:true});
+  }
+})();
+</script>
+</body>
+</html>
