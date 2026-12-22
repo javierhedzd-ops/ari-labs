@@ -26,11 +26,12 @@ async function medir(){var H=document.documentElement.scrollHeight-innerHeight,o
  di('FIN '+o.join(' ## '))}
 function congela(){var y=Q.get('yy'),T=+(Q.get('t')||4000);document.querySelectorAll('.qw-ap').forEach(function(e){e.classList.add('ya')});
  document.querySelectorAll('.tira img').forEach(function(i){i.loading='eager'});
- document.querySelector('.tambor').classList.add('sin-video');var fz=document.createElement('style');fz.textContent='.ojo .girando{opacity:1!important;visibility:visible!important;transition:none!important}';document.head.append(fz);
+ document.querySelector('.tambor').classList.add('sin-video');var fz=document.createElement('style');fz.textContent='.ojo .girando{display:block!important;z-index:3!important;opacity:1!important;visibility:visible!important;transition:none!important}';document.head.append(fz);
  var e=isNaN(+y)?document.querySelector(y):null; scrollTo(0,e?e.getBoundingClientRect().top+scrollY-innerHeight/2+e.offsetHeight/2:+y);
+ setTimeout(function(){scrollBy(0,1);setTimeout(function(){scrollBy(0,-1)},60)},1000);
  setTimeout(function(){document.querySelector('.tambor').classList.add('sin-video');document.querySelectorAll('.qw-pausa').forEach(function(x){x.classList.remove('qw-pausa')});
   document.getAnimations().forEach(function(a){try{if(a instanceof CSSTransition||a.effect.getTiming().iterations===1)a.finish();else{a.pause();a.currentTime=T}}catch(z){}});
-  setTimeout(function(){di('LISTO '+Math.round(scrollY)+' alto '+document.documentElement.scrollHeight+' vivas '+document.querySelectorAll('.vivo').length)},300)},1500)}
+  setTimeout(function(){di('LISTO '+Math.round(scrollY)+' alto '+document.documentElement.scrollHeight+' vivas '+document.querySelectorAll('.vivo').length)},300)},1900)}
 </script>
 <meta name="description" content="Quick Wash, lavandería de autoservicio y por encargo en Calle 18 esq. Calle 1, Montecarlo, Vista Alegre Norte, Mérida. Calcula cuánto pagas por carga, mira si está abierto y pregunta por WhatsApp.">
 <meta property="og:title" content="Quick Wash · Lavandería en Vista Alegre Norte">
