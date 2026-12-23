@@ -27,11 +27,12 @@ const pinta=a=>{const de=tono;tono=a;cancelAnimationFrame(pide);if(!listo)return
 Promise.all([fo,lu].map(i=>i.decode())).then(()=>{listo=true;traza(tono,tono,1)}).catch(()=>{});
 c.forEach(b=>b.addEventListener('click',()=>{c.forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.style.getPropertyValue('--k').trim();m.style.setProperty('--tono',k);n.textContent=b.getAttribute('aria-label');pinta(k);nums.forEach(q=>q.tine(k));viste(k)}));
 const z=P.querySelector('.i-cine'),v=z.querySelector('video'),q=z.querySelector('.i-ver'),so=z.querySelector('.i-son');
-/* El video siempre empieza callado; el sonido solo lo prende la persona */
+/* El video arranca solo y callado al llegar a él; el sonido solo lo prende la persona. Si el teléfono no lo deja arrancar, ahorra datos o pide menos movimiento, queda el botón de ver */
 v.muted=true;const oye=()=>{const s=!v.muted;z.classList.toggle('suena',s);so.querySelector('span').textContent=s?'Quitar sonido':'Activar sonido'};oye();v.addEventListener('volumechange',oye);
 so.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(()=>{})});
-q.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
+let basta=calma.matches||!!(navigator.connection&&navigator.connection.saveData);
+q.addEventListener('click',()=>{basta=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()});
 v.addEventListener('play',()=>{z.classList.add('corre');q.setAttribute('aria-label','Pausar el video')});
 v.addEventListener('pause',()=>{z.classList.remove('corre');q.setAttribute('aria-label','Ver el video')});
-v.addEventListener('ended',()=>{v.currentTime=0;v.load()});
-if('IntersectionObserver'in window)new IntersectionObserver(e=>{if(!e[0].isIntersecting&&!v.paused)v.pause()}).observe(z)})();
+v.addEventListener('ended',()=>{basta=true;v.currentTime=0;v.load()});
+if('IntersectionObserver'in window)new IntersectionObserver(e=>{const c=e[e.length-1].intersectionRatio;if(c<.25){v.pause();v.muted=true}else if(c>=.45&&!basta&&v.paused)v.play().catch(()=>{})},{threshold:[0,.25,.45]}).observe(z)})();
