@@ -41,8 +41,9 @@
 .i-tono{background:linear-gradient(#F8F1ED,#F3E3E7 50%,#F8F1ED)}
 .i-paleta{display:grid;gap:22px;max-width:980px;margin-inline:auto}
 @media(min-width:860px){.i-paleta{grid-template-columns:1fr 1fr;gap:28px}}
-.i-muestra{position:relative;border-radius:32px;background:#FFFBF9;min-height:264px;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:26px}
-.i-muestra svg{width:min(270px,70vw);height:auto;color:var(--tono);transition:color .45s}
+.i-muestra{position:relative;border-radius:32px;background:#FFFBF9;min-height:264px;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;text-align:center;gap:16px;padding:26px}
+.i-muestra canvas{width:min(330px,100%);height:auto;filter:drop-shadow(0 4px 5px rgba(96,44,44,.2))}
+.i-muestra img{display:none}
 .i-muestra b{font:400 32px/1.05 Tinos,Georgia,serif;letter-spacing:-.02em}
 .i-colores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .i-colores button{aspect-ratio:1;border-radius:20px;background:var(--k);box-shadow:0 10px 18px -10px var(--k),inset 0 2px 2px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.16);transition:transform .25s;position:relative}
