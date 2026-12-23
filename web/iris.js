@@ -26,7 +26,10 @@ const traza=(de,a,p)=>{const w=lz.width,h=lz.height;x.globalCompositeOperation='
 const pinta=a=>{const de=tono;tono=a;cancelAnimationFrame(pide);if(!listo)return;if(quieto.matches||de===a)return traza(a,a,1);let t0;const paso=t=>{t0??=t;const k=Math.min(1,(t-t0)/560);traza(de,a,k<1?1-(1-k)**2.4:1);if(k<1)pide=requestAnimationFrame(paso)};pide=requestAnimationFrame(paso)};
 Promise.all([fo,lu].map(i=>i.decode())).then(()=>{listo=true;traza(tono,tono,1)}).catch(()=>{});
 c.forEach(b=>b.addEventListener('click',()=>{c.forEach(x=>x.setAttribute('aria-pressed',x===b));const k=b.style.getPropertyValue('--k').trim();m.style.setProperty('--tono',k);n.textContent=b.getAttribute('aria-label');pinta(k);nums.forEach(q=>q.tine(k));viste(k)}));
-const z=P.querySelector('.i-cine'),v=z.querySelector('video'),q=z.querySelector('button');
+const z=P.querySelector('.i-cine'),v=z.querySelector('video'),q=z.querySelector('.i-ver'),so=z.querySelector('.i-son');
+/* El video siempre empieza callado; el sonido solo lo prende la persona */
+v.muted=true;const oye=()=>{const s=!v.muted;z.classList.toggle('suena',s);so.querySelector('span').textContent=s?'Quitar sonido':'Activar sonido'};oye();v.addEventListener('volumechange',oye);
+so.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted&&v.paused)v.play().catch(()=>{})});
 q.addEventListener('click',()=>{v.paused?v.play().catch(()=>{}):v.pause()});
 v.addEventListener('play',()=>{z.classList.add('corre');q.setAttribute('aria-label','Pausar el video')});
 v.addEventListener('pause',()=>{z.classList.remove('corre');q.setAttribute('aria-label','Ver el video')});
