@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://javierhedzd-ops.github.io/ari-labs/</loc></url>
-  <url><loc>https://javierhedzd-ops.github.io/ari-labs/privacidad.html</loc></url>
-  <url><loc>https://javierhedzd-ops.github.io/ari-labs/terminos.html</loc></url>
+  <url><loc>https://arilabs.mx/</loc></url>
+  <url><loc>https://arilabs.mx/hestia/</loc></url>
+  <url><loc>https://arilabs.mx/iris/</loc></url>
+  <url><loc>https://arilabs.mx/privacidad.html</loc></url>
+  <url><loc>https://arilabs.mx/terminos.html</loc></url>
 </urlset>

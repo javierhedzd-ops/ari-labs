@@ -1,0 +1,65 @@
+/* Iris: marfil, rosa y lila, con volumen suave como la app nueva */
+.pg-i{--fondo:#F8F1ED;--fondo-nav:#F8F1ED;--texto:#2C2430;--suave:#6E616F;--linea:rgba(120,85,115,.16);--tarjeta:#FFFBF9;--acento:#B45D7F;--foco:#B45D7F;--titulos:Tinos,Georgia,"Times New Roman",serif;--peso:400;--aprieta:-.035em;--btn:linear-gradient(#41354A,#2C2430);--btn-t:#fff;--btn2:#FFFBF9;--btn-s:0 16px 30px -14px rgba(44,36,48,.6),inset 0 1px 0 rgba(255,255,255,.18);--num:linear-gradient(#E4A6BD,#D38CA6);--num-t:#2C2430;
+--barro:0 14px 30px -16px rgba(130,80,115,.45),inset 0 2px 1px rgba(255,255,255,.95),inset 0 -3px 5px rgba(170,120,150,.13)}
+.pg-i .btn.sec2{box-shadow:var(--barro)}
+.pg-i .paso,.i-clay{box-shadow:var(--barro)}
+.pg-i h1{font-size:clamp(47px,13vw,98px)}
+.pg-i h2{font-size:clamp(38px,10vw,66px)}
+.i-marca{display:flex;align-items:center;gap:9px;min-height:44px;font:400 27px/1 Tinos,Georgia,serif}
+.i-marca img{width:42px}
+.i-hero{position:relative;padding:112px 0 0;text-align:center;overflow:hidden;background:linear-gradient(#F8F1ED,#F3DEE6 48%,#D9CDEE)}
+.i-hero .in{position:relative}
+.i-hero h1{max-width:10ch;margin:0 auto!important}
+.i-hero h1 em{font-style:italic;color:#B45D7F}
+.i-hero .sub{color:#5F5262;font-size:clamp(18px,1.8vw,21px);max-width:28em;margin:20px auto 30px!important}
+.i-pone{position:relative;height:clamp(420px,112vw,590px);overflow:hidden;margin:18px -20px 0}
+.i-pone .tel{--t:clamp(228px,64vw,310px);position:absolute;left:50%;margin-left:calc(var(--t)/-2);top:112px;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 40px 80px -24px rgba(90,50,100,.55)}
+.i-pone .ava{position:absolute;z-index:2;left:50%;top:14px;width:158px;margin-left:-79px;animation:iflota 5.5s ease-in-out infinite;filter:drop-shadow(0 16px 14px rgba(90,50,100,.32))}
+@keyframes iflota{0%,100%{transform:rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@media(min-width:860px){.i-pone .ava{width:196px;margin-left:-98px;top:16px}.i-pone .tel{top:146px}}
+
+.i-dentro{display:grid;gap:26px;justify-items:center}
+.i-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:min(440px,100%);padding:6px;border-radius:24px;background:#EFE2E0;box-shadow:inset 0 2px 5px rgba(130,80,110,.18)}
+.i-tabs button{min-height:48px;border-radius:19px;font-weight:600;font-size:15px;color:#6E616F;transition:background .3s,color .3s}
+.i-tabs small{display:none}
+.i-tabs button[aria-pressed=true]{background:#FFFBF9;color:#2C2430;box-shadow:0 6px 12px -6px rgba(130,80,115,.5),inset 0 1px 0 #fff}
+.i-vista{position:relative}
+.i-vista .tel{--t:min(300px,82vw)}
+.i-vista .panta{position:relative;background:#F8F1ED}
+.i-vista .panta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
+.i-vista .panta img.on{opacity:1}
+.i-dice{text-align:center;color:var(--suave);max-width:24em;min-height:3.1em}
+.i-luna{display:inline-flex!important;align-items:center;gap:10px;min-height:48px;padding:0 22px!important;border-radius:99px;background:#FFFBF9!important;box-shadow:var(--barro);font-weight:600!important;transition:opacity .3s}
+.i-luna svg{width:20px}
+.i-luna[disabled]{opacity:0;pointer-events:none}
+@media(min-width:860px){.i-dentro{grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(60px,9vw,130px);align-items:center;justify-items:stretch;max-width:980px;margin-inline:auto}
+.i-tabs{grid-template-columns:1fr;gap:12px;width:100%;padding:0;background:none;box-shadow:none;align-self:end}
+.i-tabs button{text-align:left;padding:18px 24px!important;font-size:20px;border-radius:22px;min-height:92px}
+.i-tabs small{display:block;font-size:16px;font-weight:400;color:var(--suave);margin-top:3px}
+.i-dice{display:none}.i-vista{grid-row:1/3;grid-column:2}.i-luna{justify-self:start;align-self:start;margin-left:24px!important}}
+
+.i-tono{background:linear-gradient(#F8F1ED,#F3E3E7 50%,#F8F1ED)}
+.i-paleta{display:grid;gap:22px;max-width:980px;margin-inline:auto}
+@media(min-width:860px){.i-paleta{grid-template-columns:1fr 1fr;gap:28px}}
+.i-muestra{position:relative;border-radius:32px;background:#FFFBF9;min-height:264px;display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:26px}
+.i-muestra svg{width:min(270px,70vw);height:auto;color:var(--tono);transition:color .45s}
+.i-muestra b{font:400 32px/1.05 Tinos,Georgia,serif;letter-spacing:-.02em}
+.i-colores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.i-colores button{aspect-ratio:1;border-radius:20px;background:var(--k);box-shadow:0 10px 18px -10px var(--k),inset 0 2px 2px rgba(255,255,255,.35),inset 0 -4px 6px rgba(0,0,0,.16);transition:transform .25s;position:relative}
+.i-colores button:active{transform:scale(.94)}
+.i-colores button[aria-pressed=true]::after{content:"";position:absolute;inset:-5px;border-radius:24px;border:2.5px solid #D38CA6}
+
+.i-video{background:radial-gradient(80% 60% at 50% 40%,#4A3650,#251E29 75%);color:#F7EFEA;--suave:#CDBFCB}
+.i-cine{position:relative;width:min(340px,84vw);margin:0 auto;border-radius:36px;overflow:hidden;aspect-ratio:9/16;background:#120d14;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 50px 100px -30px #000}
+.i-cine video{width:100%;height:100%;object-fit:cover}
+.i-cine button{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;width:100%;background:linear-gradient(transparent 55%,rgba(18,13,20,.65));transition:opacity .35s;font-weight:600}
+.i-cine button i{width:82px;height:82px;border-radius:50%;background:#F7EFEA;color:#2C2430;display:grid;place-items:center;box-shadow:0 14px 34px -8px #000}
+.i-cine button svg{width:32px;margin-left:5px}
+.i-cine.corre button{opacity:0}
+
+.i-cierre{text-align:center;overflow:hidden;background:linear-gradient(#F8F1ED,#EFD9E4 55%,#D5C8EC)}
+.i-cierre .in{position:relative}
+.i-cierre .ava{width:130px;margin:0 auto 26px;animation:iflota 5.5s ease-in-out infinite;filter:drop-shadow(0 16px 14px rgba(90,50,100,.3))}
+.i-cierre p{color:#5F5262;margin:18px auto 32px!important;max-width:27em;font-size:19px}
+.pg-i .pie{background:#251E29;color:#CDBFCB;--linea:transparent;--texto:#fff}
+.i-vista .tel{box-shadow:0 0 0 1px rgba(120,85,115,.2),0 36px 60px -34px rgba(120,70,110,.55)}

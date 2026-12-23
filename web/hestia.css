@@ -1,5 +1,5 @@
 /* Hestia: crema, tinta y terracota, como su carta */
-.pg-h{--fondo:#F4EFE6;--fondo-nav:rgba(20,17,14,.95);--texto:#14110E;--suave:#665C50;--linea:#DDD4C3;--tarjeta:#FFFDF9;--acento:#C8421F;--foco:#C8421F;--titulos:Marcellus,Georgia,serif;--peso:400;--aprieta:-.02em;--btn:linear-gradient(#D9502A,#BF3B19);--btn-t:#fff;--btn2:#FFFDF9;--btn-s:0 16px 34px -14px rgba(200,66,31,.6);--num:#C8421F;--num-t:#fff}
+.pg-h{--fondo:#F4EFE6;--fondo-nav:#14110E;--texto:#14110E;--suave:#665C50;--linea:#DDD4C3;--tarjeta:#FFFDF9;--acento:#C8421F;--foco:#C8421F;--titulos:Marcellus,Georgia,serif;--peso:400;--aprieta:-.02em;--btn:linear-gradient(#D9502A,#BF3B19);--btn-t:#fff;--btn2:#FFFDF9;--btn-s:0 16px 34px -14px rgba(200,66,31,.6);--num:#C8421F;--num-t:#fff}
 .pg-h .nav{color:#F4EFE6;--texto:#F4EFE6;--suave:#CFC4B5}
 .h-marca{min-height:44px;display:flex;align-items:center;margin-left:-4px}
 .h-marca img{height:40px!important;width:auto}
@@ -84,8 +84,8 @@
 .h-pantel{display:flex;justify-content:center;gap:16px}
 .h-pantel .tel{--t:min(292px,80vw)}
 @media(min-width:860px){.h-pantel{display:none}}
-.h-trae{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:clamp(28px,4vw,48px)}
-@media(min-width:860px){.h-trae{grid-template-columns:repeat(3,1fr);gap:20px}}
+.h-trae{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:12px;margin-top:clamp(28px,4vw,48px)}
+@media(min-width:860px){.h-trae{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 .h-trae>div{padding:22px 18px;border-radius:24px;background:var(--tarjeta);box-shadow:inset 0 0 0 1px var(--linea);text-align:center;min-height:142px;display:grid;align-content:center;justify-items:center;gap:12px}
 .h-trae svg{width:30px;height:30px;color:var(--acento)}
 .h-trae b{font-weight:600;line-height:1.3;text-wrap:balance}
@@ -102,3 +102,5 @@
 .h-cierre p{color:#D3C9BB;margin:18px 0 32px!important;font-size:19px}
 .pg-h .pie{background:#14110E;color:#CFC4B5;--linea:rgba(255,255,255,.12);--texto:#fff}
 .pg-h .pie .logo-pie{height:44px;width:auto}
+.h-pantel .tel{box-shadow:0 0 0 1px rgba(90,60,30,.2),0 36px 60px -34px rgba(120,70,30,.6)}
+@media(max-width:345px){.pg .hc-foto{height:52px}.hc-pl p{font-size:11.5px}}

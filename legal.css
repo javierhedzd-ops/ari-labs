@@ -1,32 +1,26 @@
-/* Privacidad, Términos y la página de error: el mismo acabado claro (Frostline) que la web de Ari Labs. */
-:root{ --noche:#2e2e3e; --tinta:#1f2633; --suave:#4b5868; --artico:#64b6ff; --azul-texto:#2563a8; --margen:clamp(18px,5vw,64px); --curva:cubic-bezier(.2,.9,.2,1); color-scheme:light }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;background:#e9eff4}
-body{margin:0;color:var(--tinta);font:400 1.0625rem/1.65 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
-  background:radial-gradient(70% 40% at 90% 0%,rgba(100,182,255,.18),transparent 70%),radial-gradient(60% 40% at 0% 60%,rgba(178,228,219,.3),transparent 70%),linear-gradient(180deg,#f8fafc,#e7eef3);background-attachment:fixed}
-::selection{background:#cfe7ff;color:var(--noche)}
-a{color:var(--azul-texto);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--artico);outline-offset:4px;border-radius:8px}
-main{max-width:760px;margin:0 auto;padding:clamp(28px,6vw,64px) var(--margen) 48px}
-.volver{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:0 1.1rem 0 .5rem;border-radius:999px;font-weight:600;color:var(--tinta);text-decoration:none;
-  background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 10px 26px -18px rgba(46,46,62,.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transition:transform .35s var(--curva)}
-.volver::before{content:"←";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(100,182,255,.16);color:var(--azul-texto)}
-@media (hover:hover){ .volver:hover{transform:translateY(-2px)} }
-.rotulo{display:flex;align-items:center;gap:8px;margin:2.4rem 0 .6rem;font-size:.86rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--azul-texto)}
-.rotulo::before{content:"";width:8px;height:8px;rotate:45deg;background:linear-gradient(135deg,#fff,#9fd3ff);box-shadow:0 0 0 1px rgba(100,182,255,.6)}
-h1{font-weight:600;font-size:clamp(2.6rem,1.6rem + 4vw,4.4rem);line-height:.95;letter-spacing:-.055em;margin:0 0 .8rem;color:var(--noche);text-wrap:balance}
-h2{font-weight:600;font-size:1.45rem;letter-spacing:-.03em;line-height:1.15;margin:2.4rem 0 .6rem;color:var(--noche)}
-.fecha{color:var(--suave);font-size:.95rem;margin:0 0 1.8rem}
-p{margin:0 0 1rem}
-strong{font-weight:600;color:var(--noche)}
-ul{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.55rem}
-li{position:relative;padding-left:1.4rem}
-li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;rotate:45deg;background:linear-gradient(135deg,#fff,#9fd3ff);box-shadow:0 0 0 1px rgba(100,182,255,.6)}
-.nota{margin-top:2.4rem;padding:22px 24px;border-radius:26px;color:var(--suave);
-  background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.2));box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 30px 60px -40px rgba(46,46,62,.35);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-footer{margin-top:3rem;padding-top:18px;border-top:1px solid rgba(255,255,255,.75);color:var(--suave);font-size:.95rem}
-/* página de error */
-.error{min-height:100vh;display:grid;align-content:center;max-width:none;padding-left:var(--margen);padding-right:var(--margen)}
-.error p{color:var(--suave);font-size:1.2rem;max-width:34ch;margin-bottom:1.8rem}
+/* Privacidad, Términos y página de error: el mismo negro y azul hielo de la portada */
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#07090D;-webkit-font-smoothing:antialiased}
+.pg-l{display:block;min-height:100vh;min-height:100svh;padding:22px 20px 40px;color:#C6D2E3;background:radial-gradient(900px 480px at 50% 0,rgba(47,107,255,.26),transparent 70%),#07090D;font:400 17px/1.7 "Inter Tight",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.pg-l[hidden]{display:none}
+.pg-l>*{max-width:680px;margin-inline:auto}
+.pg-l a{color:#BFE3FF;text-underline-offset:4px}
+.pg-l :focus:not(:focus-visible){outline:none}
+.pg-l :focus-visible{outline:2px solid #BFE3FF;outline-offset:4px;border-radius:8px}
+.pg-l .volver{display:flex;align-items:center;gap:12px;width:fit-content;min-height:48px;margin:0 auto 0 max(0px,calc((100% - 680px)/2));font-weight:600;color:#EAF4FF;text-decoration:none}
+.pg-l .volver::before{content:"";width:11px;height:11px;margin-left:5px;border:solid #BFE3FF;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.pg-l .rotulo{display:none}
+.pg-l h1{font:600 clamp(40px,10.5vw,66px)/1.04 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.03em;color:#EAF4FF;margin-block:56px 14px;text-wrap:balance}
+.pg-l h2{font:600 24px/1.2 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.02em;color:#EAF4FF;margin-block:46px 12px;text-wrap:balance}
+.pg-l .fecha{color:#97A5BA;margin-block:0 38px}
+.pg-l p{margin-block:0 16px}
+.pg-l strong{font-weight:600;color:#EAF4FF}
+.pg-l ul{list-style:none;padding:0;margin-block:0 16px;display:grid;gap:12px}
+.pg-l li{position:relative;padding-left:24px}
+.pg-l li::before{content:"";position:absolute;left:3px;top:.68em;width:8px;height:8px;border-radius:50%;background:#5AA2FF}
+.pg-l .nota{margin-top:52px;padding:26px 28px;border-radius:26px;background:#0E131C;box-shadow:inset 0 0 0 1px rgba(150,185,230,.16)}
+.pg-l footer{margin-top:52px;padding-top:26px;border-top:1px solid rgba(150,185,230,.16);color:#97A5BA;font-size:15px;text-align:center}
+.pg-l.error{display:grid;align-content:center;text-align:center}
+.pg-l.error h1{margin-top:0}
+.pg-l.error p{max-width:28em;color:#97A5BA;font-size:19px;margin-block:6px 30px}
+.pg-l .btn-l{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:999px;background:#EAF4FF;color:#07090D;font-weight:600;text-decoration:none}

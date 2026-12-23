@@ -1,5 +1,5 @@
 /* Portada de Ari Labs: negro y azul hielo */
-.pg-a{--fondo:#07090D;--fondo-nav:rgba(7,9,13,.94);--texto:#EAF4FF;--suave:#97A5BA;--linea:rgba(150,185,230,.16);--tarjeta:#0E131C;--acento:#BFE3FF;--foco:#BFE3FF;--titulos:"Space Grotesk",sans-serif;--btn:#EAF4FF;--btn-t:#07090D;--btn2:rgba(17,23,34,.7);--btn-s:0 18px 50px -18px rgba(47,107,255,.75);--num:rgba(47,107,255,.18);--num-t:#BFE3FF}
+.pg-a{--fondo:#07090D;--fondo-nav:#07090D;--texto:#EAF4FF;--suave:#97A5BA;--linea:rgba(150,185,230,.16);--tarjeta:#0E131C;--acento:#BFE3FF;--foco:#BFE3FF;--titulos:"Space Grotesk",sans-serif;--btn:#EAF4FF;--btn-t:#07090D;--btn2:rgba(17,23,34,.7);--btn-s:0 18px 50px -18px rgba(47,107,255,.75);--num:rgba(47,107,255,.18);--num-t:#BFE3FF}
 .a-marca{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;min-height:44px}
 .a-marca img{width:34px;height:auto}
 .a-marca i{font-style:normal;background:linear-gradient(#EAF4FF,#9ED0FF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -53,7 +53,7 @@
 .a-est{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
 .a-est::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
 .a-puntos{display:flex;justify-content:center;margin-top:14px}
-.a-puntos button{width:36px;height:36px;display:grid;place-items:center}
+.a-puntos button{width:36px;height:44px;display:grid;place-items:center}
 .a-puntos button::before{content:"";width:8px;height:8px;border-radius:8px;background:#3A4658;transition:width .3s,background .3s}
 .a-puntos button[aria-current=true]::before{width:24px;background:var(--acento)}
 @media(min-width:1120px){.a-prods{grid-auto-columns:minmax(0,1fr);gap:20px;overflow:visible;padding-inline:0;width:1120px;margin-inline:auto}.a-puntos{display:none}}
