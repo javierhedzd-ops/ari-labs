@@ -64,3 +64,20 @@
 .i-cierre p{color:#5F5262;margin:18px auto 32px!important;max-width:27em;font-size:19px}
 .pg-i .pie{background:#251E29;color:#CDBFCB;--linea:transparent;--texto:#fff}
 .i-vista .tel{box-shadow:0 0 0 1px rgba(120,85,115,.2),0 36px 60px -34px rgba(120,70,110,.55)}
+
+/* Números de labial. Si no cargan, se quedan los números de siempre */
+.i-num,.pg-i .paso img{display:none}
+.i-pinta .paso{grid-template-columns:62px 1fr;gap:4px 20px}
+.i-pinta .paso::before{display:none}
+.i-pinta .i-num{display:block;grid-row:1/3;align-self:center;width:62px;height:auto;filter:drop-shadow(0 2px 2px rgba(96,44,44,.2))}
+@media(min-width:860px){.i-pinta .paso{grid-template-columns:1fr;gap:10px}.i-pinta .i-num{grid-row:auto;width:76px;margin:0 0 14px}.i-pinta .i-num[data-n="1"]{margin-left:-17px}.i-pinta .i-num[data-n="2"]{margin-left:-6px}.i-pinta .i-num[data-n="3"]{margin-left:-9px}}
+
+/* INICIO tono personal: la página toma el tono que elijas (botones y un brillo de fondo). Para quitarlo: borrar este bloque y el de iris.js */
+@property --b1{syntax:"<color>";inherits:true;initial-value:#41354A}
+@property --b2{syntax:"<color>";inherits:true;initial-value:#2C2430}
+@property --brillo{syntax:"<color>";inherits:true;initial-value:rgba(255,255,255,0)}
+.pg-i{--b1:#41354A;--b2:#2C2430;--brillo:rgba(255,255,255,0);--btn:linear-gradient(var(--b1),var(--b2));transition:--b1 .6s ease,--b2 .6s ease,--brillo .8s ease}
+.pg-i .btn:not(.sec2){background:linear-gradient(var(--b1),var(--b2))}
+.i-tono,#i-como,.i-cierre,.i-hero{isolation:isolate}
+.i-tono::before,#i-como::before,.i-cierre::before,.i-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(95% 46% at 50% 46%,var(--brillo),transparent 78%)}
+/* FIN tono personal */
