@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://javierhedzd-ops.github.io/ari-labs/sitemap.xml
+Sitemap: https://arilabs.mx/sitemap.xml
