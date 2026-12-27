@@ -237,6 +237,7 @@ animation:qwluces 14s ease-in-out infinite alternate}
 .eti{display:inline-flex;align-items:center;gap:12px}
 .eti b{font-weight:600;color:#5AA2FF;letter-spacing:.08em}
 .eti b::after{content:"";display:inline-block;width:22px;height:1px;background:currentColor;opacity:.6;margin-left:12px;vertical-align:middle}
+#clientes{scroll-margin-top:96px}.dos{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}.btn.borde{background:rgba(13,17,24,.6);color:var(--claro);box-shadow:inset 0 0 0 1px rgba(191,227,255,.38)}.btn.borde:hover{box-shadow:inset 0 0 0 1px rgba(191,227,255,.7),0 14px 40px -8px rgba(47,107,255,.7)}@media(max-width:480px){.dos .btn{width:min(100%,280px)}}
 .cifras{display:flex;justify-content:center;align-items:stretch;margin:44px auto 0;max-width:560px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .cifras div{flex:1;padding:16px 8px;text-align:center}
 .cifras div+div{border-left:1px solid var(--linea)}
@@ -254,10 +255,10 @@ animation:qwluces 14s ease-in-out infinite alternate}
 /* Estado «En línea · Siempre mejorando». Se prende por producto al publicarlo: poner data-publicado en su tarjeta (<a class="prod estrella" data-publicado …> para Hestia, <div class="prod iris" data-publicado …> para Iris). Sin eso, la tarjeta se queda como estaba. */
 .prod:not([data-publicado]) .e-on,.prod[data-publicado] .e-hoy{display:none}
 .prod[data-publicado] .ficha{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-.punto{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#4ADE80;vertical-align:.08em;animation:puntolate 2.6s ease-out infinite}
+.e-on .punto{display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#4ADE80;vertical-align:.08em;animation:puntolate 2.6s ease-out infinite}
 @keyframes puntolate{0%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}70%,100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
 .e-on small{display:block;margin-top:3px;font-size:13px;font-weight:500;line-height:1.35;color:#b9c3cf}.iris .e-on small{color:#cfc3cc}
-@media(prefers-reduced-motion:reduce){.punto{animation:none}}
+@media(prefers-reduced-motion:reduce){.e-on .punto{animation:none}}
 .llenar{display:inline-block;padding:2px 10px;border:1px dashed rgba(191,227,255,.55);border-radius:8px;color:var(--hielo)!important;font-weight:500!important;font-size:13px!important}
 .hueco{margin-top:18px;padding:18px 20px;border:1.5px dashed rgba(191,227,255,.45);border-radius:20px;color:var(--suave);font-size:15px;text-align:center}
 .hueco b{display:block;color:var(--hielo);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
@@ -323,8 +324,8 @@ animation:qwluces 14s ease-in-out infinite alternate}
 <span class="chip sube d1"><span class="punto" style="width:8px;height:8px"></span>Estudio de productos · Mérida</span>
 <h1 class="sube d2">Software que <em>trabaja por ti.</em></h1>
 <p class="sube d3">En Ari Labs creamos productos propios para negocios y personas: rápidos, cuidados en cada detalle y listos para usarse desde el teléfono.</p>
-<a class="btn sube d4" href="#productos">Ver productos</a>
-<div class="cifras sube d5"><div><b>4</b><span>Productos</span></div><div><b>3</b><span>Clientes activos</span></div><div><b>Mérida</b><span>Yucatán, México</span></div></div>
+<div class="dos sube d4"><a class="btn" href="#productos">Ver productos</a><a class="btn borde" href="#clientes">Ver una página web</a></div>
+<div class="cifras sube d5"><div><b>4</b><span>Productos</span></div><div><b>Mérida</b><span>Yucatán, México</span></div></div>
 </div>
 </header>
 
@@ -345,6 +346,7 @@ animation:qwluces 14s ease-in-out infinite alternate}
 <section class="band" id="clientes" style="padding-top:0"><div class="in">
 <span class="eti"><b>02</b>Clientes</span>
 <h2>Negocios que ya trabajan con nosotros.</h2>
+<p class="lead">También hacemos páginas web para negocios. Esta es la de Quick Wash, una lavandería de Mérida.</p>
 <div class="vitrina" style="grid-template-columns:minmax(0,1fr)">
 <a class="prod qw" style="--c:#5AA9FF" href="https://arilabs.mx/clientes/quick-wash/" target="_blank" rel="noopener"><span class="qw-bur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="est">Cliente activo</span><div class="qw-marca"><img class="qw-ico" src="qw-logo.webp" alt="" width="46" height="41"><div><span class="qw-nom">Quick Wash</span><span class="qw-sub">Lavandería de calidad · <b>Coin laundry</b></span></div></div><p class="qw-lema">Haz tu trabajo sucio más rápido.</p><p>Lavandería en Vista Alegre Norte, Mérida. Su página calcula el precio según la carga y la máquina, avisa el horario y el dueño cambia sus precios desde el panel.</p><span class="ir">Ver su página</span></a>
 </div>
